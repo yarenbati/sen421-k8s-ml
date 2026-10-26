@@ -1,0 +1,21 @@
+# Python environment and generated cache
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Downloaded model weights and caches
+.cache/
+models/
+*.safetensors
+pytorch_model.bin
+
+# Local editor and OS files
+.idea/
+.DS_Store
+Thumbs.db
