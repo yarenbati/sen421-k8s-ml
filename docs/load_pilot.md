@@ -1,4 +1,4 @@
-# First Locust and resource pilot
+# Locust and resource pilot: timing protocol version 2
 
 This checkpoint exercises the existing three-replica API with a fixed,
 concurrent workload. Its purpose is to validate load generation, resource
@@ -7,7 +7,8 @@ is frozen. It is one pilot run, separate from the final repeated experiments.
 
 ## Starting point
 
-The preceding verified checkpoint is `917305d`, which installed Metrics Server.
+Metrics Server was verified at `917305d`; the initial load tooling and first
+pilot were committed at `a20c32c`. This document describes timing protocol 2.
 The development-machine evidence showed Kubernetes Capacity and Allocatable
 of 22 CPUs and 7835832 KiB memory. The outer kind node container was capped at
 6 CPUs and 6442450944 bytes (6 GiB), with the same memory-plus-swap limit.
@@ -29,7 +30,7 @@ not be managing the API during this fixed-replica pilot.
 | Path | `http://127.0.0.1:8080/predict`, direct NodePort path |
 | Client model | HttpUser, closed loop, zero think time |
 | Users / spawn rate | 6 / 6 users per second |
-| Requested run time | 60 s, including user ramp-up |
+| Active generation target | 60 s from the recorder's test_start, including user ramp-up |
 | Explicit load warm-up phase | None in this initial pilot |
 | Stop timeout | Up to 30 s to let active tasks finish |
 | HTTP timeout | 5 s connection, 20 s read |
@@ -86,6 +87,19 @@ and records resource data while Locust runs. Every kubectl operation names
 `kind-sen421` explicitly. API replicas and their limits are prerequisites,
 not changes made by the runner.
 
+The controller passes a custom `--pilot-duration` and disables the native CLI
+timer with `--run-time 0`. A background greenlet checks a monotonic deadline
+from the same `test_start` event that initializes the measurement clock.
+`test_stopping` records the end of active generation, and `test_stop` records
+completion after active requests have drained. `client_timing.json` separates
+`active_generation_s`, `drain_s`, and their total. The outer controller retains
+a watchdog to stop a stuck Locust process.
+
+This replaces version 1's assumption that the native CLI timer and our
+test-start recorder had identical origins. Details and the retained invalid
+run are documented in `docs/load_pilot_timing_fix.md`. No existing run is
+automatically reclassified or rewritten by this update.
+
 The run directory is
 `results/preliminary/load_pilot/<UTC-timestamp>-<unique-suffix>/`.
 The controller prints resource-sample progress, then a JSON summary. A normal
@@ -100,7 +114,7 @@ The pilot is valid only if it completes with:
 - Consistent, nonempty raw request counts and final Locust event counters.
 - Zero HTTP or response-validation failures; all expected pods serve validated
   requests. A 200 response with the wrong model revision still fails validation.
-- The requested Locust settings/duration, no reported Locust CPU warning, and
+- The requested Locust settings, an aligned active-duration window, no reported Locust CPU warning, and
   no pod/container/image identity changes or container restarts.
 - No increase in the recorded cgroup OOM counters.
 - Multiple resource samples, at least two distinct metric timestamps per API
@@ -110,6 +124,14 @@ Metrics timestamps may be up to 45 s old, with a 10 s future-clock tolerance.
 A sampling gap above max(20 s, twice the polling interval plus 5 s) invalidates
 this pilot. These are initial instrumentation checks, not performance SLOs.
 The final protocol must define its own freshness and availability criteria.
+
+Protocol 2 requires the custom timer to initiate stopping. Its stop request
+and the active-generation duration must be at least the requested duration
+and no more than 1 s late. Request drain may last up to 35 s, allowing the
+configured 30 s graceful-stop timeout plus scheduling/teardown overhead.
+Active duration plus drain must reconcile with total duration within 0.01 s.
+An early external stop remains invalid; the duration bound is not loosened to
+accept a shorter active window.
 
 Locust stdout/stderr goes to `locust_console.log`. A nonzero Locust exit is
 retained and makes the pilot invalid. Missing data, a cgroup scope mismatch,
@@ -127,8 +149,8 @@ percentiles use histogram approximations and can differ slightly.
 Failures are counted separately so latency from successful requests cannot
 hide errors. Throughput in this summary divides completed requests by the
 test-start-to-test-stop elapsed time, including any drain. It reports total
-completion rate and successful completion rate separately. The 60 s setting
-includes ramp-up; it is not a guaranteed exactly-60-second steady-load window.
+completion rate and successful completion rate separately. The 60 s active
+setting includes ramp-up; it is not a separate steady-load measurement window.
 
 Locust also emits CSV history and `report.html`. Its CSV statistics are periodic
 snapshots and can lag the last completions. The request log is checked against
@@ -183,7 +205,10 @@ response with the wrong model revision, a cgroup-scope mismatch and recorded
 OOM activity. Kubernetes/Docker and load-generator CPU-monitor responses were
 simulated in those checks; they are not project performance measurements.
 Real WSL2/Kubernetes evidence comes from running the pilot on the development
-machine. No performance result is bundled with these setup files.
+machine. Timing regression checks additionally reproduced the old failure by
+delaying setup before the recorder listener, verified the aligned timer with
+that delay, and rejected an early external stop. No fixture performance result
+is a project measurement.
 
 ## Official references
 

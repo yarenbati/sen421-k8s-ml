@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 from uuid import uuid4
 
 ROOT = Path(__file__).resolve().parents[1]
+PROTOCOL_VERSION = 2
 CONTEXT = "kind-sen421"
 NODE = "sen421-control-plane"
 SELECTOR = "app.kubernetes.io/name=sentiment-api"
@@ -182,10 +183,10 @@ def run(args, output):
     for name in names:
         before_groups[name] = cgroup_snapshot(KUBE + ["-n", "sen421", "exec", name, "-c", "api", "--"], 1536 * 1024**2, 1, output / f"{name}_cgroup_before.json")
     workload = json.loads((ROOT / "load/workload.json").read_text())
-    metadata = {"created_at": utc_now(), "source_hashes": hashes, "locust_version": version, "host": args.host, "replicas": args.replicas, "users": args.users, "spawn_rate_per_s": args.users, "requested_run_time_s": args.seconds, "stop_timeout_s": 30, "sample_interval_s": args.sample_seconds, "connection_policy": "close per request", "load_model": "closed loop, zero think time", "workload": workload, "request_payload": {"text": workload["text_unit"] * workload["repetitions"]}, "expected_pods": identities, "explicit_load_warmup_s": 0, "node_limits": limits}
+    metadata = {"created_at": utc_now(), "protocol_version": PROTOCOL_VERSION, "timing_policy": "monotonic duration from test_start; request drain recorded separately", "source_hashes": hashes, "locust_version": version, "host": args.host, "replicas": args.replicas, "users": args.users, "spawn_rate_per_s": args.users, "requested_run_time_s": args.seconds, "stop_timeout_s": 30, "sample_interval_s": args.sample_seconds, "connection_policy": "close per request", "load_model": "closed loop, zero think time", "workload": workload, "request_payload": {"text": workload["text_unit"] * workload["repetitions"]}, "expected_pods": identities, "explicit_load_warmup_s": 0, "node_limits": limits}
     write_json(output / "metadata.json", metadata)
 
-    locust_args = [str(args.locust_python), "-m", "locust", "-f", str(ROOT / "load/locustfile.py"), "--host", args.host, "--headless", "--users", str(args.users), "--spawn-rate", str(args.users), "--run-time", f"{args.seconds}s", "--stop-timeout", "30", "--only-summary", "--exit-code-on-error", "1", "--csv", str(output / "locust"), "--csv-full-history", "--html", str(output / "report.html")]
+    locust_args = [str(args.locust_python), "-m", "locust", "-f", str(ROOT / "load/locustfile.py"), "--host", args.host, "--headless", "--users", str(args.users), "--spawn-rate", str(args.users), "--run-time", "0", "--pilot-duration", str(args.seconds), "--stop-timeout", "30", "--only-summary", "--exit-code-on-error", "1", "--csv", str(output / "locust"), "--csv-full-history", "--html", str(output / "report.html")]
     write_json(output / "locust_command.json", locust_args)
     env = {key: value for key, value in os.environ.items() if not key.startswith("LOCUST_")}
     env.update(SEN421_LOAD_OUTPUT=str(output), SEN421_EXPECTED_PODS=json.dumps(names), PYTHONUNBUFFERED="1")
@@ -244,8 +245,21 @@ def run(args, output):
         failures.append("Not every expected pod served a validated request")
     if timing["requested_users"] != args.users or timing["requested_run_time_s"] != args.seconds:
         failures.append("Effective Locust settings differ from requested settings")
-    if not args.seconds - 1 <= timing["elapsed_test_to_stop_s"] <= args.seconds + 35:
-        failures.append("Actual test duration differs from the run-time/drain allowance")
+    if timing.get("protocol_version") != PROTOCOL_VERSION or timing.get("native_run_time_s") != 0:
+        failures.append("Client timing protocol or native timer configuration differs")
+    timer_stop = timing.get("pilot_timer_stop_requested_s")
+    active = timing.get("active_generation_s")
+    drain = timing.get("drain_s")
+    if not timing.get("pilot_timer_fired") or timer_stop is None:
+        failures.append("Pilot timer did not initiate the stop")
+    elif not args.seconds <= timer_stop <= args.seconds + 1:
+        failures.append("Monotonic pilot timer stopped early or over 1s late")
+    if active is None or not args.seconds <= active <= args.seconds + 1:
+        failures.append("Active generation duration differs from the aligned pilot window")
+    if drain is None or not 0 <= drain <= 35:
+        failures.append("Request drain exceeded its allowance")
+    if active is not None and drain is not None and not math.isclose(active + drain, timing["elapsed_test_to_stop_s"], abs_tol=0.01):
+        failures.append("Active window and drain do not reconcile with total duration")
     if timing["locust_cpu_warning_emitted"]:
         failures.append("Locust reported high load-generator CPU usage")
     if len(samples) < 2:
@@ -277,7 +291,7 @@ def run(args, output):
     if latencies:
         latency_summary.update(mean=statistics.mean(latencies), median=statistics.median(latencies), p95_linear=percentile(latencies, 0.95), maximum=max(latencies))
     elapsed = timing["elapsed_test_to_stop_s"]
-    return {"complete": True, "valid": not failures, "failures": failures, "locust_exit_code": exit_code, "requests": len(rows), "errors": errors, "successful_request_latency_ms": latency_summary, "completed_requests_per_s_including_drain": len(rows) / elapsed, "successful_requests_per_s_including_drain": len(latencies) / elapsed, "requests_per_pod": dict(sorted(pod_counts.items())), "client_timing": timing, "periodic_csv_request_count": int(aggregate["Request Count"]), "periodic_csv_failure_count": int(aggregate["Failure Count"]), "resource_samples": len(samples), "largest_sample_gap_s": max(gaps, default=0), "sampled_api_metrics": metric_summary, "cgroup_observations": group_results, "evidence_dir": str(output)}
+    return {"complete": True, "protocol_version": PROTOCOL_VERSION, "valid": not failures, "failures": failures, "locust_exit_code": exit_code, "requests": len(rows), "errors": errors, "successful_request_latency_ms": latency_summary, "completed_requests_per_s_including_drain": len(rows) / elapsed, "successful_requests_per_s_including_drain": len(latencies) / elapsed, "requests_per_pod": dict(sorted(pod_counts.items())), "client_timing": timing, "periodic_csv_request_count": int(aggregate["Request Count"]), "periodic_csv_failure_count": int(aggregate["Failure Count"]), "resource_samples": len(samples), "largest_sample_gap_s": max(gaps, default=0), "sampled_api_metrics": metric_summary, "cgroup_observations": group_results, "evidence_dir": str(output)}
 
 
 def main():
@@ -296,12 +310,12 @@ def main():
         parser.error("This pilot expects an HTTP loopback URL such as http://127.0.0.1:8080")
     output = ROOT / "results/preliminary/load_pilot" / (datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid4().hex[:8])
     output.mkdir(parents=True)
-    write_json(output / "summary.json", {"complete": False, "valid": False})
+    write_json(output / "summary.json", {"complete": False, "protocol_version": PROTOCOL_VERSION, "valid": False})
     print(f"Results: {output}", flush=True)
     try:
         summary = run(args, output)
     except (Exception, KeyboardInterrupt) as exc:
-        summary = {"complete": False, "valid": False, "error": f"{type(exc).__name__}: {exc}", "evidence_dir": str(output)}
+        summary = {"complete": False, "protocol_version": PROTOCOL_VERSION, "valid": False, "error": f"{type(exc).__name__}: {exc}", "evidence_dir": str(output)}
     write_json(output / "summary.json", summary)
     print(json.dumps(summary, indent=2, allow_nan=False), flush=True)
     return 0 if summary["valid"] else 1

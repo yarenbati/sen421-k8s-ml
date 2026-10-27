@@ -6,6 +6,7 @@ import os
 import time
 from pathlib import Path
 
+import gevent
 from locust import HttpUser, constant, events, task
 
 WORKLOAD = json.loads(Path(__file__).with_name("workload.json").read_text())
@@ -16,16 +17,50 @@ _requests_file = None
 _started = None
 _cpu_started = None
 _started_epoch = None
+_timer = None
+_stop_requested_elapsed = None
+_stopping_elapsed = None
+_stopping_epoch = None
+
+
+@events.init_command_line_parser.add_listener
+def add_pilot_duration(parser):
+    parser.add_argument("--pilot-duration", type=int, default=None,
+                        help="Active pilot seconds from test_start, followed by request drain")
+
+
+def stop_at_deadline(environment, duration):
+    global _stop_requested_elapsed
+    deadline = _started + duration
+    while True:
+        remaining = deadline - time.perf_counter()
+        if remaining <= 0:
+            break
+        # Recheck a monotonic deadline, including after an early timer wake-up.
+        gevent.sleep(min(remaining, 1.0))
+    _stop_requested_elapsed = time.perf_counter() - _started
+    environment.runner.quit()
 
 
 @events.test_start.add_listener
 def start_recording(environment, **kwargs):
-    global _requests_file, _started, _cpu_started, _started_epoch
+    global _requests_file, _started, _cpu_started, _started_epoch, _timer
+    duration = environment.parsed_options.pilot_duration
+    if duration is None or duration <= 0 or environment.parsed_options.run_time:
+        raise ValueError("Use --pilot-duration with native --run-time 0 for this controller")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     _requests_file = (OUTPUT_DIR / "requests.jsonl").open("w", buffering=1)
     _started = time.perf_counter()
     _cpu_started = time.process_time()
     _started_epoch = time.time()
+    _timer = gevent.spawn(stop_at_deadline, environment, duration)
+
+
+@events.test_stopping.add_listener
+def record_stopping(environment, **kwargs):
+    global _stopping_elapsed, _stopping_epoch
+    _stopping_elapsed = time.perf_counter() - _started
+    _stopping_epoch = time.time()
 
 
 @events.request.add_listener
@@ -52,16 +87,25 @@ def finish_recording(environment, **kwargs):
     if _requests_file is not None:
         _requests_file.close()
     elapsed = time.perf_counter() - _started
+    if _timer is not None and _timer is not gevent.getcurrent():
+        _timer.kill(block=False)
     result = {
+        "protocol_version": 2,
         "test_started_at_epoch_s": _started_epoch,
+        "test_stopping_at_epoch_s": _stopping_epoch,
         "test_stopped_at_epoch_s": time.time(),
         "elapsed_test_to_stop_s": elapsed,
+        "active_generation_s": _stopping_elapsed,
+        "drain_s": elapsed - _stopping_elapsed if _stopping_elapsed is not None else None,
+        "pilot_timer_stop_requested_s": _stop_requested_elapsed,
+        "pilot_timer_fired": _stop_requested_elapsed is not None,
+        "native_run_time_s": environment.parsed_options.run_time,
         "load_process_cpu_s": time.process_time() - _cpu_started,
         "locust_cpu_warning_emitted": bool(getattr(environment.runner, "cpu_warning_emitted", False)),
         "locust_request_count": environment.stats.total.num_requests,
         "locust_failure_count": environment.stats.total.num_failures,
         "requested_users": environment.parsed_options.num_users,
-        "requested_run_time_s": environment.parsed_options.run_time,
+        "requested_run_time_s": environment.parsed_options.pilot_duration,
     }
     (OUTPUT_DIR / "client_timing.json").write_text(json.dumps(result, indent=2) + "\n")
 
