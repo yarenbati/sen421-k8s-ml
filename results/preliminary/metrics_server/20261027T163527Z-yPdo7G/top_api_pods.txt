@@ -1,0 +1,4 @@
+POD                              NAME   CPU(cores)   MEMORY(bytes)   
+sentiment-api-6ddb479b9d-5h6pd   api    3m           369Mi           
+sentiment-api-6ddb479b9d-gxwps   api    3m           338Mi           
+sentiment-api-6ddb479b9d-xm4cp   api    4m           338Mi           

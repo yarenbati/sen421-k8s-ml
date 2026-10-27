@@ -1,0 +1,39 @@
+{
+    "apiVersion": "apiregistration.k8s.io/v1",
+    "kind": "APIService",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apiregistration.k8s.io/v1\",\"kind\":\"APIService\",\"metadata\":{\"annotations\":{},\"labels\":{\"k8s-app\":\"metrics-server\"},\"name\":\"v1beta1.metrics.k8s.io\"},\"spec\":{\"group\":\"metrics.k8s.io\",\"groupPriorityMinimum\":100,\"insecureSkipTLSVerify\":true,\"service\":{\"name\":\"metrics-server\",\"namespace\":\"kube-system\"},\"version\":\"v1beta1\",\"versionPriority\":100}}\n"
+        },
+        "creationTimestamp": "2026-10-27T16:35:29Z",
+        "labels": {
+            "k8s-app": "metrics-server"
+        },
+        "name": "v1beta1.metrics.k8s.io",
+        "resourceVersion": "7025",
+        "uid": "6c0f4627-026f-41e6-a037-7c9d95c45692"
+    },
+    "spec": {
+        "group": "metrics.k8s.io",
+        "groupPriorityMinimum": 100,
+        "insecureSkipTLSVerify": true,
+        "service": {
+            "name": "metrics-server",
+            "namespace": "kube-system",
+            "port": 443
+        },
+        "version": "v1beta1",
+        "versionPriority": 100
+    },
+    "status": {
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-10-27T16:36:08Z",
+                "message": "all checks passed",
+                "reason": "Passed",
+                "status": "True",
+                "type": "Available"
+            }
+        ]
+    }
+}

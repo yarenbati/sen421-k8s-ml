@@ -1,0 +1,1 @@
+NanoCpus=6000000000 MemoryBytes=6442450944 MemorySwapBytes=6442450944

@@ -1,0 +1,2 @@
+NAME                   CAPACITY_CPU   ALLOCATABLE_CPU   CAPACITY_MEMORY   ALLOCATABLE_MEMORY
+sen421-control-plane   22             22                7835832Ki         7835832Ki

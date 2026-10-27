@@ -1,0 +1,2 @@
+NAME                   CPU(cores)   CPU(%)   MEMORY(bytes)   MEMORY(%)   
+sen421-control-plane   385m         1%       2066Mi          27%         
