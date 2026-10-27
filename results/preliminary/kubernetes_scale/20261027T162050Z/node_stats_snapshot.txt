@@ -1,0 +1,2 @@
+CONTAINER ID   NAME                   CPU %     MEM USAGE / LIMIT   MEM %     NET I/O         BLOCK I/O        PIDS
+f3528a22b37f   sen421-control-plane   29.04%    2.098GiB / 6GiB     34.96%    122kB / 2.9MB   1.63GB / 3.1GB   398

@@ -1,0 +1,4 @@
+NAME                             READY   STATUS    RESTARTS   AGE     IP           NODE                   NOMINATED NODE   READINESS GATES
+sentiment-api-6ddb479b9d-5h6pd   1/1     Running   0          37m     10.244.0.5   sen421-control-plane   <none>           <none>
+sentiment-api-6ddb479b9d-gxwps   1/1     Running   0          6m44s   10.244.0.6   sen421-control-plane   <none>           <none>
+sentiment-api-6ddb479b9d-xm4cp   1/1     Running   0          6m44s   10.244.0.7   sen421-control-plane   <none>           <none>
