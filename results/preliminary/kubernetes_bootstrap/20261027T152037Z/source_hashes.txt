@@ -1,0 +1,2 @@
+87a6c4218bfbf1cce16f7dfb9286da132d607b22b2e4e80c64ff39d64386a8e6  k8s/kind-config.yaml
+da4dafb52a21505e0705ed4a9c8aaa5cbe74a0be66099333ea9687aaf78cfb81  scripts/create_cluster.sh

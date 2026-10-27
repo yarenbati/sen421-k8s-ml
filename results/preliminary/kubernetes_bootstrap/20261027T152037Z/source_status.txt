@@ -1,0 +1,4 @@
+?? docs/kubernetes_setup.md
+?? k8s/
+?? results/preliminary/kubernetes_bootstrap/
+?? scripts/create_cluster.sh

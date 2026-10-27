@@ -1,0 +1,10 @@
+NAMESPACE            NAME                                           READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMINATED NODE   READINESS GATES
+kube-system          coredns-559f6c778d-sdrbc                       1/1     Running   0          23s   10.244.0.4   sen421-control-plane   <none>           <none>
+kube-system          coredns-559f6c778d-wpdtc                       1/1     Running   0          23s   10.244.0.3   sen421-control-plane   <none>           <none>
+kube-system          etcd-sen421-control-plane                      1/1     Running   0          33s   172.18.0.2   sen421-control-plane   <none>           <none>
+kube-system          kindnet-6fhfj                                  1/1     Running   0          23s   172.18.0.2   sen421-control-plane   <none>           <none>
+kube-system          kube-apiserver-sen421-control-plane            1/1     Running   0          33s   172.18.0.2   sen421-control-plane   <none>           <none>
+kube-system          kube-controller-manager-sen421-control-plane   1/1     Running   0          33s   172.18.0.2   sen421-control-plane   <none>           <none>
+kube-system          kube-proxy-4qnnt                               1/1     Running   0          23s   172.18.0.2   sen421-control-plane   <none>           <none>
+kube-system          kube-scheduler-sen421-control-plane            1/1     Running   0          33s   172.18.0.2   sen421-control-plane   <none>           <none>
+local-path-storage   local-path-provisioner-75f7fc7dc5-8chk7        1/1     Running   0          23s   10.244.0.2   sen421-control-plane   <none>           <none>
