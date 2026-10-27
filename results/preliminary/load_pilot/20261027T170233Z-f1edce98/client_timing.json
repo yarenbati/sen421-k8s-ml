@@ -1,0 +1,11 @@
+{
+  "test_started_at_epoch_s": 1793120556.8614316,
+  "test_stopped_at_epoch_s": 1793120617.1473885,
+  "elapsed_test_to_stop_s": 60.289539956000226,
+  "load_process_cpu_s": 1.7366080870000002,
+  "locust_cpu_warning_emitted": false,
+  "locust_request_count": 434,
+  "locust_failure_count": 0,
+  "requested_users": 6,
+  "requested_run_time_s": 60
+}
