@@ -1,0 +1,91 @@
+{
+  "run": 2,
+  "container_name": "sen421-profile-1b3f64cd-2",
+  "valid": true,
+  "container_id": "193cf088e06b236e700df7fad0e5ded0a8114bd8ecfd75c8470ddcf515a401ac",
+  "configuration": {
+    "image": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+    "user": "10001:10001",
+    "nano_cpus": 1000000000,
+    "memory_bytes": 1610612736,
+    "memory_swap_bytes": 1610612736
+  },
+  "start_command_to_first_ready_s": 5.5355,
+  "load": {
+    "requested_seconds": 30,
+    "actual_seconds_including_drain": 30.581,
+    "clients": 4,
+    "requests": 223,
+    "errors": 0,
+    "success_latency_median_ms": 546.999,
+    "success_latency_max_ms": 594.776
+  },
+  "cgroup_lifetime_peak_mib_including_probes": 351.65234375,
+  "memory_events": {
+    "low": 0,
+    "high": 0,
+    "max": 0,
+    "oom": 0,
+    "oom_kill": 0,
+    "oom_group_kill": 0
+  },
+  "cpu_counter_delta": {
+    "usage_usec": 30622037,
+    "user_usec": 29790240,
+    "system_usec": 831796,
+    "nice_usec": 0,
+    "nr_periods": 308,
+    "nr_throttled": 286,
+    "throttled_usec": 362760,
+    "nr_bursts": 0,
+    "burst_usec": 0
+  },
+  "state_before_stop": {
+    "Status": "running",
+    "Running": true,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 7444,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-27T14:15:25.711558065Z",
+    "FinishedAt": "0001-01-01T00:00:00Z"
+  },
+  "sampling": {
+    "phases": {
+      "startup": {
+        "samples": 10,
+        "sampled_memory_max_mib": 264.6
+      },
+      "idle": {
+        "samples": 10,
+        "sampled_memory_max_mib": 340.2
+      },
+      "load": {
+        "samples": 61,
+        "sampled_memory_max_mib": 349.8
+      }
+    },
+    "total_samples": 82,
+    "max_observed_gap_s": 0.5010000000000012,
+    "lines_with_terminal_controls": 165,
+    "blank_or_control_only_lines_ignored": 83,
+    "parse_errors": []
+  },
+  "state_after_stop": {
+    "Status": "exited",
+    "Running": false,
+    "Paused": false,
+    "Restarting": false,
+    "OOMKilled": false,
+    "Dead": false,
+    "Pid": 0,
+    "ExitCode": 0,
+    "Error": "",
+    "StartedAt": "2026-10-27T14:15:25.711558065Z",
+    "FinishedAt": "2026-10-27T14:16:08.379711394Z"
+  },
+  "container_removed": true
+}

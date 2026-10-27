@@ -1,0 +1,42 @@
+{
+  "created_utc": "2026-10-27T14:14:39.480027+00:00",
+  "profiler_version": "2.0",
+  "image_tag": "sen421-ml:v1",
+  "image_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+  "git_commit": "6ca6abf94bbb81c04e557f9149dbb84ac7919630",
+  "git_status_porcelain": "?? docs/container_profile.md\n?? results/preliminary/container_profile/\n?? scripts/profile_container.py\n",
+  "profiler_sha256": "538a019232864280b311c59b0a8bfe470dc546ea8c0836df2dd3744cb8261d36",
+  "host_python": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "arguments": {
+    "image": "sen421-ml:v1",
+    "runs": 3,
+    "clients": 4,
+    "load_seconds": 30,
+    "idle_seconds": 5,
+    "ready_timeout": 120,
+    "port": 18080,
+    "output": "results/preliminary/container_profile"
+  },
+  "docker": {
+    "ServerVersion": "29.7.2",
+    "KernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+    "OSType": "linux",
+    "Architecture": "x86_64",
+    "NCPU": 22,
+    "MemTotal": 8023891968,
+    "CgroupVersion": "2"
+  },
+  "workload": {
+    "text": "This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. ",
+    "max_tokens_in_application": 128,
+    "model_revision": "714eb0fa89d2f80546fda750413ed43d93601a13",
+    "pattern": "closed_loop_no_think_time"
+  },
+  "limitations": [
+    "Preliminary one-container profile; not final Kubernetes results.",
+    "Fresh processes reuse host filesystem cache; image pull and create are excluded from startup timing.",
+    "CLI memory samples are rounded and phase attribution uses observation time.",
+    "cgroup peak includes file cache, kernel memory, and small docker exec probes.",
+    "The host-side load generator and Docker share the same computer."
+  ]
+}
