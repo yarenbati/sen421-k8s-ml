@@ -121,12 +121,6 @@ The dependency snapshot records package versions. The model revision and
 observed image ID support traceability; they do not make future image rebuilds
 bit-for-bit identical.
 
-## Learning and presentation notes
-
-- [Turkish progress and presentation notes](docs/presentation_notes_tr.md)
-- [GitHub and portfolio workflow](docs/github_portfolio_tr.md)
-
 AI assistance was used in preparing code, troubleshooting, and documentation.
 The recorded Docker/model runs were executed on the developer's own machine.
 The course submission should describe the actual scope of AI assistance.
-

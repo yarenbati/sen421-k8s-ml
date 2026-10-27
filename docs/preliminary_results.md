@@ -7,10 +7,9 @@ Kubernetes pilot, not the final comparative experiment report.
 
 - Valid session: `results/preliminary/container_profile/20261027T141439Z-1b3f64cd/`.
 - Session timestamps in directory names are UTC.
-- Source checkpoints already confirmed: `6cad259` (API and initial measurements)
-  and `6ca6abf` (containerization and resource snapshots).
-- The subsequent profiler/documentation commit has not yet been confirmed in
-  the shared execution log. Its hash should be recorded after committing.
+- Confirmed checkpoints: `6cad259` (API and initial measurements), `6ca6abf`
+  (containerization and resource snapshots), `caae181` (validated profiler and
+  raw evidence), and `12b1cd3` (initial README and measurement documentation).
 - Profiler version: 2.0.
 - Image tag: `sen421-ml:v1`.
 - Observed image ID:
@@ -127,4 +126,3 @@ Accessed 27 October 2026:
 - [Docker memory and swap limits](https://docs.docker.com/engine/containers/resource_constraints/)
 - [Linux cgroup v2, memory interfaces and ownership](https://docs.kernel.org/admin-guide/cgroup-v2.html)
 - [Docker CLI streaming renderer](https://github.com/docker/cli/blob/master/cli/command/container/stats.go)
-
