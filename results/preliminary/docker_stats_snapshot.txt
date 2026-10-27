@@ -1,0 +1,2 @@
+CONTAINER ID   NAME         CPU %     MEM USAGE / LIMIT   MEM %     NET I/O           BLOCK I/O     PIDS
+037a56b4c8f7   sen421-api   0.16%     338.4MiB / 1.5GiB   22.03%    2.49kB / 1.33kB   21.8MB / 0B   4

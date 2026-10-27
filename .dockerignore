@@ -1,0 +1,11 @@
+# Include only the files used by this first image.
+**
+!Dockerfile
+!.dockerignore
+!requirements.snapshot.txt
+!app/
+app/**
+!app/*.py
+!scripts/
+scripts/**
+!scripts/cache_model.py
