@@ -1,0 +1,18 @@
+{
+  "protocol_version": 2,
+  "test_started_at_epoch_s": 1793124727.2287335,
+  "test_stopping_at_epoch_s": 1793124787.2531357,
+  "test_stopped_at_epoch_s": 1793124787.3447134,
+  "elapsed_test_to_stop_s": 60.12030075399889,
+  "active_generation_s": 60.02872568199746,
+  "drain_s": 0.091575072001433,
+  "pilot_timer_stop_requested_s": 60.001314574998105,
+  "pilot_timer_fired": true,
+  "native_run_time_s": 0,
+  "load_process_cpu_s": 0.8102869119999999,
+  "locust_cpu_warning_emitted": false,
+  "locust_request_count": 325,
+  "locust_failure_count": 0,
+  "requested_users": 1,
+  "requested_run_time_s": 60
+}

@@ -1,0 +1,121 @@
+{
+  "complete": true,
+  "protocol_version": 2,
+  "valid": true,
+  "failures": [],
+  "locust_exit_code": 0,
+  "requests": 325,
+  "errors": 0,
+  "successful_request_latency_ms": {
+    "n": 325,
+    "mean": 184.71099220919243,
+    "median": 171.5507480002998,
+    "p95_linear": 238.93204159830933,
+    "maximum": 1351.0916150007688
+  },
+  "completed_requests_per_s_including_drain": 5.405827913766427,
+  "successful_requests_per_s_including_drain": 5.405827913766427,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-5h6pd": 109,
+    "sentiment-api-6ddb479b9d-gxwps": 115,
+    "sentiment-api-6ddb479b9d-xm4cp": 101
+  },
+  "client_timing": {
+    "protocol_version": 2,
+    "test_started_at_epoch_s": 1793124727.2287335,
+    "test_stopping_at_epoch_s": 1793124787.2531357,
+    "test_stopped_at_epoch_s": 1793124787.3447134,
+    "elapsed_test_to_stop_s": 60.12030075399889,
+    "active_generation_s": 60.02872568199746,
+    "drain_s": 0.091575072001433,
+    "pilot_timer_stop_requested_s": 60.001314574998105,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 0.8102869119999999,
+    "locust_cpu_warning_emitted": false,
+    "locust_request_count": 325,
+    "locust_failure_count": 0,
+    "requested_users": 1,
+    "requested_run_time_s": 60
+  },
+  "periodic_csv_request_count": 324,
+  "periodic_csv_failure_count": 0,
+  "resource_samples": 13,
+  "largest_sample_gap_s": 5.177392949000932,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-5h6pd": {
+      "distinct_metric_timestamps": 5,
+      "sampled_max_cpu_cores": 0.39079293400000004,
+      "sampled_max_working_set_mib": 375.58984375
+    },
+    "sentiment-api-6ddb479b9d-gxwps": {
+      "distinct_metric_timestamps": 4,
+      "sampled_max_cpu_cores": 0.366014577,
+      "sampled_max_working_set_mib": 348.87890625
+    },
+    "sentiment-api-6ddb479b9d-xm4cp": {
+      "distinct_metric_timestamps": 4,
+      "sampled_max_cpu_cores": 0.38266421100000003,
+      "sampled_max_working_set_mib": 347.62890625
+    }
+  },
+  "cgroup_observations": {
+    "node": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3067.37890625,
+      "lifetime_peak_after_mib": 3067.37890625,
+      "cpu_usage_delta_s": 71.225913,
+      "cpu_throttled_delta_s": 0.0
+    },
+    "sentiment-api-6ddb479b9d-5h6pd": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 490.5625,
+      "lifetime_peak_after_mib": 490.5625,
+      "cpu_usage_delta_s": 19.820378,
+      "cpu_throttled_delta_s": 0.000662
+    },
+    "sentiment-api-6ddb479b9d-gxwps": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 469.1171875,
+      "lifetime_peak_after_mib": 469.1171875,
+      "cpu_usage_delta_s": 20.377272,
+      "cpu_throttled_delta_s": 0.026546
+    },
+    "sentiment-api-6ddb479b9d-xm4cp": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 483.078125,
+      "lifetime_peak_after_mib": 483.078125,
+      "cpu_usage_delta_s": 19.654037,
+      "cpu_throttled_delta_s": 0.051006
+    }
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261027T181202Z-d31edb8a"
+}
