@@ -2,7 +2,8 @@
 
 Recorded on 29 October 2026 from development-machine terminal summaries.
 These are exploratory observations using timing protocol 2. Each row describes
-one run; they are not replicate averages or final experiment results.
+one run; they are not replicate averages or final experiment results. The
+historical comparison below is retained, followed by two same-session runs.
 
 ## Sessions and comparable settings
 
@@ -115,27 +116,98 @@ with zero restarts and returned resource metrics before measurement. This
 was test preparation, not a timed self-healing or rolling-update experiment.
 The original incomplete attempt must not be relabelled as valid.
 
+## Same-session three-replica pilots
+
+After the one-replica evidence was committed and pushed at `fde1c1e`, the
+Deployment was scaled to three. The additional pods were `9n44n` and `f89sz`;
+the existing `pgp2b` pod remained. All three were Ready with zero restarts.
+The pre-run `kubectl top` output initially listed only the existing pod.
+Both subsequent load summaries nevertheless passed the current protocol's
+collection checks, with multiple distinct metric timestamps for every pod.
+Future final-run preflight must explicitly wait for metrics for all Ready
+pods, in addition to a separate defined load warm-up.
+
+The following runs used the same six-user, 60 s protocol-2 settings. Their
+recorded load intervals were sequential and did not overlap. Both are
+retained; the second is not a replacement for the first.
+
+| Metric | A: one replica | B1: three replicas | B2: three replicas |
+| --- | ---: | ---: | ---: |
+| Session time/suffix (UTC, 29 October) | `124246Z-ea8d210f` | `125050Z-b28fd452` | `125253Z-519d6458` |
+| Completed requests | 387 | 537 | 581 |
+| Errors | 0 | 0 | 0 |
+| Successful completions/s including drain | 6.3584 | 8.8131 | 9.5562 |
+| Mean latency (ms) | 937.6116 | 674.9779 | 624.0422 |
+| Median latency (ms) | 928.9023 | 631.3558 | 555.8053 |
+| p95 latency (ms) | 1070.5766 | 1206.2274 | 1314.5878 |
+| Maximum latency (ms) | 1240.9160 | 1598.2521 | 1821.0741 |
+| Active generation (s) | 60.015607 | 60.020808 | 60.027973 |
+| Drain (s) | 0.848496 | 0.910899 | 0.770389 |
+
+Relative to A, B1 completed 38.61% more requests/s and B2 completed 50.29%
+more. Their p95 latencies were respectively 12.67% and 22.79% higher. Lower
+mean latency and higher throughput therefore coexisted with a higher p95.
+The higher p95 remained in the same running session. This reduces the
+different-day concern but does not establish its cause or remove run-order,
+pod-age, cache, power, thermal and host-activity effects. Power conditions
+were not included in the supplied terminal evidence and are not assumed
+to have been independently verified.
+
+There is one A observation and two B observations in this same-session
+sequence, not three independent repetitions per configuration. Do not pool
+the requests as independent experimental replicates, average per-run p95s
+and label the result a combined p95, or claim a statistically reliable
+configuration winner. The historical B run remains available separately.
+
+### Routing and resources for the two additional runs
+
+| Pod suffix | B1 validated requests | B2 validated requests | B1 max working set (MiB) | B2 max working set (MiB) |
+| --- | ---: | ---: | ---: | ---: |
+| `9n44n` | 177 | 187 | 347.7344 | 347.4492 |
+| `f89sz` | 180 | 200 | 344.8281 | 347.0312 |
+| `pgp2b` | 180 | 194 | 469.1289 | 470.3359 |
+
+The full prefix was `sentiment-api-6ddb479b9d-`. All expected pods served
+validated responses. Close aggregate counts demonstrate distribution across
+pods; they do not prove equal instantaneous queues or explain tail latency.
+Per-pod maximum working sets are not simultaneous aggregate measurements.
+
+Both runs reported `complete: true`, `valid: true`, no failures, a fired
+aligned timer, Locust exit code 0 and no Locust high-CPU warning. Each retained
+13 resource polls. B1 had 4-5 distinct metric timestamps per pod and a largest
+polling gap of 5.7909 s; B2 had 6 per pod and a largest gap of 5.1225 s.
+Locust process CPU times were 1.9289 s and 1.9461 s respectively. Their final
+event counters agreed with raw request counts of 537 and 581. The periodic
+CSV snapshots held 531 and 575 respectively.
+
+No node or API-container memory-event counters increased in either run,
+including OOM and OOM-kill. The node lifetime peak remained 3072.148438 MiB
+before and after both runs. This old peak does not measure the new load-only
+peak or establish spare capacity for rolling-update overlap. Recorded
+per-container CPU throttling does not by itself diagnose a thread error.
+
 ## Next controlled checkpoint
 
-Repeat the three-replica, six-user pilot in the current running session using
-the same protocol, image, payload, connection policy and resource limits.
-Wait for all three API pods to be Ready with zero restarts and for metrics
-to be available for each. Keep the laptop's power state and host activity
-consistent, and record any changes. This repeat reduces the different-day
-confound; a single same-session pair still does not isolate replica count.
+Prepare configuration C, a CPU-based HPA with one to three replicas. First
+verify that it can read CPU metrics and converge to one Ready pod without
+load. The configuration and setup process are in [hpa_setup.md](hpa_setup.md).
+CPU utilization targets are an experimental control, not a p95 guarantee.
+An HPA-aware load collector must record changing pod identities and replica
+counts; the existing fixed-replica runner deliberately rejects an active HPA.
 
-Retain the historical three-replica run as well as the new run. Inspect
-latencies and per-pod request distribution, then complete capacity checks
-and final workload/warm-up definitions. Final A/B/C experiments require the
-planned independent repeated runs, deliberate run ordering, and mean and
-spread across runs. Requests within one run are not independent experiment
-replicates. A configuration recommendation must use the final latency,
-throughput, resource and resilience evidence together.
+Final A/B/C experiments still require a frozen workload and warm-up protocol,
+the planned independent repetitions, deliberate run ordering, and mean and
+spread across runs. Additional startup and rolling-update headroom, timed
+resilience experiments, cost analysis, security evidence and the final
+configuration recommendation remain separate milestones. A recommendation
+must consider latency, throughput, resources and resilience together.
 
 ## Evidence links
 
 - [A: one-replica summary](../results/preliminary/load_pilot/20261029T124246Z-ea8d210f/summary.json)
 - [B: historical three-replica summary](../results/preliminary/load_pilot/20261027T181309Z-4cbe6965/summary.json)
+- [B1: same-session three-replica summary](../results/preliminary/load_pilot/20261029T125050Z-b28fd452/summary.json)
+- [B2: same-session three-replica summary](../results/preliminary/load_pilot/20261029T125253Z-519d6458/summary.json)
 - [Incomplete preflight attempt](../results/preliminary/load_pilot/20261029T123327Z-9fb65e71/summary.json)
 - [Earlier protocol-2 concurrency pilots](load_pilot_v2_results.md)
 - [Load protocol and metric definitions](load_pilot.md)
