@@ -1,0 +1,81 @@
+{
+  "complete": true,
+  "protocol_version": 2,
+  "valid": true,
+  "failures": [],
+  "locust_exit_code": 0,
+  "requests": 387,
+  "errors": 0,
+  "successful_request_latency_ms": {
+    "n": 387,
+    "mean": 937.6115735865521,
+    "median": 928.9023450000968,
+    "p95_linear": 1070.5766347000008,
+    "maximum": 1240.9159849999014
+  },
+  "completed_requests_per_s_including_drain": 6.3584277145877595,
+  "successful_requests_per_s_including_drain": 6.3584277145877595,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-pgp2b": 387
+  },
+  "client_timing": {
+    "protocol_version": 2,
+    "test_started_at_epoch_s": 1793277768.7227402,
+    "test_stopping_at_epoch_s": 1793277828.7341638,
+    "test_stopped_at_epoch_s": 1793277829.582663,
+    "elapsed_test_to_stop_s": 60.86410310399992,
+    "active_generation_s": 60.015606946999924,
+    "drain_s": 0.8484961569999996,
+    "pilot_timer_stop_requested_s": 60.000787989999935,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 0.909926137,
+    "locust_cpu_warning_emitted": false,
+    "locust_request_count": 387,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 60
+  },
+  "periodic_csv_request_count": 381,
+  "periodic_csv_failure_count": 0,
+  "resource_samples": 13,
+  "largest_sample_gap_s": 6.092097323999951,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-pgp2b": {
+      "distinct_metric_timestamps": 5,
+      "sampled_max_cpu_cores": 0.999024369,
+      "sampled_max_working_set_mib": 394.34765625
+    }
+  },
+  "cgroup_observations": {
+    "node": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3072.1484375,
+      "lifetime_peak_after_mib": 3072.1484375,
+      "cpu_usage_delta_s": 71.14446,
+      "cpu_throttled_delta_s": 0.0
+    },
+    "sentiment-api-6ddb479b9d-pgp2b": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 513.4609375,
+      "lifetime_peak_after_mib": 565.66796875,
+      "cpu_usage_delta_s": 60.822508,
+      "cpu_throttled_delta_s": 0.611845
+    }
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261029T124246Z-ea8d210f"
+}

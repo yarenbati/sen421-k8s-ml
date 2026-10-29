@@ -1,0 +1,5 @@
+E1029 15:33:28.794859    2902 memcache.go:381] "Couldn't get current server API group list" err="Get \"https://127.0.0.1:41427/api?timeout=10s\": dial tcp 127.0.0.1:41427: connect: connection refused"
+E1029 15:33:28.795085    2902 memcache.go:381] "Couldn't get current server API group list" err="Get \"https://127.0.0.1:41427/api?timeout=10s\": dial tcp 127.0.0.1:41427: connect: connection refused"
+E1029 15:33:28.796503    2902 memcache.go:381] "Couldn't get current server API group list" err="Get \"https://127.0.0.1:41427/api?timeout=10s\": dial tcp 127.0.0.1:41427: connect: connection refused"
+E1029 15:33:28.796724    2902 memcache.go:381] "Couldn't get current server API group list" err="Get \"https://127.0.0.1:41427/api?timeout=10s\": dial tcp 127.0.0.1:41427: connect: connection refused"
+The connection to the server 127.0.0.1:41427 was refused - did you specify the right host or port?
