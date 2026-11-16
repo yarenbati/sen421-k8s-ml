@@ -1,0 +1,8 @@
+HTTP/1.1 200 OK
+Server: nginx/1.30.6
+Date: Mon, 16 Nov 2026 19:14:26 GMT
+Content-Type: application/json
+Content-Length: 126
+Connection: close
+x-pod-name: sentiment-api-6ddb479b9d-9n44n
+

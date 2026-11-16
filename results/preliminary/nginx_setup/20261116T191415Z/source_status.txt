@@ -1,0 +1,7 @@
+?? docs/hpa_idle_results.md
+?? docs/hpa_pilot.md
+?? k8s/nginx/
+?? load/hpa_locustfile.py
+?? results/preliminary/hpa_pilot/
+?? results/preliminary/nginx_setup/
+?? scripts/run_hpa_pilot.py
