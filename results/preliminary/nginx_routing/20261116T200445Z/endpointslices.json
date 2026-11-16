@@ -1,0 +1,102 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "addressType": "IPv4",
+            "apiVersion": "discovery.k8s.io/v1",
+            "endpoints": [
+                {
+                    "addresses": [
+                        "10.244.0.6"
+                    ],
+                    "conditions": {
+                        "ready": true,
+                        "serving": true,
+                        "terminating": false
+                    },
+                    "nodeName": "sen421-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "sentiment-api-6ddb479b9d-9n44n",
+                        "namespace": "sen421",
+                        "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+                    }
+                },
+                {
+                    "addresses": [
+                        "10.244.0.8"
+                    ],
+                    "conditions": {
+                        "ready": true,
+                        "serving": true,
+                        "terminating": false
+                    },
+                    "nodeName": "sen421-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "sentiment-api-6ddb479b9d-p5kc5",
+                        "namespace": "sen421",
+                        "uid": "06020ae1-2f4a-4408-aa77-f91634328437"
+                    }
+                },
+                {
+                    "addresses": [
+                        "10.244.0.9"
+                    ],
+                    "conditions": {
+                        "ready": true,
+                        "serving": true,
+                        "terminating": false
+                    },
+                    "nodeName": "sen421-control-plane",
+                    "targetRef": {
+                        "kind": "Pod",
+                        "name": "sentiment-api-6ddb479b9d-g5hwb",
+                        "namespace": "sen421",
+                        "uid": "53651ea0-39ed-40e1-ba56-6df819774923"
+                    }
+                }
+            ],
+            "kind": "EndpointSlice",
+            "metadata": {
+                "annotations": {
+                    "endpoints.kubernetes.io/last-change-trigger-time": "2026-11-16T20:05:04Z"
+                },
+                "creationTimestamp": "2026-10-27T15:48:17Z",
+                "generateName": "sentiment-api-",
+                "generation": 36,
+                "labels": {
+                    "app.kubernetes.io/name": "sentiment-api",
+                    "app.kubernetes.io/part-of": "sen421",
+                    "endpointslice.kubernetes.io/managed-by": "endpointslice-controller.k8s.io",
+                    "kubernetes.io/service-name": "sentiment-api"
+                },
+                "name": "sentiment-api-8tnnx",
+                "namespace": "sen421",
+                "ownerReferences": [
+                    {
+                        "apiVersion": "v1",
+                        "blockOwnerDeletion": true,
+                        "controller": true,
+                        "kind": "Service",
+                        "name": "sentiment-api",
+                        "uid": "2c2fc6e9-d466-4d3b-89ec-03403b56343e"
+                    }
+                ],
+                "resourceVersion": "59771",
+                "uid": "ff3ba547-2861-463b-b586-5f223ffe52da"
+            },
+            "ports": [
+                {
+                    "name": "http",
+                    "port": 8000,
+                    "protocol": "TCP"
+                }
+            ]
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
