@@ -1,0 +1,1779 @@
+{
+    "apiVersion": "v1",
+    "items": [
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:05Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:05Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e3005f4df664e4",
+                "namespace": "sen421",
+                "resourceVersion": "20285",
+                "uid": "395bc75f-ae3e-4c0d-910e-c98fd8116fdb"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e3005f6f26d0ba",
+                "namespace": "sen421",
+                "resourceVersion": "20306",
+                "uid": "2d7fb964-65d1-46e1-9259-b4eea7a96a13"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e3005f7f46c112",
+                "namespace": "sen421",
+                "resourceVersion": "20323",
+                "uid": "78eabbca-d4fe-4e21-aa07-f8a2ac81d2d9"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e3005f854766b8",
+                "namespace": "sen421",
+                "resourceVersion": "20328",
+                "uid": "324a6e2e-38c8-437c-9dd1-ed370f821ee6"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:15Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.5:8000/ready\": dial tcp 10.244.0.5:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:07Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e3005fc5437896",
+                "namespace": "sen421",
+                "resourceVersion": "20370",
+                "uid": "cdce31c1-46f1-447a-96cc-82d1910172a1"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Stopping container api",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e30095e803606c",
+                "namespace": "sen421",
+                "resourceVersion": "20768",
+                "uid": "a637e7df-c3d2-471c-9c59-12b180ed3fcc"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-5h6pd",
+                "namespace": "sen421",
+                "resourceVersion": "2946",
+                "uid": "fdfaa9f8-114a-4cf7-8210-58ea030357b5"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:05Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.5:8000/ready\": dial tcp 10.244.0.5:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:05Z",
+                "name": "sentiment-api-6ddb479b9d-5h6pd.18e300972ed00415",
+                "namespace": "sen421",
+                "resourceVersion": "20779",
+                "uid": "c4fb18bf-de58-46ef-bf0e-c71526b95e44"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-10-29T12:50:09.934464Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-9n44n",
+                "namespace": "sen421",
+                "resourceVersion": "21507",
+                "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned sen421/sentiment-api-6ddb479b9d-9n44n to sen421-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:09Z",
+                "name": "sentiment-api-6ddb479b9d-9n44n.18e30107de97baa4",
+                "namespace": "sen421",
+                "resourceVersion": "21513",
+                "uid": "f9ec5ed1-7ada-4952-b0cf-5d60adedeec2"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-sen421-control-plane",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-9n44n",
+                "namespace": "sen421",
+                "resourceVersion": "21509",
+                "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-9n44n.18e30107fd2c14a4",
+                "namespace": "sen421",
+                "resourceVersion": "21523",
+                "uid": "1c499fd2-082b-4c5e-b6de-310b4a80bf8b"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-9n44n",
+                "namespace": "sen421",
+                "resourceVersion": "21509",
+                "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-9n44n.18e30108005fbef0",
+                "namespace": "sen421",
+                "resourceVersion": "21526",
+                "uid": "0a8dbc02-9e38-496b-b110-2a5484cded20"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-9n44n",
+                "namespace": "sen421",
+                "resourceVersion": "21509",
+                "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-9n44n.18e30108056b4e85",
+                "namespace": "sen421",
+                "resourceVersion": "21527",
+                "uid": "05577d6d-cfe0-49a3-85bc-45417d210810"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-9n44n",
+                "namespace": "sen421",
+                "resourceVersion": "21509",
+                "uid": "a679fbca-249b-4d5c-9a25-17b91f1d940e"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:16Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.11:8000/ready\": dial tcp 10.244.0.11:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:12Z",
+                "name": "sentiment-api-6ddb479b9d-9n44n.18e3010868e9a5b6",
+                "namespace": "sen421",
+                "resourceVersion": "21549",
+                "uid": "7c6e255e-30ca-4d29-ad45-eaa0531b4f1f"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-10-29T12:50:09.921226Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21503",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned sen421/sentiment-api-6ddb479b9d-f89sz to sen421-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:09Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e30107ddcdaa1b",
+                "namespace": "sen421",
+                "resourceVersion": "21512",
+                "uid": "2253315c-e08a-4e99-9c22-ac3d8ec14833"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-sen421-control-plane",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e30107fce90346",
+                "namespace": "sen421",
+                "resourceVersion": "21521",
+                "uid": "6d6758c2-a8e6-4d2e-8213-0b17504ae778"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e30107ffa703ab",
+                "namespace": "sen421",
+                "resourceVersion": "21525",
+                "uid": "95cad790-08de-41d1-820b-0878c50ba0c2"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:10Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:10Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e30108056b4e59",
+                "namespace": "sen421",
+                "resourceVersion": "21528",
+                "uid": "ce7ac6b6-a4d0-46ad-92c7-e82b3308783b"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:16Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.10:8000/ready\": dial tcp 10.244.0.10:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:12Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e3010868631abf",
+                "namespace": "sen421",
+                "resourceVersion": "21548",
+                "uid": "b7d95087-bbf6-4d08-9110-e3fe7b1125d0"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:11:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:11:10Z",
+            "message": "Stopping container api",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:11:10Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e3022d4b2647e2",
+                "namespace": "sen421",
+                "resourceVersion": "23338",
+                "uid": "334472d4-2ffe-435c-954d-fed3a4de3976"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:11:16Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-f89sz",
+                "namespace": "sen421",
+                "resourceVersion": "21506",
+                "uid": "322c0b27-66ba-471d-bf2d-b612ac89bdeb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:11:16Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.10:8000/ready\": dial tcp 10.244.0.10:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:11:16Z",
+                "name": "sentiment-api-6ddb479b9d-f89sz.18e3022eb028c75a",
+                "namespace": "sen421",
+                "resourceVersion": "23355",
+                "uid": "c367fe56-8ce5-4d71-96c9-4fb91a6ae1fe"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:05Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:05Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e3005f4e900be4",
+                "namespace": "sen421",
+                "resourceVersion": "20288",
+                "uid": "a171fdbe-bc55-46d8-825a-7e960c5b2f45"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e3005f754abb94",
+                "namespace": "sen421",
+                "resourceVersion": "20310",
+                "uid": "d36d3da7-8195-485a-acaa-6b56b0733d7b"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e3005f870a4cf0",
+                "namespace": "sen421",
+                "resourceVersion": "20331",
+                "uid": "230a25ba-7c79-4180-8add-4d5179c2ef05"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:07Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:07Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e3005f917730b2",
+                "namespace": "sen421",
+                "resourceVersion": "20339",
+                "uid": "8ef8d13b-4055-4988-bc5b-3db03625c40e"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:15Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.8:8000/ready\": dial tcp 10.244.0.8:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:07Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e3005fc5d7fe02",
+                "namespace": "sen421",
+                "resourceVersion": "20372",
+                "uid": "c47b1576-0943-46fd-be62-abc0741a402b"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Stopping container api",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e30095e8009ca4",
+                "namespace": "sen421",
+                "resourceVersion": "20765",
+                "uid": "db2877fa-e06a-4756-9123-e20dd1b60690"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-gxwps",
+                "namespace": "sen421",
+                "resourceVersion": "5610",
+                "uid": "f5e95415-d7ca-438b-ae06-8c3d81d44d95"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:05Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.8:8000/ready\": dial tcp 10.244.0.8:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:05Z",
+                "name": "sentiment-api-6ddb479b9d-gxwps.18e300972fa85109",
+                "namespace": "sen421",
+                "resourceVersion": "20781",
+                "uid": "407403a3-6607-44a8-a930-9391c0693d79"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "action": "Binding",
+            "apiVersion": "v1",
+            "eventTime": "2026-10-29T12:42:10.102933Z",
+            "firstTimestamp": null,
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20808",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": null,
+            "message": "Successfully assigned sen421/sentiment-api-6ddb479b9d-pgp2b to sen421-control-plane",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e300982667b3e4",
+                "namespace": "sen421",
+                "resourceVersion": "20814",
+                "uid": "d284b2f0-345c-41cf-965d-9b446413ba4a"
+            },
+            "reason": "Scheduled",
+            "reportingComponent": "default-scheduler",
+            "reportingInstance": "default-scheduler-sen421-control-plane",
+            "source": {},
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:10Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e3009846a3746d",
+                "namespace": "sen421",
+                "resourceVersion": "20820",
+                "uid": "fc6664e6-b737-4583-8abb-34bec2cb28b7"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:10Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e3009848bc56ce",
+                "namespace": "sen421",
+                "resourceVersion": "20822",
+                "uid": "adbc9f24-41c3-46e3-8777-2d24299f6ce6"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:10Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:10Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e300984fdb087c",
+                "namespace": "sen421",
+                "resourceVersion": "20823",
+                "uid": "1f15ed3f-75bb-4a97-b9e7-9f01c4fbd0e8"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 3,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:12Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:16Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.9:8000/ready\": dial tcp 10.244.0.9:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:12Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e30098b17dff0c",
+                "namespace": "sen421",
+                "resourceVersion": "20837",
+                "uid": "699289ea-93fe-4bbb-ac9a-969cbb2880e5"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:10:40Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:10:40Z",
+            "message": "Stopping container api",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:10:40Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e302264cd8a8f7",
+                "namespace": "sen421",
+                "resourceVersion": "23276",
+                "uid": "03c607f2-6f80-4151-a7a9-69129fecd128"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:10:46Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-pgp2b",
+                "namespace": "sen421",
+                "resourceVersion": "20812",
+                "uid": "1f124a58-c2db-418f-820d-b957e6846a58"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:10:46Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.9:8000/ready\": dial tcp 10.244.0.9:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:10:46Z",
+                "name": "sentiment-api-6ddb479b9d-pgp2b.18e30227bda3d3f4",
+                "namespace": "sen421",
+                "resourceVersion": "23289",
+                "uid": "4557d448-dcf8-4602-a90b-4e019efe921e"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:05Z",
+            "message": "Pod sandbox changed, it will be killed and re-created.",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:05Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e3005f4e28449e",
+                "namespace": "sen421",
+                "resourceVersion": "20287",
+                "uid": "b59bc41a-fe6b-48c3-bf26-7ab6c9940f03"
+            },
+            "reason": "SandboxChanged",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container image \"sen421-ml:v1\" already present on machine and can be accessed by the pod",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e3005f76308bfb",
+                "namespace": "sen421",
+                "resourceVersion": "20312",
+                "uid": "b039a13f-92e4-41f7-b0ec-fb440f56999d"
+            },
+            "reason": "Pulled",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:06Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:06Z",
+            "message": "Container created",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:06Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e3005f87694c15",
+                "namespace": "sen421",
+                "resourceVersion": "20332",
+                "uid": "53b41a33-7725-453f-9448-5d2364cf2995"
+            },
+            "reason": "Created",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:07Z",
+            "message": "Container started",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:07Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e3005f916a3bd4",
+                "namespace": "sen421",
+                "resourceVersion": "20338",
+                "uid": "9fa8d501-cb55-431e-9685-f886497d9479"
+            },
+            "reason": "Started",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 5,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:38:07Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:38:15Z",
+            "message": "Startup probe failed: Get \"http://10.244.0.7:8000/ready\": dial tcp 10.244.0.7:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:38:07Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e3005fc56fc636",
+                "namespace": "sen421",
+                "resourceVersion": "20371",
+                "uid": "5dff245c-29d4-4f06-9b49-a3349876e595"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Stopping container api",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e30095e7f907ea",
+                "namespace": "sen421",
+                "resourceVersion": "20760",
+                "uid": "a65d7f84-80df-44cd-a78f-b05e16147958"
+            },
+            "reason": "Killing",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:05Z",
+            "involvedObject": {
+                "apiVersion": "v1",
+                "fieldPath": "spec.containers{api}",
+                "kind": "Pod",
+                "name": "sentiment-api-6ddb479b9d-xm4cp",
+                "namespace": "sen421",
+                "resourceVersion": "5614",
+                "uid": "091a5ae2-ac9a-434b-8009-ba45ecb2d63b"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:05Z",
+            "message": "Readiness probe failed: Get \"http://10.244.0.7:8000/ready\": dial tcp 10.244.0.7:8000: connect: connection refused",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:05Z",
+                "name": "sentiment-api-6ddb479b9d-xm4cp.18e300972ed6a798",
+                "namespace": "sen421",
+                "resourceVersion": "20780",
+                "uid": "b422f106-8aa6-41ed-a023-e26d1ecc0803"
+            },
+            "reason": "Unhealthy",
+            "reportingComponent": "kubelet",
+            "reportingInstance": "sen421-control-plane",
+            "source": {
+                "component": "kubelet",
+                "host": "sen421-control-plane"
+            },
+            "type": "Warning"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "20750",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Deleted pod: sentiment-api-6ddb479b9d-xm4cp",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d.18e30095e7acae18",
+                "namespace": "sen421",
+                "resourceVersion": "20756",
+                "uid": "3dbb2bcb-d0cb-4079-8e96-64810d97c126"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "20750",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Deleted pod: sentiment-api-6ddb479b9d-gxwps",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d.18e30095e7c43b04",
+                "namespace": "sen421",
+                "resourceVersion": "20761",
+                "uid": "842e2ac1-7ecf-44d0-a85a-0e960faa658c"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "20750",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Deleted pod: sentiment-api-6ddb479b9d-5h6pd",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api-6ddb479b9d.18e30095e7da9544",
+                "namespace": "sen421",
+                "resourceVersion": "20764",
+                "uid": "4375a3c0-4690-4f0f-aa4e-9769021f5585"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:10Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "20805",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:10Z",
+            "message": "Created pod: sentiment-api-6ddb479b9d-pgp2b",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api-6ddb479b9d.18e30098258bb5f6",
+                "namespace": "sen421",
+                "resourceVersion": "20810",
+                "uid": "04817b35-a35f-4da7-a4b2-a746a7676538"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:09Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "21501",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:09Z",
+            "message": "Created pod: sentiment-api-6ddb479b9d-f89sz",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:09Z",
+                "name": "sentiment-api-6ddb479b9d.18e30107dd30c7f6",
+                "namespace": "sen421",
+                "resourceVersion": "21505",
+                "uid": "8930a44e-4733-4adb-b627-a12c3d09c33a"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:09Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "21501",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:09Z",
+            "message": "Created pod: sentiment-api-6ddb479b9d-9n44n",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:09Z",
+                "name": "sentiment-api-6ddb479b9d.18e30107ddcee6c6",
+                "namespace": "sen421",
+                "resourceVersion": "21511",
+                "uid": "7e45c7c7-7201-49f5-9c3b-9a1c165137bb"
+            },
+            "reason": "SuccessfulCreate",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:10:40Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "23267",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:10:40Z",
+            "message": "Deleted pod: sentiment-api-6ddb479b9d-pgp2b",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:10:40Z",
+                "name": "sentiment-api-6ddb479b9d.18e302264c7ab6d7",
+                "namespace": "sen421",
+                "resourceVersion": "23272",
+                "uid": "1b06c12a-1bb4-4617-844c-818ef3a3d86c"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:11:10Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "ReplicaSet",
+                "name": "sentiment-api-6ddb479b9d",
+                "namespace": "sen421",
+                "resourceVersion": "23334",
+                "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:11:10Z",
+            "message": "Deleted pod: sentiment-api-6ddb479b9d-f89sz",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:11:10Z",
+                "name": "sentiment-api-6ddb479b9d.18e3022d4b1e84cf",
+                "namespace": "sen421",
+                "resourceVersion": "23340",
+                "uid": "bd82036a-0a0e-40fb-838d-626268bfe7e6"
+            },
+            "reason": "SuccessfulDelete",
+            "reportingComponent": "replicaset-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "replicaset-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:00Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "20749",
+                "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:00Z",
+            "message": "Scaled down replica set sentiment-api-6ddb479b9d from 3 to 0",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:00Z",
+                "name": "sentiment-api.18e30095e684cecf",
+                "namespace": "sen421",
+                "resourceVersion": "20755",
+                "uid": "0b8a9f6c-cc41-4d55-8133-34d1dee4926e"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:42:10Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "20804",
+                "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:42:10Z",
+            "message": "Scaled up replica set sentiment-api-6ddb479b9d from 0 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:42:10Z",
+                "name": "sentiment-api.18e30098248bc22b",
+                "namespace": "sen421",
+                "resourceVersion": "20806",
+                "uid": "310723d7-4faa-4cc8-a0d5-32760863f904"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T12:50:09Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "21500",
+                "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T12:50:09Z",
+            "message": "Scaled up replica set sentiment-api-6ddb479b9d from 1 to 3",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T12:50:09Z",
+                "name": "sentiment-api.18e30107dc063748",
+                "namespace": "sen421",
+                "resourceVersion": "21504",
+                "uid": "ab064e39-ee14-4f67-a3d6-7eaa4787ce25"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:10:40Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "23182",
+                "uid": "c4604140-2281-45ef-bcca-e171b9ae926f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:10:40Z",
+            "message": "New size: 2; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:10:40Z",
+                "name": "sentiment-api.18e302264b420444",
+                "namespace": "sen421",
+                "resourceVersion": "23268",
+                "uid": "8270519e-b7ab-415f-a086-64d9e66014f3"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:10:40Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "23265",
+                "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:10:40Z",
+            "message": "Scaled down replica set sentiment-api-6ddb479b9d from 3 to 2",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:10:40Z",
+                "name": "sentiment-api.18e302264bcd237e",
+                "namespace": "sen421",
+                "resourceVersion": "23269",
+                "uid": "fa305725-99fc-4398-b012-f85bd650c7dd"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:11:10Z",
+            "involvedObject": {
+                "apiVersion": "autoscaling/v2",
+                "kind": "HorizontalPodAutoscaler",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "23311",
+                "uid": "c4604140-2281-45ef-bcca-e171b9ae926f"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:11:10Z",
+            "message": "New size: 1; reason: All metrics below target",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:11:10Z",
+                "name": "sentiment-api.18e3022d49c306c5",
+                "namespace": "sen421",
+                "resourceVersion": "23332",
+                "uid": "8545900d-e2ad-45a7-80dd-0141a64c92d8"
+            },
+            "reason": "SuccessfulRescale",
+            "reportingComponent": "horizontal-pod-autoscaler",
+            "reportingInstance": "",
+            "source": {
+                "component": "horizontal-pod-autoscaler"
+            },
+            "type": "Normal"
+        },
+        {
+            "apiVersion": "v1",
+            "count": 1,
+            "eventTime": null,
+            "firstTimestamp": "2026-10-29T13:11:10Z",
+            "involvedObject": {
+                "apiVersion": "apps/v1",
+                "kind": "Deployment",
+                "name": "sentiment-api",
+                "namespace": "sen421",
+                "resourceVersion": "23331",
+                "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+            },
+            "kind": "Event",
+            "lastTimestamp": "2026-10-29T13:11:10Z",
+            "message": "Scaled down replica set sentiment-api-6ddb479b9d from 2 to 1",
+            "metadata": {
+                "creationTimestamp": "2026-10-29T13:11:10Z",
+                "name": "sentiment-api.18e3022d4a7e7f8d",
+                "namespace": "sen421",
+                "resourceVersion": "23335",
+                "uid": "582cbc5c-3a75-4ec7-a18d-7e5da130c286"
+            },
+            "reason": "ScalingReplicaSet",
+            "reportingComponent": "deployment-controller",
+            "reportingInstance": "",
+            "source": {
+                "component": "deployment-controller"
+            },
+            "type": "Normal"
+        }
+    ],
+    "kind": "List",
+    "metadata": {
+        "resourceVersion": ""
+    }
+}
