@@ -227,7 +227,130 @@ identified separately. Evidence is retained and any exclusion or repeat
 must have a recorded reason. A service failure and a measurement issue
 may occur in the same run and must both be reported.
 
-The current A/B pilot runner combines service failures and measurement
-issues under one `valid` flag. That flag alone must not select the
-final results. Final-run classification must be aligned with this
-protocol without rewriting historical raw evidence.
+The updated runners distinguish measurement issues from service
+outcomes. A/B additionally records separate request and resource
+measurement-validity flags. Request accounting version 1 records
+started, completed, and unresolved attempts. Status flags are screening
+information; eligibility is checked separately for each reported metric.
+Historical raw evidence is retained without rewriting earlier flags.
+
+## 5. Repetitions and execution order
+
+The nine planned load runs use this order:
+
+| Block | First | Second | Third |
+|---|---|---|---|
+| 1 | A1 | B1 | C1 |
+| 2 | B2 | C2 | A2 |
+| 3 | C3 | A3 | B3 |
+
+Each configuration appears once in each position. This reduces
+systematic order effects without eliminating temperature, cache,
+or background-process effects on one shared computer.
+
+Before every run, recreate the API pods and repeat the preparation
+and baseline procedure in Section 3. Runs execute sequentially.
+For C, finish the cooldown observation before disabling HPA for
+subsequent preparation. Record any cooldown timeout as an outcome.
+
+Use mains power and the same power mode. Avoid intentional background
+loads and simultaneous tests. Record known interruptions. Keep the
+application image, resource settings, payload, users, and measurement
+settings unchanged throughout the comparison.
+
+Earlier pilots do not count as final repetitions. Protocol changes
+require a new documented version and repetition of affected comparisons.
+Retain all attempts and explain any measurement-related repeat.
+Service failures alone do not justify replacement runs.
+
+## 6. Resource measurement and aggregation
+
+### 6.1. Common observation interval
+
+The primary A/B/C resource comparison uses the actual active interval:
+client test_start to test_start + active_generation_s.
+
+Preparation, baseline, drain, and HPA cooldown are separate phases.
+Monitoring targets a five-second interval; actual collection times
+and gaps are retained. Repeated metric timestamps are not new readings.
+
+### 6.2. Eligible observations
+
+Calculate API resource totals from raw pod_metrics and recorded
+pod/container identities. A/B uses its fixed pod set. C uses the
+API pod state recorded with each observation.
+
+Include running API containers even when not Ready. An aggregate
+requires fresh readings for every API container identified as running.
+If a required reading is missing, stale, or has an ambiguous container
+identity, mark that aggregate as unavailable. Do not substitute zero
+or silently omit the affected pod.
+
+Metric timestamps must fall within the active interval and not after
+collection time. CPU averaging windows must also lie entirely inside
+the active interval. Apply the freshness limits from Section 3.3.
+
+For each eligible response, sum CPU in cores and memory working set
+in MiB across its running API containers. Deduplicate repeated
+aggregate vectors using container identities and metric timestamps.
+
+These are approximate aggregate snapshots: individual pod timestamps
+and windows may differ, and state and metric queries are not atomic.
+
+Do not sum individual pods' separate maximum values, which may occur
+at different times. Keep Nginx and node measurements separate from
+API-container totals.
+
+### 6.3. Per-run resource summaries
+
+Report the arithmetic mean and maximum of distinct eligible total-CPU
+snapshots and total-working-set snapshots. These are sample summaries,
+not exact whole-run time averages or instantaneous physical peaks.
+
+Report collection counts, eligible aggregate counts, and missing-data
+reasons. Require at least two distinct eligible aggregates for a
+run-level resource summary; otherwise report it as unavailable.
+Show sampled timelines and missing observations when discussing HPA.
+
+CPU readings are averages over the Metrics API window. Memory readings
+are working-set estimates. Keep process RSS and cgroup lifetime peaks
+separate. Sampling can miss startup peaks. A lifetime peak recorded
+before a run is not that run's measured peak.
+
+Cgroup CPU deltas covering different phases must not be used as an
+A/B/C efficiency ranking.
+
+Reference: Kubernetes, Resource metrics pipeline.
+https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+Accessed: 2026-11-19. Use the API version recorded in this lab.
+
+## 7. Analysis and recommendation
+
+Calculate each metric independently for every run. For each
+configuration, show the individual values, arithmetic mean, and
+sample standard deviation using denominator n - 1.
+
+For p95, summarize the three run-level p95 values. Do not pool requests
+or describe their mean as a combined-request p95.
+
+Report the eligible repetition count for every metric. Mark unusable
+measurements as unavailable and explain why. Retain service-failure
+outcomes even when another measurement from that run is unusable.
+Show all scheduled attempts and any repeats.
+
+Three repetitions provide descriptive evidence, not proof of general
+statistical significance.
+
+Explicitly recommend a configuration for this workload and explain
+its error-rate, p95, throughput, and sampled-resource trade-offs.
+Separate HPA scale behavior, actual resource use, and monetary cost.
+Fewer pods on an unchanged fixed-size node do not establish a lower
+node bill.
+
+Conclusions apply to six closed-loop users, one fixed English payload,
+a CPU-only model, and this single-machine local lab. These runs do not
+establish a performance curve across increasing user counts or a
+guaranteed service-level objective.
+
+Container-stop, pod-replacement, and rolling-update tests, plus
+security and cost analyses, require separate procedures and evidence.

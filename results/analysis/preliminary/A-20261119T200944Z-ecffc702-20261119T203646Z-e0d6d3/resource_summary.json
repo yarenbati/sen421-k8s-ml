@@ -1,0 +1,52 @@
+{
+  "analysis_version": "resource-analysis-1",
+  "analysis_complete": true,
+  "case": "A",
+  "source_run": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261119T200944Z-ecffc702",
+  "source_runner_status": {
+    "complete": true,
+    "valid": true,
+    "request_measurements_valid": true,
+    "resource_measurements_valid": true,
+    "measurement_issues": [],
+    "functional_success": true,
+    "functional_issues": []
+  },
+  "resource_summary_available": false,
+  "analysis_integrity_issues": [],
+  "active_interval_epoch_s": [
+    1795118987.7747808,
+    1795119047.8318374
+  ],
+  "active_duration_s": 60.05705658199986,
+  "clock_wall_minus_monotonic_s": -0.0044960017930861795,
+  "clock_consistency_tolerance_s": 1,
+  "collection_attempts_total": 13,
+  "collection_attempts_in_active_interval": 12,
+  "complete_aggregate_observations": 3,
+  "distinct_eligible_aggregates": 1,
+  "in_window_exclusion_reasons": {
+    "Metric timestamp outside active interval: sentiment-api-6ddb479b9d-bbszr": 3,
+    "CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr": 6
+  },
+  "sampled_total_cpu_cores": {
+    "mean": null,
+    "maximum": null
+  },
+  "sampled_total_working_set_mib": {
+    "mean": null,
+    "maximum": null
+  },
+  "interpretation": "Distinct complete snapshot summaries; not exact time averages or physical peaks. Comparison eligibility requires protocol review.",
+  "input_sha256": {
+    "metadata.json": "ed270077a93d7b94dbb1b06dc32694ec957766bdd83511be0ddce5d33e2fccf1",
+    "client_timing.json": "bcf3b81254e8c0ed258bbc6de2481c4460f4efccd9c75b3cdb1aaa905bc2d230",
+    "summary.json": "0d3f9d8296c52f18a18c8ef7808bee862da455cb46052f17bd7f6014d1fa5b35",
+    "resource_samples.jsonl": "124c35740f0ddf847b62ce3dea8ec097d803188fb1620202f4eb024a4bd4ce7a",
+    "pods_before.json": "60514464c82045141b2d85dae5f91bbdda5a6239ca7770e4d7b3b1b6ce723d53",
+    "pods_after.json": "60514464c82045141b2d85dae5f91bbdda5a6239ca7770e4d7b3b1b6ce723d53"
+  },
+  "analysis_script_sha256": "f91371d3d2149ecba0d32bb9b00514f23208229a84691fb7a71fc4333b04a574",
+  "protocol_sha256": "5ebaf490b16053bb302bba697be120043a7c43e4dceaaa21dc211aee7fb72f19",
+  "analysis_output_dir": "/home/yaren/projects/sen421-k8s-ml/results/analysis/preliminary/A-20261119T200944Z-ecffc702-20261119T203646Z-e0d6d3"
+}

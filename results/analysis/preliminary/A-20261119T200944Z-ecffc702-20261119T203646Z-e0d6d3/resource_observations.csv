@@ -1,0 +1,14 @@
+sample_index,collected_at,relative_to_load_start_s,in_active_window,aggregate_complete,distinct,running_api_containers,total_cpu_cores,total_working_set_mib,reason,metric_identities
+1,2026-11-19T20:09:48.513134+00:00,0.7383532524108887,True,False,False,1,,,Metric timestamp outside active interval: sentiment-api-6ddb479b9d-bbszr,
+2,2026-11-19T20:09:53.408961+00:00,5.634180307388306,True,False,False,1,,,Metric timestamp outside active interval: sentiment-api-6ddb479b9d-bbszr,
+3,2026-11-19T20:09:58.569533+00:00,10.794752359390259,True,False,False,1,,,Metric timestamp outside active interval: sentiment-api-6ddb479b9d-bbszr,
+4,2026-11-19T20:10:03.197350+00:00,15.422569274902344,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+5,2026-11-19T20:10:08.533215+00:00,20.758434295654297,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+6,2026-11-19T20:10:13.166997+00:00,25.392216205596924,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+7,2026-11-19T20:10:18.550706+00:00,30.775925159454346,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+8,2026-11-19T20:10:23.199709+00:00,35.424928188323975,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+9,2026-11-19T20:10:28.548027+00:00,40.77324628829956,True,False,False,1,,,CPU window starts before active load: sentiment-api-6ddb479b9d-bbszr,
+10,2026-11-19T20:10:33.178883+00:00,45.40410232543945,True,True,True,1,0.9932721760000001,349.98046875,,"[[""sentiment-api-6ddb479b9d-bbszr"", ""674601ca-3a25-4f0f-9f5f-329215549d40"", ""containerd://0ec5a11d1bf9aebd1f67fac58c061671260c1dffc7b1ced7f276751e0c127394"", ""docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"", ""2026-11-19T20:10:13Z""]]"
+11,2026-11-19T20:10:38.545420+00:00,50.770639181137085,True,True,False,1,0.9932721760000001,349.98046875,Repeated aggregate metric vector,"[[""sentiment-api-6ddb479b9d-bbszr"", ""674601ca-3a25-4f0f-9f5f-329215549d40"", ""containerd://0ec5a11d1bf9aebd1f67fac58c061671260c1dffc7b1ced7f276751e0c127394"", ""docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"", ""2026-11-19T20:10:13Z""]]"
+12,2026-11-19T20:10:43.122535+00:00,55.34775424003601,True,True,False,1,0.9932721760000001,349.98046875,Repeated aggregate metric vector,"[[""sentiment-api-6ddb479b9d-bbszr"", ""674601ca-3a25-4f0f-9f5f-329215549d40"", ""containerd://0ec5a11d1bf9aebd1f67fac58c061671260c1dffc7b1ced7f276751e0c127394"", ""docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"", ""2026-11-19T20:10:13Z""]]"
+13,2026-11-19T20:10:48.553661+00:00,60.77888035774231,False,False,False,,,,Collection outside active interval,
