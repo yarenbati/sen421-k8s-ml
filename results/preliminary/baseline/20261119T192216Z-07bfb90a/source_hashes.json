@@ -1,0 +1,8 @@
+{
+  "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+  "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+  "scripts/run_load_pilot.py": "03742411e12dd165fd434c26e7f7a5a4fccb17615ee55a874da36fa3bb0f7ad9",
+  "scripts/run_hpa_pilot.py": "faec9bc390b8cfa65e187795f770ee0f102497f5079693eca82011aae2c2d293",
+  "docs/protocol.md": "b7ca55fc8aefb4a269c4a59c83d6c886b392b36e12b3353333b197e894ca94cd",
+  "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164"
+}

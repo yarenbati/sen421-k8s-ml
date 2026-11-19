@@ -1,0 +1,2 @@
+POD                              NAME   CPU(cores)   MEMORY(bytes)   
+sentiment-api-6ddb479b9d-bbszr   api    334m         384Mi           
