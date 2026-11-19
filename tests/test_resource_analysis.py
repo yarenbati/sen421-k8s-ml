@@ -22,8 +22,27 @@ def iso(offset):
     return datetime.fromtimestamp(START + offset, timezone.utc).isoformat()
 
 
+def api_spec():
+    return {'name': 'api', 'image': 'sen421-ml:v1', 'resources': {
+        'requests': {'cpu': '1', 'memory': '1Gi'},
+        'limits': {'cpu': '1', 'memory': '1536Mi'}},
+        'env': [{'name': 'APP_VERSION', 'value': 'v1'}]}
+
+
+def deployment(replicas=1):
+    return {'metadata': {'uid': 'deployment-uid'}, 'spec': {'replicas': replicas,
+            'template': {'spec': {'containers': [api_spec()]}}}}
+
+
+def hpa_snapshot():
+    return {'metadata': {'uid': 'hpa-uid'}, 'spec': {
+        'scaleTargetRef': {'name': 'sentiment-api', 'kind': 'Deployment', 'apiVersion': 'apps/v1'},
+        'minReplicas': 1, 'maxReplicas': 3}}
+
+
 def pod(name='api-a', *, ready=True, started=-300, state='running'):
-    return {'metadata': {'name': name, 'uid': 'uid-' + name}, 'status': {
+    return {'metadata': {'name': name, 'uid': 'uid-' + name},
+        'spec': {'containers': [api_spec()]}, 'status': {
         'phase': 'Running' if state == 'running' else 'Pending',
         'conditions': [{'type': 'Ready', 'status': 'True' if ready else 'False'}],
         'containerStatuses': [{'name': 'api', 'restartCount': 0,
@@ -41,7 +60,8 @@ def frame(collected, metrics=None, pods=None, hpa=False):
     row = {'collected_at_utc' if hpa else 'collected_at': iso(collected),
            'pod_metrics': {'items': metrics if metrics is not None else [metric()]}}
     if hpa:
-        row.update(pods={'items': pods if pods is not None else [pod()]}, phase='load_process')
+        row.update(pods={'items': pods if pods is not None else [pod()]}, phase='load_process',
+                   hpa=hpa_snapshot(), deployment=deployment(len(pods) if pods is not None else 1))
     return row
 
 
@@ -75,7 +95,8 @@ class ResourceTests(unittest.TestCase):
         expected = {p['metadata']['name']: {
             'uid': p['metadata']['uid'], 'container_id': p['status']['containerStatuses'][0]['containerID'],
             'image_id': 'image-digest'} for p in pods}
-        metadata = ({'protocol_version': 'hpa-pilot-1', 'initial_pod': pods[0]['metadata']}
+        metadata = ({'protocol_version': 'hpa-pilot-1', 'initial_pod': pods[0]['metadata'],
+                     'hpa_spec': hpa_snapshot()['spec']}
                     if case == 'C' else {'protocol_version': 2, 'replicas': len(pods), 'expected_pods': expected})
         self.write('metadata.json', metadata)
         self.write('client_timing.json', {'test_started_at_epoch_s': START,
@@ -86,6 +107,13 @@ class ResourceTests(unittest.TestCase):
             'functional_success': True, 'measurement_issues': [], 'functional_issues': []})
         self.write('pods_before.json', {'items': pods})
         self.write('pods_after.json', {'items': pods})
+        self.write('deployment_before.json', deployment(len(pods)))
+        self.write('deployment_after.json', deployment(len(pods)))
+        self.write('hpas_before.json', {'items': [hpa_snapshot()] if case == 'C' else []})
+        if case == 'C':
+            self.write('hpa_after.json', hpa_snapshot())
+        else:
+            self.write('hpas_after.json', {'items': []})
         self.frames(rows if rows is not None else default_frames())
 
     def result(self, case='A'):
@@ -101,6 +129,17 @@ class ResourceTests(unittest.TestCase):
         self.assertAlmostEqual(summary['sampled_total_cpu_cores']['mean'], .7)
         self.assertAlmostEqual(summary['sampled_total_cpu_cores']['maximum'], .9)
         self.assertEqual(summary['sampled_total_working_set_mib'], {'mean': 110, 'maximum': 120})
+        diagnostics = summary['temporal_diagnostics']
+        self.assertAlmostEqual(diagnostics['complete_collection_fraction'], 3/5)
+        self.assertAlmostEqual(diagnostics['excluded_collection_fraction'], 2/5)
+        self.assertEqual(diagnostics['first_new_eligible_collection_offset_s'], 35)
+        self.assertEqual(diagnostics['last_new_eligible_collection_offset_s'], 55)
+        self.assertEqual(diagnostics['leading_gap_to_first_new_eligible_collection_s'], 35)
+        self.assertEqual(diagnostics['trailing_gap_since_last_new_eligible_collection_s'], 5)
+        self.assertEqual(diagnostics['largest_gap_including_boundaries_s'], 35)
+        self.assertEqual(diagnostics['bins_with_new_eligible_aggregates'], 2)
+        self.assertFalse(summary['full_run_time_average_available'])
+        self.assertEqual(summary['temporal_representativeness'], 'not_certified')
         self.assertFalse(rows[0]['in_active_window'])
         self.assertFalse(rows[-1]['in_active_window'])
         self.assertFalse(rows[4]['distinct'])
@@ -131,6 +170,8 @@ class ResourceTests(unittest.TestCase):
         self.assertFalse(rows[2]['aggregate_complete'])
         self.assertIsNone(rows[2]['total_cpu_cores'])
         self.assertIn('Missing running-container', rows[2]['reason'])
+        self.assertFalse(summary['analysis_integrity_issues'])
+        self.assertEqual(rows[2]['exclusion_kind'], 'unavailable_or_boundary_filtered_metric')
 
     def test_waiting_container_not_counted_as_running(self):
         self.write_run('C', [frame(35, hpa=True), frame(55,
@@ -157,6 +198,143 @@ class ResourceTests(unittest.TestCase):
             analysis.quantity('NaN')
         with self.assertRaises(ValueError):
             analysis.seconds('0s')
+
+    def test_two_observations_clustered_at_end_do_not_certify_whole_run(self):
+        timing = json.loads((self.run/'client_timing.json').read_text())
+        timing.update(active_generation_s=180, elapsed_test_to_stop_s=180.5,
+                      test_stopped_at_epoch_s=START+180.5)
+        self.write('client_timing.json', timing)
+        self.frames([frame(151, [metric(stamp=150, window='15s')]),
+                     frame(156, [metric(stamp=155, window='15s')])])
+        summary, _ = self.result()
+        self.assertTrue(summary['eligible_observation_summary_available'])
+        self.assertFalse(summary['full_run_time_average_available'])
+        self.assertEqual(summary['temporal_representativeness'], 'not_certified')
+        diagnostics = summary['temporal_diagnostics']
+        self.assertEqual(diagnostics['bins_with_new_eligible_aggregates'], 1)
+        self.assertEqual(diagnostics['largest_gap_including_boundaries_s'], 151)
+        self.assertEqual(diagnostics['first_new_eligible_collection_offset_s'], 151)
+
+    def test_no_observations_has_full_interval_gap(self):
+        self.frames([])
+        summary, _ = self.result()
+        self.assertFalse(summary['eligible_observation_summary_available'])
+        diagnostics = summary['temporal_diagnostics']
+        self.assertIsNone(diagnostics['complete_collection_fraction'])
+        self.assertEqual(diagnostics['largest_gap_including_boundaries_s'], 60)
+        self.assertEqual(diagnostics['bins_with_new_eligible_aggregates'], 0)
+
+    def test_time_bin_boundaries_do_not_double_count(self):
+        self.frames([frame(30), frame(60, [metric(stamp=60, window='15s')])])
+        summary, _ = self.result()
+        bins = summary['temporal_diagnostics']['equal_time_bins']
+        self.assertEqual(sum(row['collection_attempts'] for row in bins), 2)
+        self.assertEqual(bins[3]['collection_attempts'], 1)
+        self.assertEqual(bins[5]['collection_attempts'], 1)
+
+    def hpa_good_frames(self):
+        return [frame(35, hpa=True), frame(40, [metric(stamp=35)], hpa=True)]
+
+    def test_hpa_image_mismatch_is_global_despite_two_good_observations(self):
+        rows = self.hpa_good_frames()
+        changed = pod('api-b', started=30)
+        changed['status']['containerStatuses'][0]['imageID'] = 'different-image'
+        rows.append(frame(55, [metric(stamp=50), metric('api-b', stamp=50, window='15s')],
+                          [pod(), changed], True))
+        self.write_run('C', rows)
+        summary, timeline = self.result('C')
+        self.assertEqual(summary['distinct_eligible_aggregates'], 2)
+        self.assertFalse(summary['eligible_observation_summary_available'])
+        self.assertTrue(any('image differs' in reason for reason in summary['analysis_integrity_issues']))
+        self.assertEqual(timeline[-1]['exclusion_kind'], 'integrity_issue')
+
+    def test_hpa_uid_change_is_global_despite_two_good_observations(self):
+        rows = self.hpa_good_frames()
+        changed = pod()
+        changed['metadata']['uid'] = 'new-pod-uid'
+        rows.append(frame(55, [metric(stamp=50)], [changed], True))
+        self.write_run('C', rows)
+        summary, _ = self.result('C')
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('container identity changed' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_hpa_container_change_is_global_despite_two_good_observations(self):
+        rows = self.hpa_good_frames()
+        changed = pod()
+        changed['status']['containerStatuses'][0]['containerID'] = 'replacement'
+        rows.append(frame(55, [metric(stamp=50)], [changed], True))
+        self.write_run('C', rows)
+        summary, _ = self.result('C')
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(summary['analysis_integrity_issues'])
+
+    def test_hpa_template_change_is_global(self):
+        rows = self.hpa_good_frames()
+        changed = frame(55, [metric(stamp=50)], hpa=True)
+        changed['deployment']['spec']['template']['spec']['containers'][0]['env'][0]['value'] = 'v2'
+        rows.append(changed)
+        self.write_run('C', rows)
+        summary, _ = self.result('C')
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('pod template changed' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_hpa_controller_configuration_change_is_global(self):
+        rows = self.hpa_good_frames()
+        changed = frame(55, [metric(stamp=50)], hpa=True)
+        changed['hpa']['spec']['maxReplicas'] = 4
+        rows.append(changed)
+        self.write_run('C', rows)
+        summary, _ = self.result('C')
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('HPA identity or specification' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_pod_workload_configuration_mismatch_is_global(self):
+        rows = self.hpa_good_frames()
+        changed = pod()
+        changed['spec']['containers'][0]['resources']['limits']['cpu'] = '2'
+        rows.append(frame(55, [metric(stamp=50)], [changed], True))
+        self.write_run('C', rows)
+        summary, _ = self.result('C')
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('configuration differs' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_fixed_template_change_is_global(self):
+        changed = deployment()
+        changed['spec']['template']['spec']['containers'][0]['image'] = 'sen421-ml:v2'
+        self.write('deployment_after.json', changed)
+        summary, _ = self.result()
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('pod template changed' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_active_hpa_in_fixed_case_is_global(self):
+        self.write('hpas_after.json', {'items': [hpa_snapshot()]})
+        summary, _ = self.result()
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('HPA controls' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_missing_saved_control_is_not_silently_ignored(self):
+        (self.run/'deployment_after.json').unlink()
+        summary, _ = self.result()
+        self.assertFalse(summary['resource_summary_available'])
+        self.assertTrue(any('control unavailable' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_future_clock_beyond_existing_tolerance_is_global(self):
+        self.frames([frame(35, [metric(stamp=50)]), frame(55, [metric(stamp=55)])])
+        summary, _ = self.result()
+        self.assertTrue(any('clock is over ten seconds' in reason for reason in summary['analysis_integrity_issues']))
+
+    def test_future_clock_issue_not_hidden_by_active_boundary(self):
+        self.frames([frame(55, [metric(stamp=70)])])
+        summary, rows = self.result()
+        self.assertTrue(any('clock is over ten seconds' in reason for reason in summary['analysis_integrity_issues']))
+        self.assertEqual(rows[0]['exclusion_kind'], 'integrity_issue')
+
+    def test_accepted_cpu_windows_are_exposed(self):
+        _, rows = self.result()
+        windows = json.loads(rows[3]['metric_windows'])
+        self.assertEqual(windows[0]['cpu_window_start_offset_s'], 0)
+        self.assertEqual(windows[0]['cpu_window_end_offset_s'], 30)
+        self.assertEqual(windows[0]['metric_offset_s'], 30)
 
     def test_baseline_drain_and_cooldown_excluded(self):
         rows = default_frames()
@@ -277,6 +455,7 @@ class ResourceTests(unittest.TestCase):
         summary = json.loads(result.stdout)
         self.assertEqual(summary, json.loads((output/'resource_summary.json').read_text()))
         self.assertTrue((output/'resource_observations.csv').is_file())
+        self.assertTrue((output/'resource_time_bins.csv').is_file())
         self.assertEqual(before, {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in self.run.iterdir()})
         self.assertEqual(before, summary['input_sha256'])
 

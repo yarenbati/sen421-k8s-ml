@@ -1,0 +1,47 @@
+{
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+        "annotations": {
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"sentiment-api\",\"app.kubernetes.io/part-of\":\"sen421\"},\"name\":\"sentiment-api\",\"namespace\":\"sen421\"},\"spec\":{\"externalTrafficPolicy\":\"Cluster\",\"ports\":[{\"name\":\"http\",\"nodePort\":30080,\"port\":8000,\"protocol\":\"TCP\",\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/name\":\"sentiment-api\"},\"sessionAffinity\":\"None\",\"type\":\"NodePort\"}}\n"
+        },
+        "creationTimestamp": "2026-10-27T15:48:16Z",
+        "labels": {
+            "app.kubernetes.io/name": "sentiment-api",
+            "app.kubernetes.io/part-of": "sen421"
+        },
+        "name": "sentiment-api",
+        "namespace": "sen421",
+        "resourceVersion": "2857",
+        "uid": "2c2fc6e9-d466-4d3b-89ec-03403b56343e"
+    },
+    "spec": {
+        "clusterIP": "10.96.127.201",
+        "clusterIPs": [
+            "10.96.127.201"
+        ],
+        "externalTrafficPolicy": "Cluster",
+        "internalTrafficPolicy": "Cluster",
+        "ipFamilies": [
+            "IPv4"
+        ],
+        "ipFamilyPolicy": "SingleStack",
+        "ports": [
+            {
+                "name": "http",
+                "nodePort": 30080,
+                "port": 8000,
+                "protocol": "TCP",
+                "targetPort": "http"
+            }
+        ],
+        "selector": {
+            "app.kubernetes.io/name": "sentiment-api"
+        },
+        "sessionAffinity": "None",
+        "type": "NodePort"
+    },
+    "status": {
+        "loadBalancer": {}
+    }
+}

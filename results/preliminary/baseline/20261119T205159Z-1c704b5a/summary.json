@@ -1,0 +1,178 @@
+{
+  "complete": true,
+  "baseline_passed": true,
+  "protocol_version": "baseline-1",
+  "case": "A",
+  "baseline_started_at_epoch_s": 1795121520.73645,
+  "baseline_finished_at_epoch_s": 1795121581.269245,
+  "validated_at_epoch_s": 1795121581.7092383,
+  "duration_s": 60.5362574690007,
+  "distinct_metric_timestamps": {
+    "sentiment-api-6ddb479b9d-2fxz9": 2
+  },
+  "reference_file": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/experiment_reference.json",
+  "initial_identities": {
+    "api": {
+      "sentiment-api-6ddb479b9d-2fxz9": {
+        "uid": "dbdfb670-81d2-480a-9c3c-faec516ee455",
+        "container_id": "containerd://21faa2aee2d369affa05cdc538a536a7074c9a6a1a2a557fa138e8c0dc86c809",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      }
+    },
+    "nginx": {
+      "uid": "159ddda3-d0a9-4916-b2da-c05124b3997c",
+      "container_id": "containerd://12fd738d1f3532aba83906fc40ec7127993ce73b059545c1a2fbb6f697139372",
+      "image_id": "docker.io/nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5"
+    },
+    "deployment_uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb",
+    "api_container_spec": {
+      "env": [
+        {
+          "name": "APP_VERSION",
+          "value": "v1"
+        },
+        {
+          "name": "TMPDIR",
+          "value": "/tmp"
+        }
+      ],
+      "image": "sen421-ml:v1",
+      "imagePullPolicy": "Never",
+      "lifecycle": {
+        "preStop": {
+          "exec": {
+            "command": [
+              "python",
+              "-c",
+              "import time; time.sleep(5)"
+            ]
+          }
+        }
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "name": "api",
+      "ports": [
+        {
+          "containerPort": 8000,
+          "name": "http",
+          "protocol": "TCP"
+        }
+      ],
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1536Mi"
+        },
+        "requests": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        },
+        "readOnlyRootFilesystem": true
+      },
+      "startupProbe": {
+        "failureThreshold": 60,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+        {
+          "mountPath": "/tmp",
+          "name": "temporary-files"
+        }
+      ]
+    },
+    "nginx_container_spec": [
+      {
+        "image": "nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "nginx-unprivileged",
+        "ports": [
+          {
+            "containerPort": 8080,
+            "protocol": "TCP"
+          }
+        ],
+        "readinessProbe": {
+          "failureThreshold": 3,
+          "periodSeconds": 2,
+          "successThreshold": 1,
+          "tcpSocket": {
+            "port": 8080
+          },
+          "timeoutSeconds": 2
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/etc/nginx/conf.d",
+            "name": "nginx-config",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "temporary-files"
+          }
+        ]
+      }
+    ],
+    "hpa": null
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/baseline/20261119T205159Z-1c704b5a"
+}

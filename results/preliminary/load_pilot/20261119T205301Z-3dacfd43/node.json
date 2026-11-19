@@ -1,0 +1,234 @@
+{
+    "apiVersion": "v1",
+    "kind": "Node",
+    "metadata": {
+        "annotations": {
+            "node.alpha.kubernetes.io/ttl": "0",
+            "volumes.kubernetes.io/controller-managed-attach-detach": "true"
+        },
+        "creationTimestamp": "2026-10-27T15:20:05Z",
+        "labels": {
+            "beta.kubernetes.io/arch": "amd64",
+            "beta.kubernetes.io/os": "linux",
+            "kubernetes.io/arch": "amd64",
+            "kubernetes.io/hostname": "sen421-control-plane",
+            "kubernetes.io/os": "linux",
+            "node-role.kubernetes.io/control-plane": ""
+        },
+        "name": "sen421-control-plane",
+        "resourceVersion": "88695",
+        "uid": "bf1ac2cc-36b5-4b69-8637-9256e1017280"
+    },
+    "spec": {
+        "podCIDR": "10.244.0.0/24",
+        "podCIDRs": [
+            "10.244.0.0/24"
+        ],
+        "providerID": "kind://docker/sen421/sen421-control-plane"
+    },
+    "status": {
+        "addresses": [
+            {
+                "address": "172.18.0.2",
+                "type": "InternalIP"
+            },
+            {
+                "address": "sen421-control-plane",
+                "type": "Hostname"
+            }
+        ],
+        "allocatable": {
+            "cpu": "22",
+            "ephemeral-storage": "1081101176832",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7835824Ki",
+            "pods": "110"
+        },
+        "capacity": {
+            "cpu": "22",
+            "ephemeral-storage": "1081101176832",
+            "hugepages-1Gi": "0",
+            "hugepages-2Mi": "0",
+            "memory": "7835824Ki",
+            "pods": "110"
+        },
+        "conditions": [
+            {
+                "lastHeartbeatTime": "2026-11-19T20:51:01Z",
+                "lastTransitionTime": "2026-10-27T15:20:05Z",
+                "message": "kubelet has sufficient memory available",
+                "reason": "KubeletHasSufficientMemory",
+                "status": "False",
+                "type": "MemoryPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-11-19T20:51:01Z",
+                "lastTransitionTime": "2026-10-27T15:20:05Z",
+                "message": "kubelet has no disk pressure",
+                "reason": "KubeletHasNoDiskPressure",
+                "status": "False",
+                "type": "DiskPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-11-19T20:51:01Z",
+                "lastTransitionTime": "2026-10-27T15:20:05Z",
+                "message": "kubelet has sufficient PID available",
+                "reason": "KubeletHasSufficientPID",
+                "status": "False",
+                "type": "PIDPressure"
+            },
+            {
+                "lastHeartbeatTime": "2026-11-19T20:51:01Z",
+                "lastTransitionTime": "2026-10-27T15:20:30Z",
+                "message": "kubelet is posting ready status",
+                "reason": "KubeletReady",
+                "status": "True",
+                "type": "Ready"
+            }
+        ],
+        "daemonEndpoints": {
+            "kubeletEndpoint": {
+                "Port": 10250
+            }
+        },
+        "declaredFeatures": [
+            "ExtendWebSocketsToKubelet",
+            "InPlacePodLevelResourcesVerticalScaling",
+            "InPlacePodVerticalScalingInitContainers",
+            "RestartAllContainersOnContainerExits"
+        ],
+        "features": {
+            "supplementalGroupsPolicy": true
+        },
+        "images": [
+            {
+                "names": [
+                    "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+                    "docker.io/library/sen421-ml:v1"
+                ],
+                "sizeBytes": 619276027
+            },
+            {
+                "names": [
+                    "docker.io/library/import-2026-08-26@sha256:eff360f86083f21c9ceaa64cbaa2e4d439d9e7e1d6834c21d25daac35e58015b",
+                    "registry.k8s.io/kube-apiserver-amd64:v1.37.0",
+                    "registry.k8s.io/kube-apiserver:v1.37.0"
+                ],
+                "sizeBytes": 104328436
+            },
+            {
+                "names": [
+                    "docker.io/library/import-2026-08-26@sha256:79bd77de40aa3294690796f94cdc8a08c4cf6a51a6a3500425c56c9e13622cc7",
+                    "registry.k8s.io/kube-controller-manager-amd64:v1.37.0",
+                    "registry.k8s.io/kube-controller-manager:v1.37.0"
+                ],
+                "sizeBytes": 91037405
+            },
+            {
+                "names": [
+                    "docker.io/library/import-2026-08-26@sha256:1aa5cce2a7d436c309f705cf2a32a50f8378a2b6f2e5dd4bb26f81c714dd0b86",
+                    "registry.k8s.io/kube-proxy-amd64:v1.37.0",
+                    "registry.k8s.io/kube-proxy:v1.37.0"
+                ],
+                "sizeBytes": 82823264
+            },
+            {
+                "names": [
+                    "docker.io/library/import-2026-08-26@sha256:213e68034d4be2f89076d1d446501434d1bfdff862916392708f095f5fecb6e1",
+                    "registry.k8s.io/kube-scheduler-amd64:v1.37.0",
+                    "registry.k8s.io/kube-scheduler:v1.37.0"
+                ],
+                "sizeBytes": 62688989
+            },
+            {
+                "names": [
+                    "docker.io/nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5"
+                ],
+                "sizeBytes": 60500508
+            },
+            {
+                "names": [
+                    "docker.io/kindest/kindnetd:v20260820-69b56db7"
+                ],
+                "sizeBytes": 39744255
+            },
+            {
+                "names": [
+                    "registry.k8s.io/coredns/coredns:v1.14.6"
+                ],
+                "sizeBytes": 23758055
+            },
+            {
+                "names": [
+                    "registry.k8s.io/metrics-server/metrics-server@sha256:d9862115e7c7881280d3d75ca26bda8ffc0fc213315979575bf23ce9826205c0",
+                    "registry.k8s.io/metrics-server/metrics-server:v0.9.0"
+                ],
+                "sizeBytes": 23258428
+            },
+            {
+                "names": [
+                    "registry.k8s.io/etcd:3.7.0-0"
+                ],
+                "sizeBytes": 22342384
+            },
+            {
+                "names": [
+                    "docker.io/kindest/local-path-provisioner:v20260820-69b56db7"
+                ],
+                "sizeBytes": 15868133
+            },
+            {
+                "names": [
+                    "docker.io/kindest/local-path-helper:v20260131-7181c60a"
+                ],
+                "sizeBytes": 2872608
+            },
+            {
+                "names": [
+                    "registry.k8s.io/pause:3.10"
+                ],
+                "sizeBytes": 320368
+            }
+        ],
+        "nodeInfo": {
+            "architecture": "amd64",
+            "bootID": "8d4a16b5-e69d-4c43-b47e-4cc81570eccd",
+            "containerRuntimeVersion": "containerd://2.3.4",
+            "kernelVersion": "6.18.33.2-microsoft-standard-WSL2",
+            "kubeProxyVersion": "",
+            "kubeletVersion": "v1.37.0",
+            "machineID": "293ac2a8abd643028c1c258434ca82c5",
+            "operatingSystem": "linux",
+            "osImage": "Debian GNU/Linux 13 (trixie)",
+            "runningInUserNamespace": false,
+            "swap": {
+                "capacity": 2147483648
+            },
+            "systemUUID": "293ac2a8abd643028c1c258434ca82c5"
+        },
+        "runtimeHandlers": [
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": ""
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "runc"
+            },
+            {
+                "features": {
+                    "recursiveReadOnlyMounts": true,
+                    "userNamespaces": true
+                },
+                "name": "test-handler"
+            }
+        ]
+    }
+}

@@ -26,6 +26,7 @@ The default output location is a new, uniquely named directory under
 |---|---|
 | `resource_summary.json` | Counts, exclusions, source status, derived metrics, and hashes |
 | `resource_observations.csv` | Each collection's timing, eligibility, totals, and exclusion reason |
+| `resource_time_bins.csv` | Eligibility and exclusions in six equal parts of the active interval |
 
 For a chosen new output directory, add `--output-dir <directory>`. Existing
 output directories are not overwritten, and outputs cannot be placed inside
@@ -36,7 +37,11 @@ the raw input run directory.
 The analyzer reads `metadata.json`, `client_timing.json`, `summary.json`,
 `resource_samples.jsonl`, and `pods_before.json`. A/B also requires
 `pods_after.json` to check that the fixed container identities did not change.
-For C, each resource frame already contains its observed API pod states.
+Saved Deployment and HPA controls are checked for configuration changes.
+For C, each active resource frame's Deployment, HPA, pod configuration,
+and running container identities are checked against the initial controls.
+Missing controls or identity/configuration mismatches are global resource
+analysis integrity issues, not ordinary missing-metric exclusions.
 
 The active interval comes from the recorded client start and active duration,
 not from the configured duration. Samples outside it are excluded. Every
@@ -60,8 +65,10 @@ eligible aggregate observations are required for a resource summary.
 ## Interpret the result
 
 `analysis_complete` means the analysis finished. `resource_summary_available`
-means sufficient identifiable observations were available for these sample
-statistics. The original runner's status is retained under
+is retained as an alias for `eligible_observation_summary_available`: at
+least two eligible distinct complete observations and no identified integrity
+issue allow these observation summaries to be calculated. This does not
+certify coverage or temporal representativeness. The original runner's status is retained under
 `source_runner_status`; resource availability does not certify the whole run
 or make a service failure disappear.
 
@@ -70,6 +77,18 @@ arithmetic mean and maximum of distinct eligible complete snapshots. They
 are not exact time averages, physical peaks, or billing quantities. Across
 repetitions, summarize these per-run values separately; do not pool all
 snapshots and give runs with more samples greater weight.
+
+`full_run_time_average_available` remains false and
+`temporal_representativeness` remains `not_certified`. Inspect
+`temporal_diagnostics`, the six time bins, and the observation CSV alongside
+the means. The diagnostics show collection/exclusion fractions, first/last
+new eligible collections, and gaps including the active-interval boundaries.
+These are collection-time diagnostics, not a percentage of CPU time measured.
+CPU window bounds are also exposed in the CSV for eligible observations.
+
+New HPA pods can lack eligible metrics while loading. Their missing periods
+must remain visible; the later eligible observations do not reconstruct
+those startup costs. See [the version 2 analysis policy](resource_analysis_v2.md).
 
 For a synthetic illustration, total CPU snapshots of 2.4 and 2.6 cores have
 a sample mean of 2.5 and a sampled maximum of 2.6. Summing each pod's maximum
