@@ -146,6 +146,29 @@ def finish_child(child):
             child.wait(timeout=5)
 
 
+def request_accounting_issues(rows, timing):
+    """Reconcile task attempts with logged completions, including shutdown."""
+    issues = []
+    if timing.get("request_accounting_version") != 1:
+        return ["Missing request-attempt accounting version"]
+    started = timing.get("request_attempts_started")
+    recorded = timing.get("request_attempts_recorded")
+    pending = timing.get("unresolved_request_attempts")
+    if (type(started) is not int or started < 0 or type(recorded) is not int
+            or recorded < 0 or not isinstance(pending, dict)):
+        return ["Malformed request-attempt counters"]
+    ids = [row.get("attempt_id") for row in rows]
+    if any(type(value) is not int or value < 1 for value in ids):
+        issues.append("Missing or invalid request attempt IDs")
+    elif len(set(ids)) != len(ids) or any(value > started for value in ids):
+        issues.append("Duplicate or out-of-range request attempt IDs")
+    if recorded != len(rows) or started != recorded + len(pending):
+        issues.append("Started attempts and recorded/pending requests do not reconcile")
+    if pending:
+        issues.append(f"Request attempts without a completion record: {len(pending)}")
+    return issues
+
+
 def run(args, output):
     if not args.locust_python.is_file():
         raise RuntimeError(f"Locust Python not found: {args.locust_python}. Follow docs/load_pilot.md.")
@@ -183,7 +206,7 @@ def run(args, output):
     for name in names:
         before_groups[name] = cgroup_snapshot(KUBE + ["-n", "sen421", "exec", name, "-c", "api", "--"], 1536 * 1024**2, 1, output / f"{name}_cgroup_before.json")
     workload = json.loads((ROOT / "load/workload.json").read_text())
-    metadata = {"created_at": utc_now(), "protocol_version": PROTOCOL_VERSION, "timing_policy": "monotonic duration from test_start; request drain recorded separately", "source_hashes": hashes, "locust_version": version, "host": args.host, "replicas": args.replicas, "users": args.users, "spawn_rate_per_s": args.users, "requested_run_time_s": args.seconds, "stop_timeout_s": 30, "sample_interval_s": args.sample_seconds, "connection_policy": "close per request", "load_model": "closed loop, zero think time", "workload": workload, "request_payload": {"text": workload["text_unit"] * workload["repetitions"]}, "expected_pods": identities, "explicit_load_warmup_s": 0, "node_limits": limits}
+    metadata = {"created_at": utc_now(), "protocol_version": PROTOCOL_VERSION, "classification_version": 1, "request_accounting_version": 1, "timing_policy": "monotonic duration from test_start; request drain recorded separately", "source_hashes": hashes, "locust_version": version, "host": args.host, "replicas": args.replicas, "users": args.users, "spawn_rate_per_s": args.users, "requested_run_time_s": args.seconds, "stop_timeout_s": 30, "sample_interval_s": args.sample_seconds, "connection_policy": "close per request", "load_model": "closed loop, zero think time", "workload": workload, "request_payload": {"text": workload["text_unit"] * workload["repetitions"]}, "expected_pods": identities, "explicit_load_warmup_s": 0, "node_limits": limits}
     write_json(output / "metadata.json", metadata)
 
     locust_args = [str(args.locust_python), "-m", "locust", "-f", str(ROOT / "load/locustfile.py"), "--host", args.host, "--headless", "--users", str(args.users), "--spawn-rate", str(args.users), "--run-time", "0", "--pilot-duration", str(args.seconds), "--stop-timeout", "30", "--only-summary", "--exit-code-on-error", "1", "--csv", str(output / "locust"), "--csv-full-history", "--html", str(output / "report.html")]
@@ -191,6 +214,7 @@ def run(args, output):
     env = {key: value for key, value in os.environ.items() if not key.startswith("LOCUST_")}
     env.update(SEN421_LOAD_OUTPUT=str(output), SEN421_EXPECTED_PODS=json.dumps(names), PYTHONUNBUFFERED="1")
     samples = []
+    resource_collection_issues = []
     started = time.perf_counter()
     child = None
     print(f"Starting {args.users} users against {args.replicas} pods for {args.seconds}s...", flush=True)
@@ -203,10 +227,17 @@ def run(args, output):
                 if now - started > args.seconds + 65:
                     raise TimeoutError("Locust exceeded the run-time/startup/drain allowance")
                 if now >= next_sample:
-                    metrics = get_json(KUBE + ["get", "--raw", "/apis/metrics.k8s.io/v1beta1/namespaces/sen421/pods"])
-                    rows = metric_rows(metrics, names)
-                    docker_stats = get_json(["docker", "stats", "--no-stream", "--format", "{{json .}}", NODE])
-                    sample = {"collected_at": utc_now(), "elapsed_monitor_s": time.perf_counter() - started, "collection_s": time.perf_counter() - now, "pod_metrics": metrics, "parsed_api_metrics": rows, "node_docker_stats": docker_stats}
+                    sample = {"parsed_api_metrics": {}}
+                    try:
+                        metrics = get_json(KUBE + ["get", "--raw", "/apis/metrics.k8s.io/v1beta1/namespaces/sen421/pods"])
+                        sample["pod_metrics"] = metrics
+                        sample["parsed_api_metrics"] = metric_rows(metrics, names)
+                        sample["node_docker_stats"] = get_json(["docker", "stats", "--no-stream", "--format", "{{json .}}", NODE])
+                    except Exception as exc:
+                        sample["collection_error"] = f"{type(exc).__name__}: {exc}"
+                        resource_collection_issues.append(f"Resource collection failed: {sample['collection_error']}")
+                    sample.update(collected_at=utc_now(), elapsed_monitor_s=time.perf_counter() - started,
+                                  collection_s=time.perf_counter() - now)
                     sample_file.write(json.dumps(sample, allow_nan=False) + "\n")
                     samples.append(sample)
                     print(f"  Resource sample {len(samples)} saved ({sample['elapsed_monitor_s']:.1f}s).", flush=True)
@@ -216,91 +247,154 @@ def run(args, output):
     finally:
         finish_child(child)
 
-    after = get_json(KUBE + ["-n", "sen421", "get", "pods", "-l", SELECTOR, "-o", "json"], output / "pods_after.json")
-    after_groups = {"node": cgroup_snapshot(["docker", "exec", NODE], 6 * 1024**3, 6, output / "node_cgroup_after.json")}
-    for name in names:
-        after_groups[name] = cgroup_snapshot(KUBE + ["-n", "sen421", "exec", name, "-c", "api", "--"], 1536 * 1024**2, 1, output / f"{name}_cgroup_after.json")
-    command(KUBE + ["-n", "sen421", "get", "events", "-o", "json"], output / "events_after.json")
-    command(KUBE + ["-n", "sen421", "logs", "-l", SELECTOR, "--all-containers", "--prefix", "--timestamps", "--tail=60"], output / "api_logs_after.txt")
+    request_issues, configuration_issues, functional_issues, diagnostic_issues = [], [], [], []
+    resource_issues = list(dict.fromkeys(resource_collection_issues))
 
-    failures = []
-    if exit_code:
-        failures.append(f"Locust exited with code {exit_code}; inspect locust_console.log")
-    if stable_pods(after, args.replicas) != identities:
-        failures.append("Pod/container/image identities changed during the fixed-replica pilot")
+    def capture(label, callback, issues):
+        try:
+            return callback()
+        except Exception as exc:
+            issues.append(f"{label}: {type(exc).__name__}: {exc}")
+            return None
+
+    after = capture("Final pod state unavailable", lambda: get_json(
+        KUBE + ["-n", "sen421", "get", "pods", "-l", SELECTOR, "-o", "json"],
+        output / "pods_after.json"), configuration_issues)
+    deployment_after = capture("Final Deployment unavailable", lambda: get_json(
+        KUBE + ["-n", "sen421", "get", "deployment/sentiment-api", "-o", "json"],
+        output / "deployment_after.json"), configuration_issues)
+    hpas_after = capture("Final HPA state unavailable", lambda: get_json(
+        KUBE + ["-n", "sen421", "get", "hpa", "-o", "json"],
+        output / "hpas_after.json"), configuration_issues)
+    if deployment_after is not None and (
+            deployment_after.get("metadata", {}).get("uid") != deployment.get("metadata", {}).get("uid")
+            or deployment_after["spec"].get("template") != deployment["spec"].get("template")
+            or deployment_after["spec"].get("replicas", 1) != args.replicas):
+        configuration_issues.append("Deployment identity, template, or requested replicas changed")
+    if hpas_after is not None and any(h["spec"]["scaleTargetRef"].get("name") == "sentiment-api"
+                                     for h in hpas_after["items"]):
+        configuration_issues.append("HPA became active during the fixed-replica run")
+    final_identities = {}
+    if after is not None:
+        try:
+            if stable_pods(after, args.replicas) != identities:
+                functional_issues.append("API pod/container identities changed during the run")
+        except (RuntimeError, KeyError, StopIteration) as exc:
+            functional_issues.append(f"API pod health/restart issue at the end: {exc}")
+        for pod in after["items"]:
+            container = next((c for c in pod.get("status", {}).get("containerStatuses", [])
+                              if c["name"] == "api"), None)
+            if container:
+                name = pod["metadata"]["name"]
+                final_identities[name] = {"uid": pod["metadata"]["uid"],
+                    "container_id": container.get("containerID"), "image_id": container.get("imageID")}
+                if container.get("imageID") and container["imageID"] not in {v["image_id"] for v in identities.values()}:
+                    configuration_issues.append(f"Runtime API image changed: {name}")
+    after_groups = {"node": capture("Node cgroup snapshot unavailable", lambda: cgroup_snapshot(
+        ["docker", "exec", NODE], 6 * 1024**3, 6, output / "node_cgroup_after.json"), resource_issues)}
+    for name in names:
+        after_groups[name] = capture(f"API cgroup snapshot unavailable: {name}", lambda name=name: cgroup_snapshot(
+            KUBE + ["-n", "sen421", "exec", name, "-c", "api", "--"],
+            1536 * 1024**2, 1, output / f"{name}_cgroup_after.json"), resource_issues)
+    capture("Events unavailable", lambda: command(KUBE + ["-n", "sen421", "get", "events", "-o", "json"],
+            output / "events_after.json"), diagnostic_issues)
+    capture("API logs unavailable", lambda: command(KUBE + ["-n", "sen421", "logs", "-l", SELECTOR,
+            "--all-containers", "--prefix", "--timestamps", "--tail=60"], output / "api_logs_after.txt"), diagnostic_issues)
+
     rows = [json.loads(line) for line in (output / "requests.jsonl").read_text().splitlines()]
     timing = json.loads((output / "client_timing.json").read_text())
     with (output / "locust_stats.csv").open(newline="") as handle:
         aggregate = next(row for row in csv.DictReader(handle) if row["Name"] == "Aggregated")
     errors = sum(not row["success"] for row in rows)
+    request_issues.extend(request_accounting_issues(rows, timing))
+    if exit_code != (1 if errors else 0):
+        request_issues.append(f"Unexpected Locust exit code: {exit_code}")
+    exceptions_file = output / "locust_exceptions.csv"
+    if exceptions_file.is_file():
+        with exceptions_file.open(newline="") as handle:
+            if any(csv.DictReader(handle)):
+                request_issues.append("Locust task exceptions occurred; inspect locust_exceptions.csv")
     if not rows or len(rows) != timing["locust_request_count"] or errors != timing["locust_failure_count"]:
-        failures.append("Raw request log and Locust statistics are empty or inconsistent")
+        request_issues.append("Raw request log and Locust statistics are empty or inconsistent")
     # CSV files are periodic snapshots and can lag the final drained requests.
     if int(aggregate["Request Count"]) > len(rows) or int(aggregate["Failure Count"]) > errors:
-        failures.append("Periodic CSV counts exceed final request counts")
+        request_issues.append("Periodic CSV counts exceed final request counts")
     if errors:
-        failures.append(f"{errors} HTTP/semantic request failures")
+        functional_issues.append(f"{errors} HTTP/semantic request failures")
     pod_counts = Counter(row["pod_name"] for row in rows if row["success"])
     if set(pod_counts) != set(names):
-        failures.append("Not every expected pod served a validated request")
+        functional_issues.append("Not every expected pod served a validated request")
     if timing["requested_users"] != args.users or timing["requested_run_time_s"] != args.seconds:
-        failures.append("Effective Locust settings differ from requested settings")
+        request_issues.append("Effective Locust settings differ from requested settings")
     if timing.get("protocol_version") != PROTOCOL_VERSION or timing.get("native_run_time_s") != 0:
-        failures.append("Client timing protocol or native timer configuration differs")
+        request_issues.append("Client timing protocol or native timer configuration differs")
     timer_stop = timing.get("pilot_timer_stop_requested_s")
     active = timing.get("active_generation_s")
     drain = timing.get("drain_s")
     if not timing.get("pilot_timer_fired") or timer_stop is None:
-        failures.append("Pilot timer did not initiate the stop")
+        request_issues.append("Pilot timer did not initiate the stop")
     elif not args.seconds <= timer_stop <= args.seconds + 1:
-        failures.append("Monotonic pilot timer stopped early or over 1s late")
+        request_issues.append("Monotonic pilot timer stopped early or over 1s late")
     if active is None or not args.seconds <= active <= args.seconds + 1:
-        failures.append("Active generation duration differs from the aligned pilot window")
+        request_issues.append("Active generation duration differs from the aligned pilot window")
     if drain is None or not 0 <= drain <= 35:
-        failures.append("Request drain exceeded its allowance")
+        request_issues.append("Request drain exceeded its allowance")
     if active is not None and drain is not None and not math.isclose(active + drain, timing["elapsed_test_to_stop_s"], abs_tol=0.01):
-        failures.append("Active window and drain do not reconcile with total duration")
+        request_issues.append("Active window and drain do not reconcile with total duration")
     if timing["locust_cpu_warning_emitted"]:
-        failures.append("Locust reported high load-generator CPU usage")
+        request_issues.append("Locust reported high load-generator CPU usage")
     if len(samples) < 2:
-        failures.append("Insufficient resource samples")
+        resource_issues.append("Insufficient resource samples")
     gaps = [b["elapsed_monitor_s"] - a["elapsed_monitor_s"] for a, b in zip(samples, samples[1:])]
     if gaps and max(gaps) > max(20, args.sample_seconds * 2 + 5):
-        failures.append("Resource collection gap exceeded the pilot allowance")
+        resource_issues.append("Resource collection gap exceeded the pilot allowance")
 
     group_results = {}
     for name in before_groups:
         first, last = before_groups[name], after_groups[name]
+        if last is None or (name != "node" and final_identities.get(name) != identities[name]):
+            resource_issues.append(f"Cgroup comparison unavailable or container identity changed: {name}")
+            group_results[name] = {"comparison_valid": False}
+            continue
         initial_events, final_events = counters(first["memory.events"]), counters(last["memory.events"])
         event_delta = {key: final_events[key] - initial_events.get(key, 0) for key in final_events}
         cpu_first, cpu_last = counters(first["cpu.stat"]), counters(last["cpu.stat"])
-        if any(value < 0 for value in event_delta.values()) or int(last["memory.peak"]) < int(first["memory.peak"]):
-            failures.append(f"Cgroup counters reset or scope changed: {name}")
+        comparison_valid = not (any(value < 0 for value in event_delta.values())
+            or int(last["memory.peak"]) < int(first["memory.peak"])
+            or cpu_last["usage_usec"] < cpu_first["usage_usec"]
+            or cpu_last.get("throttled_usec", 0) < cpu_first.get("throttled_usec", 0))
+        if not comparison_valid:
+            resource_issues.append(f"Cgroup counters reset or scope changed: {name}")
+            group_results[name] = {"comparison_valid": False}
+            continue
         if any(event_delta.get(key, 0) > 0 for key in ("oom", "oom_kill", "oom_group_kill")):
-            failures.append(f"OOM activity observed: {name}")
-        group_results[name] = {"memory_events_delta": event_delta, "lifetime_peak_before_mib": int(first["memory.peak"]) / 1024**2, "lifetime_peak_after_mib": int(last["memory.peak"]) / 1024**2, "cpu_usage_delta_s": (cpu_last["usage_usec"] - cpu_first["usage_usec"]) / 1e6, "cpu_throttled_delta_s": (cpu_last.get("throttled_usec", 0) - cpu_first.get("throttled_usec", 0)) / 1e6}
+            functional_issues.append(f"OOM activity observed: {name}")
+        group_results[name] = {"comparison_valid": True, "memory_events_delta": event_delta, "lifetime_peak_before_mib": int(first["memory.peak"]) / 1024**2, "lifetime_peak_after_mib": int(last["memory.peak"]) / 1024**2, "cpu_usage_delta_s": (cpu_last["usage_usec"] - cpu_first["usage_usec"]) / 1e6, "cpu_throttled_delta_s": (cpu_last.get("throttled_usec", 0) - cpu_first.get("throttled_usec", 0)) / 1e6}
     metric_summary = {}
     for name in names:
-        observed = [sample["parsed_api_metrics"][name] for sample in samples]
+        observed = [sample["parsed_api_metrics"][name] for sample in samples if name in sample["parsed_api_metrics"]]
         unique = len({item["timestamp"] for item in observed})
         if unique < 2:
-            failures.append(f"No repeated metric updates observed for {name}")
-        metric_summary[name] = {"distinct_metric_timestamps": unique, "sampled_max_cpu_cores": max(item["cpu_cores"] for item in observed), "sampled_max_working_set_mib": max(item["working_set_mib"] for item in observed)}
+            resource_issues.append(f"No repeated metric updates observed for {name}")
+        metric_summary[name] = {"distinct_metric_timestamps": unique, "sampled_max_cpu_cores": max((item["cpu_cores"] for item in observed), default=None), "sampled_max_working_set_mib": max((item["working_set_mib"] for item in observed), default=None)}
     latencies = [row["response_time_ms"] for row in rows if row["success"]]
     latency_summary = {"n": len(latencies)}
     if latencies:
         latency_summary.update(mean=statistics.mean(latencies), median=statistics.median(latencies), p95_linear=percentile(latencies, 0.95), maximum=max(latencies))
     elapsed = timing["elapsed_test_to_stop_s"]
-    return {"complete": True, "protocol_version": PROTOCOL_VERSION, "valid": not failures, "failures": failures, "locust_exit_code": exit_code, "requests": len(rows), "errors": errors, "successful_request_latency_ms": latency_summary, "completed_requests_per_s_including_drain": len(rows) / elapsed, "successful_requests_per_s_including_drain": len(latencies) / elapsed, "requests_per_pod": dict(sorted(pod_counts.items())), "client_timing": timing, "periodic_csv_request_count": int(aggregate["Request Count"]), "periodic_csv_failure_count": int(aggregate["Failure Count"]), "resource_samples": len(samples), "largest_sample_gap_s": max(gaps, default=0), "sampled_api_metrics": metric_summary, "cgroup_observations": group_results, "evidence_dir": str(output)}
+    measurement_issues = request_issues + configuration_issues + resource_issues
+    request_valid = not request_issues and not configuration_issues
+    resource_valid = request_valid and not resource_issues
+    return {"complete": True, "protocol_version": PROTOCOL_VERSION, "classification_version": 1, "valid": not measurement_issues, "measurement_issues": measurement_issues, "request_measurements_valid": request_valid, "resource_measurements_valid": resource_valid, "functional_success": request_valid and not functional_issues, "functional_issues": functional_issues, "diagnostic_issues": diagnostic_issues, "failures": measurement_issues, "locust_exit_code": exit_code, "requests": len(rows), "errors": errors, "request_failure_rate": errors / len(rows) if rows else None, "successful_request_latency_ms": latency_summary, "completed_requests_per_s_including_drain": len(rows) / elapsed, "successful_requests_per_s_including_drain": len(latencies) / elapsed, "requests_per_pod": dict(sorted(pod_counts.items())), "client_timing": timing, "periodic_csv_request_count": int(aggregate["Request Count"]), "periodic_csv_failure_count": int(aggregate["Failure Count"]), "resource_samples": len(samples), "largest_sample_gap_s": max(gaps, default=0), "sampled_api_metrics": metric_summary, "cgroup_observations": group_results, "evidence_dir": str(output)}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--users", type=int, default=6)
-    parser.add_argument("--seconds", type=int, default=60)
+    parser.add_argument("--seconds", type=int, default=180)
     parser.add_argument("--replicas", type=int, default=3)
     parser.add_argument("--sample-seconds", type=float, default=5)
-    parser.add_argument("--host", default="http://127.0.0.1:8080")
+    parser.add_argument("--host", default="http://127.0.0.1:8081")
     parser.add_argument("--locust-python", type=Path, default=Path.home() / "tools/sen421/locust-venv/bin/python")
     args = parser.parse_args()
     parsed_host = urlsplit(args.host)
@@ -315,10 +409,10 @@ def main():
     try:
         summary = run(args, output)
     except (Exception, KeyboardInterrupt) as exc:
-        summary = {"complete": False, "protocol_version": PROTOCOL_VERSION, "valid": False, "error": f"{type(exc).__name__}: {exc}", "evidence_dir": str(output)}
+        summary = {"complete": False, "protocol_version": PROTOCOL_VERSION, "classification_version": 1, "valid": False, "request_measurements_valid": False, "resource_measurements_valid": False, "functional_success": False, "measurement_issues": [f"{type(exc).__name__}: {exc}"], "functional_issues": [], "error": f"{type(exc).__name__}: {exc}", "evidence_dir": str(output)}
     write_json(output / "summary.json", summary)
     print(json.dumps(summary, indent=2, allow_nan=False), flush=True)
-    return 0 if summary["valid"] else 1
+    return 0 if summary["valid"] and summary.get("functional_success", False) else 1
 
 
 if __name__ == "__main__":

@@ -18,7 +18,7 @@ from uuid import uuid4
 
 from run_load_pilot import (
     ROOT, KUBE, NODE, SELECTOR, cgroup_snapshot, command, counters,
-    finish_child, get_json, percentile, quantity, utc_now, write_json,
+    finish_child, get_json, percentile, quantity, utc_now, write_json, request_accounting_issues,
 )
 
 PROTOCOL = "hpa-pilot-1"
@@ -267,7 +267,7 @@ def preflight(args, output):
     files = ["scripts/run_hpa_pilot.py", "scripts/run_load_pilot.py", "load/hpa_locustfile.py",
              "load/workload.json", "requirements.load.txt", "k8s/api-hpa.yaml"]
     write_json(output / "metadata.json", {
-        "created_at_utc": utc_now(), "protocol_version": PROTOCOL, "timing_protocol_version": 2,
+        "created_at_utc": utc_now(), "protocol_version": PROTOCOL, "timing_protocol_version": 2, "request_accounting_version": 1,
         "source_hashes": {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name in files},
         "host": args.host, "users": args.users, "spawn_rate_per_s": args.users,
         "load_seconds": args.load_seconds, "baseline_seconds": args.baseline_seconds,
@@ -352,14 +352,19 @@ def summarize(args, output, observer, timing, exit_code, returned):
     rows = [json.loads(line) for line in (output / "requests.jsonl").read_text().splitlines() if line]
     successful = [row for row in rows if row["success"]]
     errors = len(rows) - len(successful)
-    quality = []
+    quality = request_accounting_issues(rows, timing)
     operational = set(observer.operational_issues)
     if not rows or len(rows) != timing["locust_request_count"] or errors != timing["locust_failure_count"]:
         quality.append("Raw request counts and final Locust counters do not agree")
     if errors:
         operational.add(f"HTTP or semantic request failures: {errors}")
-    if exit_code not in (0, 1) or (exit_code == 1 and not errors):
+    if exit_code != (1 if errors else 0):
         quality.append(f"Unexpected Locust exit code: {exit_code}")
+    exceptions_file = output / "locust_exceptions.csv"
+    if exceptions_file.is_file():
+        with exceptions_file.open(newline="") as handle:
+            if any(csv.DictReader(handle)):
+                quality.append("Locust task exceptions occurred; inspect locust_exceptions.csv")
     if timing.get("protocol_version") != PROTOCOL or timing.get("timing_protocol_version") != 2:
         quality.append("Unexpected client/timing protocol")
     for name in ("pilot_timer_stop_requested_s", "active_generation_s"):
@@ -452,7 +457,7 @@ def summarize(args, output, observer, timing, exit_code, returned):
         "complete": True, "protocol_version": PROTOCOL, "valid": not quality,
         "measurement_issues": quality, "functional_success": not operational and not quality,
         "functional_issues": sorted(operational), "locust_exit_code": exit_code,
-        "requests": len(rows), "errors": errors,
+        "requests": len(rows), "errors": errors, "request_failure_rate": errors / len(rows) if rows else None,
         "successful_request_latency_ms": latency,
         "successful_requests_per_s_including_drain": len(successful) / timing["elapsed_test_to_stop_s"],
         "requests_per_pod": dict(sorted(pod_counts.items())), "client_timing": timing,
@@ -484,7 +489,7 @@ def main():
     parser.add_argument("--cooldown-timeout", type=int, default=180)
     parser.add_argument("--idle-hold-seconds", type=int, default=20)
     parser.add_argument("--sample-seconds", type=float, default=5)
-    parser.add_argument("--host", default="http://127.0.0.1:8080")
+    parser.add_argument("--host", default="http://127.0.0.1:8081")
     parser.add_argument("--locust-python", type=Path, default=Path.home() / "tools/sen421/locust-venv/bin/python")
     args = parser.parse_args()
     host = urlsplit(args.host)

@@ -21,6 +21,9 @@ _timer = None
 _stop_requested_elapsed = None
 _stopping_elapsed = None
 _stopping_epoch = None
+_attempts_started = 0
+_attempts_recorded = 0
+_pending_attempts = {}
 
 
 @events.init_command_line_parser.add_listener
@@ -45,6 +48,9 @@ def stop_at_deadline(environment, duration):
 @events.test_start.add_listener
 def start_recording(environment, **kwargs):
     global _requests_file, _started, _cpu_started, _started_epoch, _timer
+    global _attempts_started, _attempts_recorded
+    _attempts_started = _attempts_recorded = 0
+    _pending_attempts.clear()
     duration = environment.parsed_options.pilot_duration
     if duration is None or duration <= 0 or environment.parsed_options.run_time:
         raise ValueError("Use --pilot-duration with native --run-time 0 for this controller")
@@ -66,7 +72,10 @@ def record_stopping(environment, **kwargs):
 @events.request.add_listener
 def record_request(request_type, name, response_time, response_length,
                    response, context, exception, start_time, **kwargs):
+    global _attempts_recorded
+    attempt_id = (context or {}).get("attempt_id")
     row = {
+        "attempt_id": attempt_id,
         "started_at_epoch_s": start_time,
         "finished_at_epoch_s": time.time(),
         "method": request_type,
@@ -80,6 +89,8 @@ def record_request(request_type, name, response_time, response_length,
         "validated_response": (context or {}).get("validated_response"),
     }
     _requests_file.write(json.dumps(row, allow_nan=False) + "\n")
+    _attempts_recorded += 1
+    _pending_attempts.pop(attempt_id, None)
 
 
 @events.test_stop.add_listener
@@ -102,6 +113,10 @@ def finish_recording(environment, **kwargs):
         "native_run_time_s": environment.parsed_options.run_time,
         "load_process_cpu_s": time.process_time() - _cpu_started,
         "locust_cpu_warning_emitted": bool(getattr(environment.runner, "cpu_warning_emitted", False)),
+        "request_accounting_version": 1,
+        "request_attempts_started": _attempts_started,
+        "request_attempts_recorded": _attempts_recorded,
+        "unresolved_request_attempts": _pending_attempts,
         "locust_request_count": environment.stats.total.num_requests,
         "locust_failure_count": environment.stats.total.num_failures,
         "requested_users": environment.parsed_options.num_users,
@@ -115,9 +130,14 @@ class SentimentUser(HttpUser):
 
     @task
     def predict(self):
+        global _attempts_started
+        _attempts_started += 1
+        attempt_id = _attempts_started
+        _pending_attempts[attempt_id] = time.time()
         with self.client.post(
             "/predict",
             json=PAYLOAD,
+            context={"attempt_id": attempt_id},
             headers={"Connection": "close", "Accept": "application/json"},
             timeout=(5, 20),
             allow_redirects=False,
