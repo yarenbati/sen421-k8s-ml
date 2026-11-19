@@ -123,4 +123,3 @@ bit-for-bit identical.
 
 AI assistance was used in preparing code, troubleshooting, and documentation.
 The recorded Docker/model runs were executed on the developer's own machine.
-The course submission should describe the actual scope of AI assistance.
