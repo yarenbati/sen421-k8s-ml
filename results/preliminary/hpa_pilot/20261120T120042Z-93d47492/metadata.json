@@ -1,0 +1,107 @@
+{
+  "created_at_utc": "2026-11-20T12:00:44.244269+00:00",
+  "protocol_version": "hpa-pilot-1",
+  "timing_protocol_version": 2,
+  "request_accounting_version": 1,
+  "source_hashes": {
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/api-hpa.yaml": "64abf06ad48339b6d7f4b2c1fd37eb423dff1889033489584a87362436642aaa"
+  },
+  "host": "http://127.0.0.1:8081",
+  "users": 6,
+  "spawn_rate_per_s": 6,
+  "load_seconds": 180,
+  "baseline_seconds": 30,
+  "cooldown_timeout_s": 180,
+  "idle_hold_seconds": 20,
+  "sample_seconds": 5.0,
+  "explicit_load_warmup_s": 0,
+  "load_model": "closed loop, zero think time",
+  "connection_policy": "close per request",
+  "hpa_spec": {
+    "behavior": {
+      "scaleDown": {
+        "policies": [
+          {
+            "periodSeconds": 30,
+            "type": "Pods",
+            "value": 1
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 60
+      },
+      "scaleUp": {
+        "policies": [
+          {
+            "periodSeconds": 15,
+            "type": "Pods",
+            "value": 2
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 0
+      }
+    },
+    "maxReplicas": 3,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 60,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "minReplicas": 1,
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "sentiment-api"
+    }
+  },
+  "initial_pod": {
+    "creationTimestamp": "2026-11-20T11:59:17Z",
+    "generateName": "sentiment-api-6ddb479b9d-",
+    "generation": 1,
+    "labels": {
+      "app.kubernetes.io/name": "sentiment-api",
+      "app.kubernetes.io/part-of": "sen421",
+      "app.kubernetes.io/version": "v1",
+      "pod-template-hash": "6ddb479b9d"
+    },
+    "name": "sentiment-api-6ddb479b9d-g8fq8",
+    "namespace": "sen421",
+    "ownerReferences": [
+      {
+        "apiVersion": "apps/v1",
+        "blockOwnerDeletion": true,
+        "controller": true,
+        "kind": "ReplicaSet",
+        "name": "sentiment-api-6ddb479b9d",
+        "uid": "1302fc4e-8c8a-43ab-be13-347a73bdc464"
+      }
+    ],
+    "resourceVersion": "103450",
+    "uid": "c500bff4-ec9e-438e-91de-f2196a96550b"
+  },
+  "node_limits": {
+    "NanoCpus": 6000000000,
+    "Memory": 6442450944,
+    "MemorySwap": 6442450944
+  },
+  "workload": {
+    "text_unit": "This film was surprisingly good. ",
+    "repetitions": 30,
+    "expected_label": "POSITIVE",
+    "app_version": "v1",
+    "model_revision": "714eb0fa89d2f80546fda750413ed43d93601a13"
+  }
+}

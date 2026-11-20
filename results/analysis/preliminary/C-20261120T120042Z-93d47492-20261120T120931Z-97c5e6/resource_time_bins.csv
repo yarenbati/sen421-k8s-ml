@@ -1,0 +1,7 @@
+start_offset_s,end_offset_s,collection_attempts,complete_aggregate_observations,new_distinct_eligible_aggregates,exclusion_reasons
+0.0,30.00403634233332,6,0,0,"{""Metric timestamp outside active interval: sentiment-api-6ddb479b9d-g8fq8"": 5, ""Missing running-container metrics: sentiment-api-6ddb479b9d-2qtdg"": 1}"
+30.00403634233332,60.00807268466664,6,4,2,"{""Missing running-container metrics: sentiment-api-6ddb479b9d-2qtdg"": 2}"
+60.00807268466664,90.01210902699995,6,2,0,"{""Missing running-container metrics: sentiment-api-6ddb479b9d-pl2p6"": 3, ""CPU window predates current container: sentiment-api-6ddb479b9d-pl2p6"": 1}"
+90.01210902699995,120.01614536933327,6,4,2,"{""CPU window predates current container: sentiment-api-6ddb479b9d-pl2p6"": 2}"
+120.01614536933327,150.0201817116666,6,6,2,{}
+150.0201817116666,180.0242180539999,6,6,2,{}
