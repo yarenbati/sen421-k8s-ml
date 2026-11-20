@@ -1,0 +1,87 @@
+[
+    {
+        "Id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+        "RepoTags": [
+            "sen421-ml:v1"
+        ],
+        "RepoDigests": [
+            "sen421-ml@sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-10-26T19:33:26.626130542Z",
+        "Config": {
+            "User": "10001:10001",
+            "ExposedPorts": {
+                "8000/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "PYTHON_VERSION=3.14.4",
+                "PYTHON_SHA256=d923c51303e38e249136fc1bdf3568d56ecb03214efdef48516176d3d7faaef8",
+                "PYTHONDONTWRITEBYTECODE=1",
+                "PYTHONUNBUFFERED=1",
+                "PIP_DISABLE_PIP_VERSION_CHECK=1",
+                "OMP_NUM_THREADS=1",
+                "MKL_NUM_THREADS=1",
+                "TOKENIZERS_PARALLELISM=false",
+                "HF_HOME=/opt/huggingface",
+                "APP_VERSION=v1",
+                "HF_HUB_OFFLINE=1"
+            ],
+            "Cmd": [
+                "python",
+                "-m",
+                "uvicorn",
+                "app.main:app",
+                "--host",
+                "0.0.0.0",
+                "--port",
+                "8000",
+                "--workers",
+                "1"
+            ],
+            "WorkingDir": "/app",
+            "ArgsEscaped": true
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 619276027,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:5d0ffcca6050b9c12db964453426d0c2bf06c4a53fb7754feeda08f53a3cf424",
+                "sha256:277b2b83c47dca72ee9482eadfa399901e8a989f2fce2b396d4c07f851e89461",
+                "sha256:e7d94b05855d01482c415815370450d8befd6764580edfba19f0f3ccfade34ca",
+                "sha256:fa060eda46cf3bf3405da64e4bd10338e15798252220efc97617d601ada22fac",
+                "sha256:84e338a554ef80a08548093c29d9d88d4c5ec8a8407f58d830f8c845c5274048",
+                "sha256:4add4925e8b5b11cf4e144e4a57cd3624ffb900100755a1a84c38e037e5eac24",
+                "sha256:7b6b531a09c6f6c3605e7f6902e7ed2b4ac30432205ebcd83723ddf6906e7ee2",
+                "sha256:948b0aafcaf189884d5b5217934f119f64c487811e3ada6774c53a786c1a85f9",
+                "sha256:03b14695ccaf8dbf471aa5784b04f76ab4dc7895b05c29870c025e9385a12222",
+                "sha256:196bd0d0db613ecc16e239fcea64b3658eb36e46a32d760c8ddd921b61fe8576",
+                "sha256:b2bd726d2ffb981ebd9872feacaae5555f21d36ea52e62a54e3a55b11e81693a"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-10-26T19:34:03.859386554Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+            "size": 856
+        },
+        "Identity": {
+            "Pull": [
+                {
+                    "Repository": "docker.io/library/sen421-ml"
+                }
+            ],
+            "Build": [
+                {
+                    "Ref": "q0bowlsvu4rmvr9qyr85uolox",
+                    "CreatedAt": "2026-10-26T19:34:21.479881253Z"
+                }
+            ]
+        }
+    }
+]
