@@ -1,0 +1,95 @@
+{
+  "complete": true,
+  "protocol_version": 2,
+  "classification_version": 1,
+  "valid": true,
+  "measurement_issues": [],
+  "request_measurements_valid": true,
+  "resource_measurements_valid": true,
+  "functional_success": true,
+  "functional_issues": [],
+  "diagnostic_issues": [],
+  "failures": [],
+  "locust_exit_code": 0,
+  "requests": 934,
+  "errors": 0,
+  "request_failure_rate": 0.0,
+  "successful_request_latency_ms": {
+    "n": 934,
+    "mean": 1159.7099998383553,
+    "median": 1145.14144199984,
+    "p95_linear": 1350.7650711986569,
+    "maximum": 1671.737585998926
+  },
+  "completed_requests_per_s_including_drain": 5.158924608196358,
+  "successful_requests_per_s_including_drain": 5.158924608196358,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-s9mcp": 934
+  },
+  "client_timing": {
+    "protocol_version": 2,
+    "test_started_at_epoch_s": 1795178759.3267908,
+    "test_stopping_at_epoch_s": 1795178939.331629,
+    "test_stopped_at_epoch_s": 1795178940.3628743,
+    "elapsed_test_to_stop_s": 181.0454834939992,
+    "active_generation_s": 180.01424160500028,
+    "drain_s": 1.0312418889989203,
+    "pilot_timer_stop_requested_s": 180.00115563600048,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 2.441476519,
+    "locust_cpu_warning_emitted": false,
+    "request_accounting_version": 1,
+    "request_attempts_started": 934,
+    "request_attempts_recorded": 934,
+    "unresolved_request_attempts": {},
+    "locust_request_count": 934,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 180
+  },
+  "periodic_csv_request_count": 929,
+  "periodic_csv_failure_count": 0,
+  "resource_samples": 37,
+  "largest_sample_gap_s": 5.839842168999894,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-s9mcp": {
+      "distinct_metric_timestamps": 13,
+      "sampled_max_cpu_cores": 0.9954632750000001,
+      "sampled_max_working_set_mib": 349.33984375
+    }
+  },
+  "cgroup_observations": {
+    "node": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3194.73046875,
+      "lifetime_peak_after_mib": 3194.73046875,
+      "cpu_usage_delta_s": 213.778632,
+      "cpu_throttled_delta_s": 0.0
+    },
+    "sentiment-api-6ddb479b9d-s9mcp": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 354.15625,
+      "lifetime_peak_after_mib": 354.7109375,
+      "cpu_usage_delta_s": 180.147243,
+      "cpu_throttled_delta_s": 1.37763
+    }
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261120T124557Z-d467c4ac"
+}

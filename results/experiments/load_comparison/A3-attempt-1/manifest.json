@@ -1,0 +1,80 @@
+{
+  "schema_version": 1,
+  "controller_version": "fixed-experiment-1",
+  "label": "A3",
+  "case": "A",
+  "attempt": 1,
+  "attempt_reason": "",
+  "created_at_utc": "2026-11-20T12:44:38.283426+00:00",
+  "execution_dir": "results/experiments/load_comparison/A3-attempt-1",
+  "registry_sha256": "05a0b4f1969c30b9963416faf823f9e1b28003181aca8ce5badefa33e268379d",
+  "phase": "recorded",
+  "execution_complete": true,
+  "preparation_completed": true,
+  "baseline_dir": "results/preliminary/baseline/20261120T124509Z-0eb83975",
+  "baseline_passed": true,
+  "load_dir": "results/preliminary/load_pilot/20261120T124557Z-d467c4ac",
+  "linkage_valid": true,
+  "frozen_load_source_hashes": {
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd"
+  },
+  "controller_sha256": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+  "updated_at_utc": "2026-11-20T12:49:02.106087+00:00",
+  "source_commit": "b83e56b68ac2020aaeecee417f0cf57150dd4231",
+  "baseline_command": [
+    "/usr/bin/python3",
+    "/home/yaren/projects/sen421-k8s-ml/scripts/check_baseline.py",
+    "--case",
+    "A"
+  ],
+  "baseline_exit_code": 0,
+  "baseline_summary_sha256": "028647c18f00cc5a10b9b9b86035f4aef661bff6c0d494deec939f03cef864ad",
+  "baseline_reference_matches": true,
+  "preload_identity_match": true,
+  "load_command": [
+    "/usr/bin/python3",
+    "/home/yaren/projects/sen421-k8s-ml/scripts/run_load_pilot.py",
+    "--replicas",
+    "1",
+    "--users",
+    "6",
+    "--seconds",
+    "180",
+    "--sample-seconds",
+    "5",
+    "--host",
+    "http://127.0.0.1:8081"
+  ],
+  "load_exit_code": 0,
+  "load_result": {
+    "complete": true,
+    "valid": true,
+    "request_measurements_valid": true,
+    "resource_measurements_valid": true,
+    "functional_success": true,
+    "measurement_issues": [],
+    "functional_issues": [],
+    "requests": 934,
+    "errors": 0,
+    "successful_requests_per_s_including_drain": 5.158924608196358,
+    "successful_request_latency_ms": {
+      "n": 934,
+      "mean": 1159.7099998383553,
+      "median": 1145.14144199984,
+      "p95_linear": 1350.7650711986569,
+      "maximum": 1671.737585998926
+    }
+  },
+  "load_summary_sha256": "e8b2a71604f602cc7f78dce86f47aa27062842e6fb37173a87e52619f669d4e3",
+  "linkage_checks": {
+    "baseline_finished_before_load": true,
+    "pod_identities_match": true,
+    "load_source_hashes_match": true,
+    "workload_matches_A1": true,
+    "payload_matches_A1": true,
+    "requested_settings_match": true
+  }
+}

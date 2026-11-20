@@ -1,0 +1,126 @@
+{
+  "analysis_version": "resource-analysis-2",
+  "analysis_complete": true,
+  "case": "A",
+  "source_run": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261120T124557Z-d467c4ac",
+  "source_runner_status": {
+    "complete": true,
+    "valid": true,
+    "request_measurements_valid": true,
+    "resource_measurements_valid": true,
+    "measurement_issues": [],
+    "functional_success": true,
+    "functional_issues": []
+  },
+  "eligible_observation_summary_available": true,
+  "resource_summary_available": true,
+  "summary_scope": "Eligible distinct complete observations only; availability is not a representativeness certificate.",
+  "full_run_time_average_available": false,
+  "temporal_representativeness": "not_certified",
+  "analysis_integrity_issues": [],
+  "active_interval_epoch_s": [
+    1795178759.3267908,
+    1795178939.3410325
+  ],
+  "active_duration_s": 180.01424160500028,
+  "clock_wall_minus_monotonic_s": -0.009400034145073732,
+  "clock_consistency_tolerance_s": 1,
+  "collection_attempts_total": 37,
+  "collection_attempts_in_active_interval": 36,
+  "complete_aggregate_observations": 31,
+  "distinct_eligible_aggregates": 11,
+  "in_window_exclusion_reasons": {
+    "Metric timestamp outside active interval: sentiment-api-6ddb479b9d-s9mcp": 2,
+    "CPU window starts before active load: sentiment-api-6ddb479b9d-s9mcp": 3
+  },
+  "temporal_diagnostics": {
+    "basis": "Collection timestamps; these counts/gaps do not measure continuous CPU-time coverage.",
+    "complete_collection_fraction": 0.8611111111111112,
+    "excluded_collection_fraction": 0.1388888888888889,
+    "first_new_eligible_collection_offset_s": 25.785908222198486,
+    "last_new_eligible_collection_offset_s": 175.8730752468109,
+    "leading_gap_to_first_new_eligible_collection_s": 25.785908222198486,
+    "trailing_gap_since_last_new_eligible_collection_s": 4.141166358189366,
+    "largest_gap_between_new_eligible_collections_s": 15.817405939102173,
+    "largest_gap_including_boundaries_s": 25.785908222198486,
+    "bins_with_new_eligible_aggregates": 6,
+    "equal_time_bins": [
+      {
+        "start_offset_s": 0.0,
+        "end_offset_s": 30.00237360083338,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 1,
+        "new_distinct_eligible_aggregates": 1,
+        "exclusion_reasons": {
+          "Metric timestamp outside active interval: sentiment-api-6ddb479b9d-s9mcp": 2,
+          "CPU window starts before active load: sentiment-api-6ddb479b9d-s9mcp": 3
+        }
+      },
+      {
+        "start_offset_s": 30.00237360083338,
+        "end_offset_s": 60.00474720166676,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      },
+      {
+        "start_offset_s": 60.00474720166676,
+        "end_offset_s": 90.00712080250014,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      },
+      {
+        "start_offset_s": 90.00712080250014,
+        "end_offset_s": 120.00949440333352,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      },
+      {
+        "start_offset_s": 120.00949440333352,
+        "end_offset_s": 150.0118680041669,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      },
+      {
+        "start_offset_s": 150.0118680041669,
+        "end_offset_s": 180.01424160500028,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      }
+    ]
+  },
+  "sampled_total_cpu_cores": {
+    "mean": 0.9947270927272728,
+    "maximum": 0.9954632750000001
+  },
+  "sampled_total_working_set_mib": {
+    "mean": 348.00284090909093,
+    "maximum": 349.33984375
+  },
+  "interpretation": "Distinct complete snapshot summaries; not exact time averages or physical peaks. Comparison eligibility requires protocol review.",
+  "input_sha256": {
+    "metadata.json": "913897a86c81ac48a7ab83f181e2d5a97b8770c1703f89121b25b16ee2d61c1d",
+    "client_timing.json": "aa01012c3a515ed63783ee4d4e343164a3b76f05643622453da5dfc2cc259eac",
+    "summary.json": "e8b2a71604f602cc7f78dce86f47aa27062842e6fb37173a87e52619f669d4e3",
+    "resource_samples.jsonl": "efec4d2269e14981880132d26708f3a761f986ab9efcc3d40b4e9d13e8c34e2c",
+    "pods_before.json": "ceb6eda1a74d01fdac379bb78253349f3d2a98295260c290a7880bfd4b83d116",
+    "deployment_before.json": "4b031fa4e388e563674b180bcf0d421cd527de78d762bda62b7f3e9a9336bda6",
+    "deployment_after.json": "4b031fa4e388e563674b180bcf0d421cd527de78d762bda62b7f3e9a9336bda6",
+    "hpas_before.json": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf",
+    "hpas_after.json": "7a779468a2dde976a9b896541df1e4ef805e813093bd5edb40ef1a6eea588edf",
+    "pods_after.json": "ceb6eda1a74d01fdac379bb78253349f3d2a98295260c290a7880bfd4b83d116"
+  },
+  "analysis_script_sha256": "835258cc673dd98e4904af9d124061f3ad90075b7711f1df50f70b92f474d8d5",
+  "protocol_sha256": "5ebaf490b16053bb302bba697be120043a7c43e4dceaaa21dc211aee7fb72f19",
+  "analysis_policy_sha256": "37d0abf74e19ec8b7648e1a5f01f3764ed863d3e6963f3d79ae2bd681ff70fa7",
+  "analysis_output_dir": "/home/yaren/projects/sen421-k8s-ml/results/analysis/preliminary/A-20261120T124557Z-d467c4ac-20261120T125101Z-6034c8"
+}
