@@ -1,0 +1,7 @@
+start_offset_s,end_offset_s,collection_attempts,complete_aggregate_observations,new_distinct_eligible_aggregates,exclusion_reasons
+0.0,30.00617904816666,6,0,0,"{""Metric timestamp outside active interval: sentiment-api-6ddb479b9d-g4tgk"": 4, ""CPU window starts before active load: sentiment-api-6ddb479b9d-g4tgk"": 1, ""Missing running-container metrics: sentiment-api-6ddb479b9d-bdxjb"": 1}"
+30.00617904816666,60.01235809633332,6,0,0,"{""Missing running-container metrics: sentiment-api-6ddb479b9d-bdxjb"": 1, ""CPU window predates current container: sentiment-api-6ddb479b9d-bdxjb"": 3, ""Missing running-container metrics: sentiment-api-6ddb479b9d-5ntwq"": 2}"
+60.01235809633332,90.01853714449999,6,3,1,"{""Missing running-container metrics: sentiment-api-6ddb479b9d-5ntwq"": 1, ""CPU window predates current container: sentiment-api-6ddb479b9d-5ntwq"": 2}"
+90.01853714449999,120.02471619266665,6,5,2,"{""CPU window predates current container: sentiment-api-6ddb479b9d-5ntwq"": 1}"
+120.02471619266665,150.0308952408333,6,6,2,{}
+150.0308952408333,180.03707428899997,6,6,2,{}

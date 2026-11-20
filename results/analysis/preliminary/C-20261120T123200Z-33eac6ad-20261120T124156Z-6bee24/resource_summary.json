@@ -1,0 +1,137 @@
+{
+  "analysis_version": "resource-analysis-2",
+  "analysis_complete": true,
+  "case": "C",
+  "source_run": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/hpa_pilot/20261120T123200Z-33eac6ad",
+  "source_runner_status": {
+    "complete": true,
+    "valid": true,
+    "measurement_issues": [],
+    "functional_success": true,
+    "functional_issues": []
+  },
+  "eligible_observation_summary_available": true,
+  "resource_summary_available": true,
+  "summary_scope": "Eligible distinct complete observations only; availability is not a representativeness certificate.",
+  "full_run_time_average_available": false,
+  "temporal_representativeness": "not_certified",
+  "analysis_integrity_issues": [],
+  "active_interval_epoch_s": [
+    1795177956.7409177,
+    1795178136.777992
+  ],
+  "active_duration_s": 180.03707428899997,
+  "clock_wall_minus_monotonic_s": -0.012778654043358983,
+  "clock_consistency_tolerance_s": 1,
+  "collection_attempts_total": 71,
+  "collection_attempts_in_active_interval": 36,
+  "complete_aggregate_observations": 20,
+  "distinct_eligible_aggregates": 7,
+  "in_window_exclusion_reasons": {
+    "Metric timestamp outside active interval: sentiment-api-6ddb479b9d-g4tgk": 4,
+    "CPU window starts before active load: sentiment-api-6ddb479b9d-g4tgk": 1,
+    "Missing running-container metrics: sentiment-api-6ddb479b9d-bdxjb": 2,
+    "CPU window predates current container: sentiment-api-6ddb479b9d-bdxjb": 3,
+    "Missing running-container metrics: sentiment-api-6ddb479b9d-5ntwq": 3,
+    "CPU window predates current container: sentiment-api-6ddb479b9d-5ntwq": 3
+  },
+  "temporal_diagnostics": {
+    "basis": "Collection timestamps; these counts/gaps do not measure continuous CPU-time coverage.",
+    "complete_collection_fraction": 0.5555555555555556,
+    "excluded_collection_fraction": 0.4444444444444444,
+    "first_new_eligible_collection_offset_s": 66.6672294139862,
+    "last_new_eligible_collection_offset_s": 173.07301831245422,
+    "leading_gap_to_first_new_eligible_collection_s": 66.6672294139862,
+    "trailing_gap_since_last_new_eligible_collection_s": 6.964055976545751,
+    "largest_gap_between_new_eligible_collections_s": 30.047475814819336,
+    "largest_gap_including_boundaries_s": 66.6672294139862,
+    "bins_with_new_eligible_aggregates": 4,
+    "equal_time_bins": [
+      {
+        "start_offset_s": 0.0,
+        "end_offset_s": 30.00617904816666,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 0,
+        "new_distinct_eligible_aggregates": 0,
+        "exclusion_reasons": {
+          "Metric timestamp outside active interval: sentiment-api-6ddb479b9d-g4tgk": 4,
+          "CPU window starts before active load: sentiment-api-6ddb479b9d-g4tgk": 1,
+          "Missing running-container metrics: sentiment-api-6ddb479b9d-bdxjb": 1
+        }
+      },
+      {
+        "start_offset_s": 30.00617904816666,
+        "end_offset_s": 60.01235809633332,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 0,
+        "new_distinct_eligible_aggregates": 0,
+        "exclusion_reasons": {
+          "Missing running-container metrics: sentiment-api-6ddb479b9d-bdxjb": 1,
+          "CPU window predates current container: sentiment-api-6ddb479b9d-bdxjb": 3,
+          "Missing running-container metrics: sentiment-api-6ddb479b9d-5ntwq": 2
+        }
+      },
+      {
+        "start_offset_s": 60.01235809633332,
+        "end_offset_s": 90.01853714449999,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 3,
+        "new_distinct_eligible_aggregates": 1,
+        "exclusion_reasons": {
+          "Missing running-container metrics: sentiment-api-6ddb479b9d-5ntwq": 1,
+          "CPU window predates current container: sentiment-api-6ddb479b9d-5ntwq": 2
+        }
+      },
+      {
+        "start_offset_s": 90.01853714449999,
+        "end_offset_s": 120.02471619266665,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 5,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {
+          "CPU window predates current container: sentiment-api-6ddb479b9d-5ntwq": 1
+        }
+      },
+      {
+        "start_offset_s": 120.02471619266665,
+        "end_offset_s": 150.0308952408333,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      },
+      {
+        "start_offset_s": 150.0308952408333,
+        "end_offset_s": 180.03707428899997,
+        "collection_attempts": 6,
+        "complete_aggregate_observations": 6,
+        "new_distinct_eligible_aggregates": 2,
+        "exclusion_reasons": {}
+      }
+    ]
+  },
+  "sampled_total_cpu_cores": {
+    "mean": 2.5086869020000004,
+    "maximum": 2.965914617
+  },
+  "sampled_total_working_set_mib": {
+    "mean": 1156.4720982142858,
+    "maximum": 1163.6875
+  },
+  "interpretation": "Distinct complete snapshot summaries; not exact time averages or physical peaks. Comparison eligibility requires protocol review.",
+  "input_sha256": {
+    "metadata.json": "2babb72aab5b39637bdcebfe4b7bdae313383628987b2b05f731509868fbdf15",
+    "client_timing.json": "b889b216c5978220d760b60d9c73639bc0fe975b9e0848d6b4e073df9462eb88",
+    "summary.json": "c9c0480e46cfef51b283a11e3f3a00a083a7396e406568a7dbe5303d3a00a9be",
+    "resource_samples.jsonl": "41f270395035d763dbe329efd8014bc62858c23e183d80e3e31627f80ce532e3",
+    "pods_before.json": "8dd69f1eb1a2da7547dc74d800284df2354fb2495ff748b78a5bcc2b1259efae",
+    "deployment_before.json": "9dc37618b7fef19036095442eced836be77affc7d354a5510a950f46bed9119d",
+    "deployment_after.json": "b16369d2cdf5f3b439d7f53e21ba06cb8152247d68df32b8817b1210403d8a18",
+    "hpas_before.json": "abae21c92ceef5fd58fd7c073b549f8969077b2a0fa1fd5da98eb9df3d6c4ee7",
+    "hpa_after.json": "adeb638d1f8a63b9c081105151882094fdc8a071a91f426ba51f5c90f0d914dc"
+  },
+  "analysis_script_sha256": "835258cc673dd98e4904af9d124061f3ad90075b7711f1df50f70b92f474d8d5",
+  "protocol_sha256": "5ebaf490b16053bb302bba697be120043a7c43e4dceaaa21dc211aee7fb72f19",
+  "analysis_policy_sha256": "37d0abf74e19ec8b7648e1a5f01f3764ed863d3e6963f3d79ae2bd681ff70fa7",
+  "analysis_output_dir": "/home/yaren/projects/sen421-k8s-ml/results/analysis/preliminary/C-20261120T123200Z-33eac6ad-20261120T124156Z-6bee24"
+}

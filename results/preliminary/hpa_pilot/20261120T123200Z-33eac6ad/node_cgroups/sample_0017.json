@@ -1,0 +1,13 @@
+{
+  "collected_at": "2026-11-20T12:33:29.922877+00:00",
+  "files": {
+    "memory.current": "2688425984",
+    "memory.peak": "3349917696",
+    "memory.max": "6442450944",
+    "memory.events": "low 0\nhigh 0\nmax 0\noom 0\noom_kill 0\noom_group_kill 0",
+    "memory.stat": "anon 1423388672\nfile 1139679232\nkernel 104177664\nkernel_stack 7389184\npagetables 13115392\nsec_pagetables 0\npercpu 3323232\nsock 8192\nvmalloc 671744\nshmem 11083776\nfile_mapped 839077888\nfile_dirty 409600\nfile_writeback 0\nswapcached 0\nanon_thp 0\nfile_thp 12582912\nshmem_thp 0\ninactive_anon 1433411584\nactive_anon 450560\ninactive_file 661893120\nactive_file 466771968\nunevictable 73728\nslab_reclaimable 65379568\nslab_unreclaimable 13933264\nslab 79312832\nworkingset_refault_anon 0\nworkingset_refault_file 0\nworkingset_activate_anon 0\nworkingset_activate_file 0\nworkingset_restore_anon 0\nworkingset_restore_file 0\nworkingset_nodereclaim 0\npgdemote_kswapd 0\npgdemote_direct 0\npgdemote_khugepaged 0\npgdemote_proactive 0\npgscan 0\npgsteal 0\npswpin 0\npswpout 0\npgscan_kswapd 0\npgscan_direct 0\npgscan_khugepaged 0\npgscan_proactive 0\npgsteal_kswapd 0\npgsteal_direct 0\npgsteal_khugepaged 0\npgsteal_proactive 0\npgfault 10825229\npgmajfault 2809\npgrefill 0\npgactivate 264363\npgdeactivate 389\npglazyfree 0\npglazyfreed 0\nswpin_zero 0\nswpout_zero 0\nthp_fault_alloc 0\nthp_collapse_alloc 0\nthp_swpout 0\nthp_swpout_fallback 0",
+    "cpu.max": "600000 100000",
+    "cpu.stat": "usage_usec 3401140268\nuser_usec 2763429394\nsystem_usec 637710874\nnice_usec 0\nnr_periods 68366\nnr_throttled 74\nthrottled_usec 40260168\nnr_bursts 0\nburst_usec 0",
+    "self.cgroup": "0::/init.scope"
+  }
+}

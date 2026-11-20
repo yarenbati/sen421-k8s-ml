@@ -1,0 +1,120 @@
+Results: /home/yaren/projects/sen421-k8s-ml/results/preliminary/hpa_pilot/20261120T123200Z-33eac6ad
+Baseline: observing one idle replica for at least 30s...
+  baseline: desired=1, Ready=1, pod objects=1, CPU=0% (0.6s monitor time)
+  baseline: desired=1, Ready=1, pod objects=1, CPU=1% (20.3s monitor time)
+Load: 6 users for 180s; HPA alone controls replicas...
+  load_process: desired=1, Ready=1, pod objects=1, CPU=0% (31.9s monitor time)
+  load_process: desired=1, Ready=1, pod objects=1, CPU=0% (47.3s monitor time)
+  load_process: desired=2, Ready=1, pod objects=2, CPU=67% (52.4s monitor time)
+  load_process: desired=2, Ready=2, pod objects=2, CPU=67% (62.2s monitor time)
+  load_process: desired=2, Ready=2, pod objects=2, CPU=99% (77.7s monitor time)
+  load_process: desired=3, Ready=2, pod objects=3, CPU=76% (83.2s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=99% (97.2s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=78% (114.1s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=84% (132.6s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=82% (152.5s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=79% (172.9s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=87% (192.2s monitor time)
+  load_process: desired=3, Ready=3, pod objects=3, CPU=69% (207.2s monitor time)
+Cooldown: observing return to one idle pod, up to 180s...
+  cooldown: desired=3, Ready=3, pod objects=3, CPU=69% (216.8s monitor time)
+  cooldown: desired=3, Ready=3, pod objects=3, CPU=83% (231.8s monitor time)
+  cooldown: desired=3, Ready=3, pod objects=3, CPU=0% (251.7s monitor time)
+  cooldown: desired=3, Ready=3, pod objects=3, CPU=0% (266.7s monitor time)
+  cooldown: desired=2, Ready=2, pod objects=3, CPU=0% (281.8s monitor time)
+  cooldown: desired=2, Ready=2, pod objects=2, CPU=0% (286.8s monitor time)
+  cooldown: desired=2, Ready=2, pod objects=2, CPU=0% (306.7s monitor time)
+  cooldown: desired=1, Ready=1, pod objects=2, CPU=0% (311.8s monitor time)
+  cooldown: desired=1, Ready=1, pod objects=1, CPU=0% (316.8s monitor time)
+  cooldown: desired=1, Ready=1, pod objects=1, CPU=0% (336.8s monitor time)
+{
+  "complete": true,
+  "protocol_version": "hpa-pilot-1",
+  "valid": true,
+  "measurement_issues": [],
+  "functional_success": true,
+  "functional_issues": [],
+  "locust_exit_code": 0,
+  "requests": 1158,
+  "errors": 0,
+  "request_failure_rate": 0.0,
+  "successful_request_latency_ms": {
+    "n": 1158,
+    "mean": 934.9408387340249,
+    "median": 882.1718084996064,
+    "p95_linear": 1750.156035900181,
+    "maximum": 2728.196566999941
+  },
+  "successful_requests_per_s_including_drain": 6.393414896611665,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-5ntwq": 265,
+    "sentiment-api-6ddb479b9d-bdxjb": 379,
+    "sentiment-api-6ddb479b9d-g4tgk": 514
+  },
+  "client_timing": {
+    "protocol_version": "hpa-pilot-1",
+    "timing_protocol_version": 2,
+    "test_started_at_epoch_s": 1795177956.7409177,
+    "test_started_at_perf_counter_s": 7368.669868483,
+    "test_stopping_at_epoch_s": 1795178136.76521,
+    "test_stopped_at_epoch_s": 1795178137.8520014,
+    "elapsed_test_to_stop_s": 181.12386239999978,
+    "active_generation_s": 180.03707428899997,
+    "drain_s": 1.0867881109998052,
+    "pilot_timer_stop_requested_s": 180.00087011800042,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 4.7270485639999995,
+    "locust_cpu_warning_emitted": false,
+    "request_accounting_version": 1,
+    "request_attempts_started": 1158,
+    "request_attempts_recorded": 1158,
+    "unresolved_request_attempts": {},
+    "locust_request_count": 1158,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 180
+  },
+  "resource_samples": 71,
+  "largest_sample_gap_s": 6.809445404999678,
+  "observed_peak_ready_pods": 3,
+  "observed_peak_pod_objects": 3,
+  "observed_scale_up": true,
+  "observed_three_ready_during_load": true,
+  "observed_stable_idle_return": true,
+  "first_observed_final_idle_streak_after_client_stop_s": 113.62853968200034,
+  "required_idle_hold_s": 20,
+  "first_observed_hpa_desired_above_one_offset_s": 20.38427360100013,
+  "first_observed_two_ready_offset_s": 30.20832611700007,
+  "first_observed_three_ready_offset_s": 65.18989320299988,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-g4tgk": {
+      "distinct_metric_timestamps": 24,
+      "sampled_max_cpu_cores": 0.999541106,
+      "sampled_max_working_set_mib": 470.45703125
+    },
+    "sentiment-api-6ddb479b9d-bdxjb": {
+      "distinct_metric_timestamps": 15,
+      "sampled_max_cpu_cores": 0.9922572040000001,
+      "sampled_max_working_set_mib": 348.76953125
+    },
+    "sentiment-api-6ddb479b9d-5ntwq": {
+      "distinct_metric_timestamps": 15,
+      "sampled_max_cpu_cores": 0.9812360050000001,
+      "sampled_max_working_set_mib": 347.73046875
+    }
+  },
+  "node_cgroup_observations": {
+    "memory_events_delta": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "lifetime_peak_before_mib": 3194.73046875,
+    "lifetime_peak_after_mib": 3194.73046875
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/hpa_pilot/20261120T123200Z-33eac6ad"
+}
