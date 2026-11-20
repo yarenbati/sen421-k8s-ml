@@ -1,0 +1,137 @@
+{
+  "analysis_version": "container-recovery-comparison-1",
+  "definitions": {
+    "statistical_unit": "One main run; n=3 per configuration.",
+    "spread": "Sample standard deviation, denominator n-1.",
+    "recovery": "Observed start of a subsequently confirmed 10-second Ready streak.",
+    "failure_fraction": "Failed probes across the full observation; not time availability.",
+    "pilots": "Excluded."
+  },
+  "input_sha256": {
+    "results/experiments/container_recovery/R1-1-attempt-1/manifest.json": "07b5d85b14379e37434553dfa8af00d6e62eb12fe3757e34a8e8c26b02f9e0ef",
+    "results/experiments/container_recovery/R1-1-attempt-1/summary.json": "995b8689001204b8f7f11deac5b723f47b0e44f68bfe69e1d27d50392534ba88",
+    "results/experiments/container_recovery/R3-1-attempt-1/manifest.json": "dc448169e7754dcad845bba2869e14ed2575a26afb8256a5cfeff13935a2a0ff",
+    "results/experiments/container_recovery/R3-1-attempt-1/summary.json": "ab74ec244322a519c61c306f77528e75411ae03e47358489b11a98479de54034",
+    "results/experiments/container_recovery/R3-2-attempt-1/manifest.json": "89f8f3f1ee5a1e1a58ef9843420ca7d1e3210db0991836e989a3e52a2496b2c8",
+    "results/experiments/container_recovery/R3-2-attempt-1/summary.json": "22647353ef5c5acc8ac411455fcc78f868b643fd669b47b70b25ad2ce3fccb09",
+    "results/experiments/container_recovery/R1-2-attempt-1/manifest.json": "741484cb772ec171e7a45e0dacac793288ffc45567642c711b5aeb27232985fd",
+    "results/experiments/container_recovery/R1-2-attempt-1/summary.json": "b5fdb653deba891c8668ab97eadcc87a1c7693047b74c8d77242ca75802970c0",
+    "results/experiments/container_recovery/R1-3-attempt-1/manifest.json": "7eff2b8933fae7c50260f92eec15ecc13d6b7bda3a483cbd8dddb294677b697c",
+    "results/experiments/container_recovery/R1-3-attempt-1/summary.json": "ffc7887310af6da8e0c56f7a89a7b8a70c28e751ef5e2aa506a7baa65992ca88",
+    "results/experiments/container_recovery/R3-3-attempt-1/manifest.json": "36d6c61c43e5af9edfa3fc71e838f68aef370505d2df36dd2831a62d8490261c",
+    "results/experiments/container_recovery/R3-3-attempt-1/summary.json": "13de0e9484e152165149b2943564d6f5dd4b79390078ee686f8e63bb716dd0fa"
+  },
+  "source_hashes": {
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164",
+    "docs/container_recovery.md": "6f855504645f6d764ec375169a180b33588da603b473ccc9089354e9130f8a68"
+  },
+  "per_run": {
+    "R1-1": {
+      "replicas": 1,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R1-1-attempt-1",
+      "recovery_time_s": 9.86610882000059,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 9,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.009999387506468338
+    },
+    "R3-1": {
+      "replicas": 3,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R3-1-attempt-1",
+      "recovery_time_s": 9.941012346000207,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 0,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.016032476007239893
+    },
+    "R3-2": {
+      "replicas": 3,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R3-2-attempt-1",
+      "recovery_time_s": 9.958605737001562,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 1,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.015359751470896299
+    },
+    "R1-2": {
+      "replicas": 1,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R1-2-attempt-1",
+      "recovery_time_s": 8.818625863001216,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 8,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.01329672129577375
+    },
+    "R1-3": {
+      "replicas": 1,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R1-3-attempt-1",
+      "recovery_time_s": 6.866330963999644,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 6,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.016529073041965603
+    },
+    "R3-3": {
+      "replicas": 3,
+      "attempt": 1,
+      "execution_dir": "results/experiments/container_recovery/R3-3-attempt-1",
+      "recovery_time_s": 9.88392821799971,
+      "right_censored": false,
+      "requests": 180,
+      "errors": 0,
+      "isolated_stop_comparison_eligible": true,
+      "clock_difference_s": 0.013076118988465169
+    }
+  },
+  "per_configuration": {
+    "R1": {
+      "n": 3,
+      "recovery_time_s": {
+        "mean": 8.517021882333816,
+        "sample_sd": 1.522461992039284
+      },
+      "censored_runs": 0,
+      "total_requests": 540,
+      "total_errors": 23,
+      "probe_failure_percent": {
+        "mean": 4.2592592592592595,
+        "sample_sd_percentage_points": 0.8486251286955259
+      },
+      "isolated_stop_eligible_runs": 3
+    },
+    "R3": {
+      "n": 3,
+      "recovery_time_s": {
+        "mean": 9.927848767000492,
+        "sample_sd": 0.03904027177325089
+      },
+      "censored_runs": 0,
+      "total_requests": 540,
+      "total_errors": 1,
+      "probe_failure_percent": {
+        "mean": 0.1851851851851852,
+        "sample_sd_percentage_points": 0.3207501495497921
+      },
+      "isolated_stop_eligible_runs": 3
+    }
+  }
+}
