@@ -1,0 +1,1135 @@
+{
+  "info": {
+    "config": {
+      "annotations": {
+        "io.kubernetes.container.hash": "d250c5fc",
+        "io.kubernetes.container.ports": "[{\"name\":\"http\",\"containerPort\":8000,\"protocol\":\"TCP\"}]",
+        "io.kubernetes.container.preStopHandler": "{\"exec\":{\"command\":[\"python\",\"-c\",\"import time; time.sleep(5)\"]}}",
+        "io.kubernetes.container.restartCount": "0",
+        "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+        "io.kubernetes.container.terminationMessagePolicy": "File",
+        "io.kubernetes.pod.terminationGracePeriod": "30"
+      },
+      "envs": [
+        {
+          "key": "APP_VERSION",
+          "value": "v1"
+        },
+        {
+          "key": "TMPDIR",
+          "value": "/tmp"
+        },
+        {
+          "key": "KUBERNETES_SERVICE_PORT",
+          "value": "443"
+        },
+        {
+          "key": "NGINX_PROXY_SERVICE_PORT",
+          "value": "8080"
+        },
+        {
+          "key": "NGINX_PROXY_SERVICE_PORT_8080_8080",
+          "value": "8080"
+        },
+        {
+          "key": "NGINX_PROXY_PORT",
+          "value": "tcp://10.96.161.74:8080"
+        },
+        {
+          "key": "NGINX_PROXY_PORT_8080_TCP",
+          "value": "tcp://10.96.161.74:8080"
+        },
+        {
+          "key": "SENTIMENT_API_SERVICE_PORT",
+          "value": "8000"
+        },
+        {
+          "key": "SENTIMENT_API_SERVICE_PORT_HTTP",
+          "value": "8000"
+        },
+        {
+          "key": "SENTIMENT_API_PORT_8000_TCP_PROTO",
+          "value": "tcp"
+        },
+        {
+          "key": "KUBERNETES_PORT",
+          "value": "tcp://10.96.0.1:443"
+        },
+        {
+          "key": "KUBERNETES_PORT_443_TCP",
+          "value": "tcp://10.96.0.1:443"
+        },
+        {
+          "key": "KUBERNETES_PORT_443_TCP_ADDR",
+          "value": "10.96.0.1"
+        },
+        {
+          "key": "NGINX_PROXY_SERVICE_HOST",
+          "value": "10.96.161.74"
+        },
+        {
+          "key": "NGINX_PROXY_PORT_8080_TCP_PROTO",
+          "value": "tcp"
+        },
+        {
+          "key": "SENTIMENT_API_SERVICE_HOST",
+          "value": "10.96.127.201"
+        },
+        {
+          "key": "SENTIMENT_API_PORT",
+          "value": "tcp://10.96.127.201:8000"
+        },
+        {
+          "key": "SENTIMENT_API_PORT_8000_TCP_PORT",
+          "value": "8000"
+        },
+        {
+          "key": "KUBERNETES_PORT_443_TCP_PROTO",
+          "value": "tcp"
+        },
+        {
+          "key": "NGINX_PROXY_PORT_8080_TCP_ADDR",
+          "value": "10.96.161.74"
+        },
+        {
+          "key": "SENTIMENT_API_PORT_8000_TCP",
+          "value": "tcp://10.96.127.201:8000"
+        },
+        {
+          "key": "SENTIMENT_API_PORT_8000_TCP_ADDR",
+          "value": "10.96.127.201"
+        },
+        {
+          "key": "KUBERNETES_SERVICE_HOST",
+          "value": "10.96.0.1"
+        },
+        {
+          "key": "KUBERNETES_SERVICE_PORT_HTTPS",
+          "value": "443"
+        },
+        {
+          "key": "KUBERNETES_PORT_443_TCP_PORT",
+          "value": "443"
+        },
+        {
+          "key": "NGINX_PROXY_PORT_8080_TCP_PORT",
+          "value": "8080"
+        }
+      ],
+      "image": {
+        "image": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+        "user_specified_image": "sen421-ml:v1"
+      },
+      "labels": {
+        "io.kubernetes.container.name": "api",
+        "io.kubernetes.pod.name": "sentiment-api-6ddb479b9d-pz8v6",
+        "io.kubernetes.pod.namespace": "sen421",
+        "io.kubernetes.pod.uid": "4a3f9f1a-6265-4b6e-995f-ba20937e38d0"
+      },
+      "linux": {
+        "resources": {
+          "cpu_period": 100000,
+          "cpu_quota": 100000,
+          "cpu_shares": 1024,
+          "hugepage_limits": [
+            {
+              "page_size": "2MB"
+            },
+            {
+              "page_size": "1GB"
+            }
+          ],
+          "memory_limit_in_bytes": 1610612736,
+          "oom_score_adj": 867,
+          "unified": {
+            "memory.low": "0",
+            "memory.min": "0",
+            "memory.oom.group": "1",
+            "memory.swap.max": "0"
+          }
+        },
+        "security_context": {
+          "capabilities": {
+            "drop_capabilities": [
+              "ALL"
+            ]
+          },
+          "masked_paths": [
+            "/proc/asound",
+            "/proc/acpi",
+            "/proc/interrupts",
+            "/proc/kcore",
+            "/proc/keys",
+            "/proc/latency_stats",
+            "/proc/timer_list",
+            "/proc/timer_stats",
+            "/proc/sched_debug",
+            "/proc/scsi",
+            "/sys/firmware",
+            "/sys/devices/virtual/powercap"
+          ],
+          "namespace_options": {
+            "pid": 1,
+            "userns_options": {
+              "mode": 2
+            }
+          },
+          "no_new_privs": true,
+          "readonly_paths": [
+            "/proc/bus",
+            "/proc/fs",
+            "/proc/irq",
+            "/proc/sys",
+            "/proc/sysrq-trigger"
+          ],
+          "readonly_rootfs": true,
+          "run_as_group": {
+            "value": 10001
+          },
+          "run_as_user": {
+            "value": 10001
+          },
+          "seccomp": {},
+          "supplemental_groups": [
+            10001
+          ]
+        }
+      },
+      "log_path": "api/0.log",
+      "metadata": {
+        "name": "api"
+      },
+      "mounts": [
+        {
+          "container_path": "/tmp",
+          "host_path": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/volumes/kubernetes.io~empty-dir/temporary-files"
+        },
+        {
+          "container_path": "/etc/hosts",
+          "host_path": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/etc-hosts"
+        },
+        {
+          "container_path": "/dev/termination-log",
+          "host_path": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/containers/api/6775e0fc"
+        }
+      ]
+    },
+    "pid": 20960,
+    "removing": false,
+    "runtimeOptions": {
+      "systemd_cgroup": true
+    },
+    "runtimeSpec": {
+      "annotations": {
+        "io.kubernetes.cri.container-name": "api",
+        "io.kubernetes.cri.container-type": "container",
+        "io.kubernetes.cri.image-name": "sen421-ml:v1",
+        "io.kubernetes.cri.sandbox-id": "2d5c92c0cbe5ae6f50129e2f2ab9e7b89d9104812214ff3ed76e197d7e6f3871",
+        "io.kubernetes.cri.sandbox-name": "sentiment-api-6ddb479b9d-pz8v6",
+        "io.kubernetes.cri.sandbox-namespace": "sen421",
+        "io.kubernetes.cri.sandbox-uid": "4a3f9f1a-6265-4b6e-995f-ba20937e38d0"
+      },
+      "hooks": {
+        "createContainer": [
+          {
+            "path": "/kind/bin/mount-product-files.sh"
+          }
+        ]
+      },
+      "linux": {
+        "cgroupsPath": "kubelet-kubepods-burstable-pod4a3f9f1a_6265_4b6e_995f_ba20937e38d0.slice:cri-containerd:68d51a456650b592ed50a7b0149a28472b719be2e54e2f8cd6f748d1d135533e",
+        "maskedPaths": [
+          "/proc/asound",
+          "/proc/acpi",
+          "/proc/interrupts",
+          "/proc/kcore",
+          "/proc/keys",
+          "/proc/latency_stats",
+          "/proc/timer_list",
+          "/proc/timer_stats",
+          "/proc/sched_debug",
+          "/proc/scsi",
+          "/sys/firmware",
+          "/sys/devices/virtual/powercap"
+        ],
+        "namespaces": [
+          {
+            "type": "pid"
+          },
+          {
+            "path": "/proc/20935/ns/ipc",
+            "type": "ipc"
+          },
+          {
+            "path": "/proc/20935/ns/uts",
+            "type": "uts"
+          },
+          {
+            "type": "mount"
+          },
+          {
+            "path": "/proc/20935/ns/net",
+            "type": "network"
+          },
+          {
+            "type": "cgroup"
+          }
+        ],
+        "readonlyPaths": [
+          "/proc/bus",
+          "/proc/fs",
+          "/proc/irq",
+          "/proc/sys",
+          "/proc/sysrq-trigger"
+        ],
+        "resources": {
+          "cpu": {
+            "period": 100000,
+            "quota": 100000,
+            "shares": 1024
+          },
+          "devices": [
+            {
+              "access": "rwm",
+              "allow": false
+            }
+          ],
+          "memory": {
+            "limit": 1610612736,
+            "swap": 1610612736
+          },
+          "unified": {
+            "memory.low": "0",
+            "memory.min": "0",
+            "memory.oom.group": "1",
+            "memory.swap.max": "0"
+          }
+        },
+        "seccomp": {
+          "architectures": [
+            "SCMP_ARCH_X86_64",
+            "SCMP_ARCH_X86",
+            "SCMP_ARCH_X32"
+          ],
+          "defaultAction": "SCMP_ACT_ERRNO",
+          "syscalls": [
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "names": [
+                "accept",
+                "accept4",
+                "access",
+                "adjtimex",
+                "alarm",
+                "bind",
+                "brk",
+                "cachestat",
+                "capget",
+                "capset",
+                "chdir",
+                "chmod",
+                "chown",
+                "chown32",
+                "clock_adjtime",
+                "clock_adjtime64",
+                "clock_getres",
+                "clock_getres_time64",
+                "clock_gettime",
+                "clock_gettime64",
+                "clock_nanosleep",
+                "clock_nanosleep_time64",
+                "close",
+                "close_range",
+                "connect",
+                "copy_file_range",
+                "creat",
+                "dup",
+                "dup2",
+                "dup3",
+                "epoll_create",
+                "epoll_create1",
+                "epoll_ctl",
+                "epoll_ctl_old",
+                "epoll_pwait",
+                "epoll_pwait2",
+                "epoll_wait",
+                "epoll_wait_old",
+                "eventfd",
+                "eventfd2",
+                "execve",
+                "execveat",
+                "exit",
+                "exit_group",
+                "faccessat",
+                "faccessat2",
+                "fadvise64",
+                "fadvise64_64",
+                "fallocate",
+                "fanotify_mark",
+                "fchdir",
+                "fchmod",
+                "fchmodat",
+                "fchmodat2",
+                "fchown",
+                "fchown32",
+                "fchownat",
+                "fcntl",
+                "fcntl64",
+                "fdatasync",
+                "fgetxattr",
+                "flistxattr",
+                "flock",
+                "fork",
+                "fremovexattr",
+                "fsetxattr",
+                "fstat",
+                "fstat64",
+                "fstatat64",
+                "fstatfs",
+                "fstatfs64",
+                "fsync",
+                "ftruncate",
+                "ftruncate64",
+                "futex",
+                "futex_requeue",
+                "futex_time64",
+                "futex_wait",
+                "futex_waitv",
+                "futex_wake",
+                "futimesat",
+                "getcpu",
+                "getcwd",
+                "getdents",
+                "getdents64",
+                "getegid",
+                "getegid32",
+                "geteuid",
+                "geteuid32",
+                "getgid",
+                "getgid32",
+                "getgroups",
+                "getgroups32",
+                "getitimer",
+                "getpeername",
+                "getpgid",
+                "getpgrp",
+                "getpid",
+                "getppid",
+                "getpriority",
+                "getrandom",
+                "getresgid",
+                "getresgid32",
+                "getresuid",
+                "getresuid32",
+                "getrlimit",
+                "get_robust_list",
+                "getrusage",
+                "getsid",
+                "getsockname",
+                "getsockopt",
+                "get_thread_area",
+                "gettid",
+                "gettimeofday",
+                "getuid",
+                "getuid32",
+                "getxattr",
+                "getxattrat",
+                "inotify_add_watch",
+                "inotify_init",
+                "inotify_init1",
+                "inotify_rm_watch",
+                "io_cancel",
+                "ioctl",
+                "io_destroy",
+                "io_getevents",
+                "io_pgetevents",
+                "io_pgetevents_time64",
+                "ioprio_get",
+                "ioprio_set",
+                "io_setup",
+                "io_submit",
+                "ipc",
+                "kill",
+                "landlock_add_rule",
+                "landlock_create_ruleset",
+                "landlock_restrict_self",
+                "lchown",
+                "lchown32",
+                "lgetxattr",
+                "link",
+                "linkat",
+                "listen",
+                "listmount",
+                "listxattr",
+                "listxattrat",
+                "llistxattr",
+                "_llseek",
+                "lremovexattr",
+                "lseek",
+                "lsetxattr",
+                "lsm_get_self_attr",
+                "lsm_list_modules",
+                "lsm_set_self_attr",
+                "lstat",
+                "lstat64",
+                "madvise",
+                "membarrier",
+                "memfd_create",
+                "memfd_secret",
+                "mincore",
+                "mkdir",
+                "mkdirat",
+                "mknod",
+                "mknodat",
+                "mlock",
+                "mlock2",
+                "mlockall",
+                "map_shadow_stack",
+                "mmap",
+                "mmap2",
+                "mprotect",
+                "mq_getsetattr",
+                "mq_notify",
+                "mq_open",
+                "mq_timedreceive",
+                "mq_timedreceive_time64",
+                "mq_timedsend",
+                "mq_timedsend_time64",
+                "mq_unlink",
+                "mremap",
+                "mseal",
+                "msgctl",
+                "msgget",
+                "msgrcv",
+                "msgsnd",
+                "msync",
+                "munlock",
+                "munlockall",
+                "munmap",
+                "name_to_handle_at",
+                "nanosleep",
+                "newfstatat",
+                "_newselect",
+                "open",
+                "openat",
+                "openat2",
+                "pause",
+                "pidfd_open",
+                "pidfd_send_signal",
+                "pipe",
+                "pipe2",
+                "pkey_alloc",
+                "pkey_free",
+                "pkey_mprotect",
+                "poll",
+                "ppoll",
+                "ppoll_time64",
+                "prctl",
+                "pread64",
+                "preadv",
+                "preadv2",
+                "prlimit64",
+                "process_mrelease",
+                "pselect6",
+                "pselect6_time64",
+                "pwrite64",
+                "pwritev",
+                "pwritev2",
+                "read",
+                "readahead",
+                "readlink",
+                "readlinkat",
+                "readv",
+                "recv",
+                "recvfrom",
+                "recvmmsg",
+                "recvmmsg_time64",
+                "recvmsg",
+                "remap_file_pages",
+                "removexattr",
+                "removexattrat",
+                "rename",
+                "renameat",
+                "renameat2",
+                "restart_syscall",
+                "rmdir",
+                "rseq",
+                "rt_sigaction",
+                "rt_sigpending",
+                "rt_sigprocmask",
+                "rt_sigqueueinfo",
+                "rt_sigreturn",
+                "rt_sigsuspend",
+                "rt_sigtimedwait",
+                "rt_sigtimedwait_time64",
+                "rt_tgsigqueueinfo",
+                "sched_getaffinity",
+                "sched_getattr",
+                "sched_getparam",
+                "sched_get_priority_max",
+                "sched_get_priority_min",
+                "sched_getscheduler",
+                "sched_rr_get_interval",
+                "sched_rr_get_interval_time64",
+                "sched_setaffinity",
+                "sched_setattr",
+                "sched_setparam",
+                "sched_setscheduler",
+                "sched_yield",
+                "seccomp",
+                "select",
+                "semctl",
+                "semget",
+                "semop",
+                "semtimedop",
+                "semtimedop_time64",
+                "send",
+                "sendfile",
+                "sendfile64",
+                "sendmmsg",
+                "sendmsg",
+                "sendto",
+                "setfsgid",
+                "setfsgid32",
+                "setfsuid",
+                "setfsuid32",
+                "setgid",
+                "setgid32",
+                "setgroups",
+                "setgroups32",
+                "setitimer",
+                "setpgid",
+                "setpriority",
+                "setregid",
+                "setregid32",
+                "setresgid",
+                "setresgid32",
+                "setresuid",
+                "setresuid32",
+                "setreuid",
+                "setreuid32",
+                "setrlimit",
+                "set_robust_list",
+                "setsid",
+                "setsockopt",
+                "set_thread_area",
+                "set_tid_address",
+                "setuid",
+                "setuid32",
+                "setxattr",
+                "setxattrat",
+                "shmat",
+                "shmctl",
+                "shmdt",
+                "shmget",
+                "shutdown",
+                "sigaltstack",
+                "signalfd",
+                "signalfd4",
+                "sigprocmask",
+                "sigreturn",
+                "socketcall",
+                "socketpair",
+                "splice",
+                "stat",
+                "stat64",
+                "statfs",
+                "statfs64",
+                "statmount",
+                "statx",
+                "symlink",
+                "symlinkat",
+                "sync",
+                "sync_file_range",
+                "syncfs",
+                "sysinfo",
+                "tee",
+                "tgkill",
+                "time",
+                "timer_create",
+                "timer_delete",
+                "timer_getoverrun",
+                "timer_gettime",
+                "timer_gettime64",
+                "timer_settime",
+                "timer_settime64",
+                "timerfd_create",
+                "timerfd_gettime",
+                "timerfd_gettime64",
+                "timerfd_settime",
+                "timerfd_settime64",
+                "times",
+                "tkill",
+                "truncate",
+                "truncate64",
+                "ugetrlimit",
+                "umask",
+                "uname",
+                "unlink",
+                "unlinkat",
+                "uretprobe",
+                "utime",
+                "utimensat",
+                "utimensat_time64",
+                "utimes",
+                "vfork",
+                "vmsplice",
+                "wait4",
+                "waitid",
+                "waitpid",
+                "write",
+                "writev"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_LT",
+                  "value": 38
+                }
+              ],
+              "names": [
+                "socket"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 39
+                }
+              ],
+              "names": [
+                "socket"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_GT",
+                  "value": 40
+                }
+              ],
+              "names": [
+                "socket"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 0
+                }
+              ],
+              "names": [
+                "personality"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 8
+                }
+              ],
+              "names": [
+                "personality"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 131072
+                }
+              ],
+              "names": [
+                "personality"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 131080
+                }
+              ],
+              "names": [
+                "personality"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_EQ",
+                  "value": 4294967295
+                }
+              ],
+              "names": [
+                "personality"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "names": [
+                "process_vm_readv",
+                "process_vm_writev",
+                "ptrace"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "names": [
+                "arch_prctl",
+                "modify_ldt"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ALLOW",
+              "args": [
+                {
+                  "index": 0,
+                  "op": "SCMP_CMP_MASKED_EQ",
+                  "value": 2114060288
+                }
+              ],
+              "names": [
+                "clone"
+              ]
+            },
+            {
+              "action": "SCMP_ACT_ERRNO",
+              "errnoRet": 38,
+              "names": [
+                "clone3"
+              ]
+            }
+          ]
+        }
+      },
+      "mounts": [
+        {
+          "destination": "/proc",
+          "options": [
+            "nosuid",
+            "noexec",
+            "nodev"
+          ],
+          "source": "proc",
+          "type": "proc"
+        },
+        {
+          "destination": "/dev",
+          "options": [
+            "nosuid",
+            "strictatime",
+            "mode=755",
+            "size=65536k"
+          ],
+          "source": "tmpfs",
+          "type": "tmpfs"
+        },
+        {
+          "destination": "/dev/pts",
+          "options": [
+            "nosuid",
+            "noexec",
+            "newinstance",
+            "ptmxmode=0666",
+            "mode=0620",
+            "gid=5"
+          ],
+          "source": "devpts",
+          "type": "devpts"
+        },
+        {
+          "destination": "/dev/mqueue",
+          "options": [
+            "nosuid",
+            "noexec",
+            "nodev"
+          ],
+          "source": "mqueue",
+          "type": "mqueue"
+        },
+        {
+          "destination": "/sys",
+          "options": [
+            "nosuid",
+            "noexec",
+            "nodev",
+            "ro"
+          ],
+          "source": "sysfs",
+          "type": "sysfs"
+        },
+        {
+          "destination": "/sys/fs/cgroup",
+          "options": [
+            "nosuid",
+            "noexec",
+            "nodev",
+            "relatime",
+            "ro"
+          ],
+          "source": "cgroup",
+          "type": "cgroup"
+        },
+        {
+          "destination": "/tmp",
+          "options": [
+            "rbind",
+            "rprivate",
+            "rw"
+          ],
+          "source": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/volumes/kubernetes.io~empty-dir/temporary-files",
+          "type": "bind"
+        },
+        {
+          "destination": "/etc/hosts",
+          "options": [
+            "rbind",
+            "rprivate",
+            "rw"
+          ],
+          "source": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/etc-hosts",
+          "type": "bind"
+        },
+        {
+          "destination": "/dev/termination-log",
+          "options": [
+            "rbind",
+            "rprivate",
+            "rw"
+          ],
+          "source": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/containers/api/6775e0fc",
+          "type": "bind"
+        },
+        {
+          "destination": "/etc/hostname",
+          "options": [
+            "rbind",
+            "rprivate",
+            "ro"
+          ],
+          "source": "/var/lib/containerd/io.containerd.grpc.v1.cri/sandboxes/2d5c92c0cbe5ae6f50129e2f2ab9e7b89d9104812214ff3ed76e197d7e6f3871/hostname",
+          "type": "bind"
+        },
+        {
+          "destination": "/etc/resolv.conf",
+          "options": [
+            "rbind",
+            "rprivate",
+            "ro"
+          ],
+          "source": "/var/lib/containerd/io.containerd.grpc.v1.cri/sandboxes/2d5c92c0cbe5ae6f50129e2f2ab9e7b89d9104812214ff3ed76e197d7e6f3871/resolv.conf",
+          "type": "bind"
+        },
+        {
+          "destination": "/dev/shm",
+          "options": [
+            "rbind",
+            "rprivate",
+            "rw"
+          ],
+          "source": "/run/containerd/io.containerd.grpc.v1.cri/sandboxes/2d5c92c0cbe5ae6f50129e2f2ab9e7b89d9104812214ff3ed76e197d7e6f3871/shm",
+          "type": "bind"
+        }
+      ],
+      "ociVersion": "1.3.0",
+      "process": {
+        "args": [
+          "python",
+          "-m",
+          "uvicorn",
+          "app.main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8000",
+          "--workers",
+          "1"
+        ],
+        "capabilities": {},
+        "cwd": "/app",
+        "env": [
+          "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+          "HOSTNAME=sentiment-api-6ddb479b9d-pz8v6",
+          "PYTHON_VERSION=3.14.4",
+          "PYTHON_SHA256=d923c51303e38e249136fc1bdf3568d56ecb03214efdef48516176d3d7faaef8",
+          "PYTHONDONTWRITEBYTECODE=1",
+          "PYTHONUNBUFFERED=1",
+          "PIP_DISABLE_PIP_VERSION_CHECK=1",
+          "OMP_NUM_THREADS=1",
+          "MKL_NUM_THREADS=1",
+          "TOKENIZERS_PARALLELISM=false",
+          "HF_HOME=/opt/huggingface",
+          "APP_VERSION=v1",
+          "HF_HUB_OFFLINE=1",
+          "APP_VERSION=v1",
+          "TMPDIR=/tmp",
+          "KUBERNETES_SERVICE_PORT=443",
+          "NGINX_PROXY_SERVICE_PORT=8080",
+          "NGINX_PROXY_SERVICE_PORT_8080_8080=8080",
+          "NGINX_PROXY_PORT=tcp://10.96.161.74:8080",
+          "NGINX_PROXY_PORT_8080_TCP=tcp://10.96.161.74:8080",
+          "SENTIMENT_API_SERVICE_PORT=8000",
+          "SENTIMENT_API_SERVICE_PORT_HTTP=8000",
+          "SENTIMENT_API_PORT_8000_TCP_PROTO=tcp",
+          "KUBERNETES_PORT=tcp://10.96.0.1:443",
+          "KUBERNETES_PORT_443_TCP=tcp://10.96.0.1:443",
+          "KUBERNETES_PORT_443_TCP_ADDR=10.96.0.1",
+          "NGINX_PROXY_SERVICE_HOST=10.96.161.74",
+          "NGINX_PROXY_PORT_8080_TCP_PROTO=tcp",
+          "SENTIMENT_API_SERVICE_HOST=10.96.127.201",
+          "SENTIMENT_API_PORT=tcp://10.96.127.201:8000",
+          "SENTIMENT_API_PORT_8000_TCP_PORT=8000",
+          "KUBERNETES_PORT_443_TCP_PROTO=tcp",
+          "NGINX_PROXY_PORT_8080_TCP_ADDR=10.96.161.74",
+          "SENTIMENT_API_PORT_8000_TCP=tcp://10.96.127.201:8000",
+          "SENTIMENT_API_PORT_8000_TCP_ADDR=10.96.127.201",
+          "KUBERNETES_SERVICE_HOST=10.96.0.1",
+          "KUBERNETES_SERVICE_PORT_HTTPS=443",
+          "KUBERNETES_PORT_443_TCP_PORT=443",
+          "NGINX_PROXY_PORT_8080_TCP_PORT=8080"
+        ],
+        "noNewPrivileges": true,
+        "oomScoreAdj": 867,
+        "user": {
+          "additionalGids": [
+            10001
+          ],
+          "gid": 10001,
+          "uid": 10001
+        }
+      },
+      "root": {
+        "path": "rootfs",
+        "readonly": true
+      }
+    },
+    "runtimeType": "io.containerd.runc.v2",
+    "sandboxID": "2d5c92c0cbe5ae6f50129e2f2ab9e7b89d9104812214ff3ed76e197d7e6f3871",
+    "snapshotKey": "68d51a456650b592ed50a7b0149a28472b719be2e54e2f8cd6f748d1d135533e",
+    "snapshotter": "overlayfs"
+  },
+  "status": {
+    "annotations": {
+      "io.kubernetes.container.hash": "d250c5fc",
+      "io.kubernetes.container.ports": "[{\"name\":\"http\",\"containerPort\":8000,\"protocol\":\"TCP\"}]",
+      "io.kubernetes.container.preStopHandler": "{\"exec\":{\"command\":[\"python\",\"-c\",\"import time; time.sleep(5)\"]}}",
+      "io.kubernetes.container.restartCount": "0",
+      "io.kubernetes.container.terminationMessagePath": "/dev/termination-log",
+      "io.kubernetes.container.terminationMessagePolicy": "File",
+      "io.kubernetes.pod.terminationGracePeriod": "30"
+    },
+    "createdAt": "2026-11-20T14:49:22.843677717Z",
+    "exitCode": 0,
+    "finishedAt": "0001-01-01T00:00:00Z",
+    "id": "68d51a456650b592ed50a7b0149a28472b719be2e54e2f8cd6f748d1d135533e",
+    "image": {
+      "annotations": {},
+      "image": "docker.io/library/sen421-ml:v1",
+      "imageRef": "",
+      "runtimeHandler": "",
+      "userSpecifiedImage": ""
+    },
+    "imageId": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+    "imageRef": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+    "labels": {
+      "io.kubernetes.container.name": "api",
+      "io.kubernetes.pod.name": "sentiment-api-6ddb479b9d-pz8v6",
+      "io.kubernetes.pod.namespace": "sen421",
+      "io.kubernetes.pod.uid": "4a3f9f1a-6265-4b6e-995f-ba20937e38d0"
+    },
+    "logPath": "/var/log/pods/sen421_sentiment-api-6ddb479b9d-pz8v6_4a3f9f1a-6265-4b6e-995f-ba20937e38d0/api/0.log",
+    "message": "",
+    "metadata": {
+      "attempt": 0,
+      "name": "api"
+    },
+    "mounts": [
+      {
+        "containerPath": "/tmp",
+        "gidMappings": [],
+        "hostPath": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/volumes/kubernetes.io~empty-dir/temporary-files",
+        "imageSubPath": "",
+        "propagation": "PROPAGATION_PRIVATE",
+        "readonly": false,
+        "recursiveReadOnly": false,
+        "selinuxRelabel": false,
+        "uidMappings": []
+      },
+      {
+        "containerPath": "/etc/hosts",
+        "gidMappings": [],
+        "hostPath": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/etc-hosts",
+        "imageSubPath": "",
+        "propagation": "PROPAGATION_PRIVATE",
+        "readonly": false,
+        "recursiveReadOnly": false,
+        "selinuxRelabel": false,
+        "uidMappings": []
+      },
+      {
+        "containerPath": "/dev/termination-log",
+        "gidMappings": [],
+        "hostPath": "/var/lib/kubelet/pods/4a3f9f1a-6265-4b6e-995f-ba20937e38d0/containers/api/6775e0fc",
+        "imageSubPath": "",
+        "propagation": "PROPAGATION_PRIVATE",
+        "readonly": false,
+        "recursiveReadOnly": false,
+        "selinuxRelabel": false,
+        "uidMappings": []
+      }
+    ],
+    "reason": "",
+    "resources": {
+      "linux": {
+        "cpuPeriod": "100000",
+        "cpuQuota": "100000",
+        "cpuShares": "1024",
+        "cpusetCpus": "",
+        "cpusetMems": "",
+        "hugepageLimits": [],
+        "memoryLimitInBytes": "1610612736",
+        "memorySwapLimitInBytes": "1610612736",
+        "oomScoreAdj": "867",
+        "unified": {
+          "memory.low": "0",
+          "memory.min": "0",
+          "memory.oom.group": "1",
+          "memory.swap.max": "0"
+        }
+      }
+    },
+    "startedAt": "2026-11-20T14:49:22.926897032Z",
+    "state": "CONTAINER_RUNNING",
+    "stopSignal": "SIGTERM",
+    "user": {
+      "linux": {
+        "gid": "10001",
+        "supplementalGroups": [
+          "10001"
+        ],
+        "uid": "10001"
+      }
+    }
+  }
+}

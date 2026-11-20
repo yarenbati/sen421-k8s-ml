@@ -1,0 +1,10 @@
+NAME:
+   crictl stop - Stop one or more running containers
+
+USAGE:
+   crictl stop [command options] CONTAINER-ID [CONTAINER-ID...]
+
+OPTIONS:
+   --all, -a                  Stop all running containers (default: false)
+   --timeout value, -t value  Seconds to wait to kill the container after a graceful stop is requested (default: 0)
+   --help, -h                 show help

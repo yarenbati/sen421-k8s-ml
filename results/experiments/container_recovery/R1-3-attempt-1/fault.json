@@ -1,0 +1,25 @@
+{
+  "attempted": true,
+  "complete": true,
+  "target_pod": "sentiment-api-6ddb479b9d-pz8v6",
+  "original_identity": {
+    "uid": "4a3f9f1a-6265-4b6e-995f-ba20937e38d0",
+    "container_id": "containerd://68d51a456650b592ed50a7b0149a28472b719be2e54e2f8cd6f748d1d135533e",
+    "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+  },
+  "planned_offset_s": 60,
+  "started_at_perf_counter_s": 15653.032289743,
+  "started_at_epoch_s": 1795186286.3454485,
+  "command": [
+    "docker",
+    "exec",
+    "sen421-control-plane",
+    "crictl",
+    "stop",
+    "--timeout",
+    "1",
+    "68d51a456650b592ed50a7b0149a28472b719be2e54e2f8cd6f748d1d135533e"
+  ],
+  "finished_at_perf_counter_s": 15654.275551984,
+  "finished_at_epoch_s": 1795186287.5887105
+}
