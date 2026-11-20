@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-11-20T11:48:58.501589+00:00",
+  "protocol_version": 2,
+  "classification_version": 1,
+  "request_accounting_version": 1,
+  "timing_policy": "monotonic duration from test_start; request drain recorded separately",
+  "source_hashes": {
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd"
+  },
+  "locust_version": "2.47.0",
+  "host": "http://127.0.0.1:8081",
+  "replicas": 3,
+  "users": 6,
+  "spawn_rate_per_s": 6,
+  "requested_run_time_s": 180,
+  "stop_timeout_s": 30,
+  "sample_interval_s": 5.0,
+  "connection_policy": "close per request",
+  "load_model": "closed loop, zero think time",
+  "workload": {
+    "text_unit": "This film was surprisingly good. ",
+    "repetitions": 30,
+    "expected_label": "POSITIVE",
+    "app_version": "v1",
+    "model_revision": "714eb0fa89d2f80546fda750413ed43d93601a13"
+  },
+  "request_payload": {
+    "text": "This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. This film was surprisingly good. "
+  },
+  "expected_pods": {
+    "sentiment-api-6ddb479b9d-5lx5n": {
+      "uid": "ba481973-ca62-4f49-9ff6-dc72f5fb6f0a",
+      "container_id": "containerd://84d93568e9afff54fe8d3a9a8bd108d2e9d973e7158e3ae81f4a85d0496f4571",
+      "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    },
+    "sentiment-api-6ddb479b9d-9x2sg": {
+      "uid": "3fbd162e-a8ac-4512-b504-2c80f68b6fca",
+      "container_id": "containerd://8e7ab05cf7a9001dabcdf84b24dd0006041213fa4ed0bae3d71b1deb483b89da",
+      "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    },
+    "sentiment-api-6ddb479b9d-g9xsr": {
+      "uid": "e85565e0-5d47-4435-ba48-e93c0422103f",
+      "container_id": "containerd://43d1a5f162b659cab310ba5b176fce6132b2ee6ca36028e481b6eb2b061b2ffd",
+      "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    }
+  },
+  "explicit_load_warmup_s": 0,
+  "node_limits": {
+    "NanoCpus": 6000000000,
+    "Memory": 6442450944,
+    "MemorySwap": 6442450944
+  }
+}
