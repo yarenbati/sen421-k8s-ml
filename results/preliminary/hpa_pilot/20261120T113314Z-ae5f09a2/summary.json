@@ -1,0 +1,91 @@
+{
+  "complete": true,
+  "protocol_version": "hpa-pilot-1",
+  "valid": true,
+  "measurement_issues": [],
+  "functional_success": true,
+  "functional_issues": [],
+  "locust_exit_code": 0,
+  "requests": 1346,
+  "errors": 0,
+  "request_failure_rate": 0.0,
+  "successful_request_latency_ms": {
+    "n": 1346,
+    "mean": 804.2116860653734,
+    "median": 792.5023949999286,
+    "p95_linear": 1495.4148052497658,
+    "maximum": 2280.8496510001532
+  },
+  "successful_requests_per_s_including_drain": 7.447529542866056,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-fmqfh": 603,
+    "sentiment-api-6ddb479b9d-jttq5": 312,
+    "sentiment-api-6ddb479b9d-qvz99": 431
+  },
+  "client_timing": {
+    "protocol_version": "hpa-pilot-1",
+    "timing_protocol_version": 2,
+    "test_started_at_epoch_s": 1795174428.5146782,
+    "test_started_at_perf_counter_s": 3840.191829585,
+    "test_stopping_at_epoch_s": 1795174608.5941331,
+    "test_stopped_at_epoch_s": 1795174609.2341435,
+    "elapsed_test_to_stop_s": 180.73107226399998,
+    "active_generation_s": 180.09106409900005,
+    "drain_s": 0.6400081649999265,
+    "pilot_timer_stop_requested_s": 180.00046026600012,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 4.769091715,
+    "locust_cpu_warning_emitted": false,
+    "request_accounting_version": 1,
+    "request_attempts_started": 1346,
+    "request_attempts_recorded": 1346,
+    "unresolved_request_attempts": {},
+    "locust_request_count": 1346,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 180
+  },
+  "resource_samples": 71,
+  "largest_sample_gap_s": 5.820604797000215,
+  "observed_peak_ready_pods": 3,
+  "observed_peak_pod_objects": 3,
+  "observed_scale_up": true,
+  "observed_three_ready_during_load": true,
+  "observed_stable_idle_return": true,
+  "first_observed_final_idle_streak_after_client_stop_s": 114.26589871199985,
+  "required_idle_hold_s": 20,
+  "first_observed_hpa_desired_above_one_offset_s": 25.928617636000126,
+  "first_observed_two_ready_offset_s": 35.21274803999995,
+  "first_observed_three_ready_offset_s": 66.02282643999979,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-fmqfh": {
+      "distinct_metric_timestamps": 22,
+      "sampled_max_cpu_cores": 0.997621222,
+      "sampled_max_working_set_mib": 468.796875
+    },
+    "sentiment-api-6ddb479b9d-qvz99": {
+      "distinct_metric_timestamps": 11,
+      "sampled_max_cpu_cores": 0.9990319750000001,
+      "sampled_max_working_set_mib": 348.01953125
+    },
+    "sentiment-api-6ddb479b9d-jttq5": {
+      "distinct_metric_timestamps": 14,
+      "sampled_max_cpu_cores": 0.9571879200000001,
+      "sampled_max_working_set_mib": 348.3984375
+    }
+  },
+  "node_cgroup_observations": {
+    "memory_events_delta": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "lifetime_peak_before_mib": 3194.73046875,
+    "lifetime_peak_after_mib": 3194.73046875
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/hpa_pilot/20261120T113314Z-ae5f09a2"
+}
