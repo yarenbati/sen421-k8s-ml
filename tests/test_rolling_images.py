@@ -47,6 +47,47 @@ def release(version):
     return store, expected, f"docker.io/library/import-2026-11-20@{manifest_id}"
 
 
+def indexed_release(version):
+    """Model the observed import wrapper -> Docker index -> platform manifest."""
+    store, expected, reference = release(version)
+    leaf_id = images.content_digest(reference)
+    media = "application/vnd.oci.image.manifest.v1+json"
+    index_media = "application/vnd.oci.image.index.v1+json"
+    # An unrelated attestation appears first to prevent first-child selection.
+    unrelated_config = encoded({"rootfs": {"type": "layers", "diff_ids": []},
+                                "config": {"Env": []}})
+    unrelated_config_id = sha(unrelated_config)
+    unrelated = encoded({
+        "schemaVersion": 2, "mediaType": media, "layers": [],
+        "config": {"mediaType": "application/vnd.oci.image.config.v1+json",
+                   "digest": unrelated_config_id, "size": len(unrelated_config)},
+    })
+    unrelated_id = sha(unrelated)
+    store[unrelated_config_id], store[unrelated_id] = unrelated_config, unrelated
+    inner = encoded({
+        "schemaVersion": 2, "mediaType": index_media, "manifests": [
+            {"mediaType": media, "digest": unrelated_id, "size": len(unrelated),
+             "platform": {"architecture": "unknown", "os": "unknown"},
+             "annotations": {"vnd.docker.reference.type": "attestation-manifest"}},
+            {"mediaType": media, "digest": leaf_id, "size": len(store[leaf_id]),
+             "platform": {"architecture": "amd64", "os": "linux"}},
+        ],
+    })
+    inner_id = sha(inner)
+    expected["docker_id"] = inner_id
+    store[inner_id] = inner
+    outer = encoded({
+        "schemaVersion": 2, "mediaType": index_media, "manifests": [{
+            "mediaType": index_media, "digest": inner_id, "size": len(inner),
+            "annotations": {"io.containerd.image.name": f"docker.io/library/sen421-ml:{version}",
+                            "org.opencontainers.image.ref.name": version},
+        }],
+    })
+    outer_id = sha(outer)
+    store[outer_id] = outer
+    return store, expected, f"docker.io/library/import-2026-11-20@{outer_id}"
+
+
 class ImageTests(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
@@ -158,15 +199,80 @@ class ImageTests(unittest.TestCase):
         self.assertEqual((self.directory / "timeout.stdout.json").read_bytes(), partial)
 
 
+    def test_nested_import_and_docker_indexes_reach_the_frozen_runtime_image(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        result = self.verify()
+        self.assertTrue(result["verified"])
+        self.assertEqual(result["resolution_path"], "index_to_manifest_to_configuration")
+        self.assertEqual(len(result["content_path"]), 4)
+        self.assertEqual(result["content_path"][1], self.expected["docker_id"])
+        self.assertEqual(result["content_path"][-1], self.expected["node_id"])
+        self.assertTrue(result["frozen_docker_id_in_path"])
+        self.assertTrue(result["nonmatching_branches"])
+
+    def test_both_releases_support_the_observed_nested_index_structure(self):
+        for version in ("v1", "v2"):
+            with self.subTest(version=version):
+                self.store, self.expected, self.reference = indexed_release(version)
+                self.assertTrue(self.verify(version)["verified"])
+
+    def test_wrong_index_descriptor_size_is_rejected(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        outer = json.loads(self.store[images.content_digest(self.reference)])
+        outer["manifests"][0]["size"] += 1
+        data = encoded(outer)
+        self.store[sha(data)] = data
+        self.reference = "import@" + sha(data)
+        with self.assertRaisesRegex(RuntimeError, "byte count"):
+            self.verify()
+
+    def test_wrong_frozen_docker_index_is_not_accepted_via_matching_config(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        self.expected["docker_id"] = "sha256:" + "f"*64
+        with self.assertRaisesRegex(RuntimeError, "frozen Docker image ID"):
+            self.verify()
+
+    def test_missing_platform_manifest_cannot_be_replaced_by_attestation(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        inner = json.loads(self.store[self.expected["docker_id"]])
+        del self.store[inner["manifests"][1]["digest"]]
+        with self.assertRaisesRegex(RuntimeError, "No verified image path"):
+            self.verify()
+
+    def test_index_child_hash_is_checked_before_use(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        self.store[self.expected["docker_id"]] += b"\n"
+        with self.assertRaisesRegex(RuntimeError, "SHA256"):
+            self.verify()
+
+    def test_index_depth_limit_is_enforced(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        with patch.object(images, "MAX_DEPTH", 1):
+            with self.assertRaisesRegex(RuntimeError, "depth limit"):
+                self.verify()
+
+    def test_index_read_budget_is_enforced(self):
+        self.store, self.expected, self.reference = indexed_release("v2")
+        with patch.object(images, "MAX_OBJECTS", 2):
+            with self.assertRaisesRegex(RuntimeError, "object limit"):
+                self.verify()
+
+
 class AuditTests(unittest.TestCase):
     def test_posthoc_audit_writes_separate_evidence_and_preserves_failed_pilot(self):
+        self.check_audit(release)
+
+    def test_nested_index_audit_preserves_original_failed_pilot(self):
+        self.check_audit(indexed_release)
+
+    def check_audit(self, factory):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             source = root / "results/experiments/rolling_update/pilots/P-U1-attempt-1"
             source.mkdir(parents=True)
             store, identities, pods = {}, {}, []
             for version in ("v1", "v2"):
-                blobs, identity, reference = release(version)
+                blobs, identity, reference = factory(version)
                 store.update(blobs)
                 identities[version] = identity
                 pods.append({

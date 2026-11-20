@@ -1,0 +1,78 @@
+{
+  "audit_version": "rolling-image-audit-2",
+  "source_run": "results/experiments/rolling_update/pilots/P-U1-attempt-1",
+  "source_mode": "pilot",
+  "source_protocol_version": "rolling-update-1",
+  "source_comparison_eligible": false,
+  "input_sha256": {
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/manifest.json": "1db7c8cf034081242b637cabeb369810c237b581fe64ff156dabf5ac58c6e58a",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/summary.json": "df5dad8126db879200ee06b419275405b9c3f92a748925fbe200080b9916da73",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/resource_observations.jsonl": "e0d2510d6a3cc2c8b3a0ae3e5b23042d285cbc83f5380bf967db70f128f799d3",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/probe_requests.jsonl": "22ae01336b46f521a71a5e2d1b09b41cb64e0cefd48adfb3c31019db712b0f4f",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/evaluated_probes.jsonl": "48a5d7912f04039971691d18d8373001c753fa7f01f17563f201d2af33ace82f",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/update.json": "692e3b6fbd1b9bc3d1557e2d76b47550f57a994ff27e9999e6ddb8870a4f0048",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828"
+  },
+  "audit_source_sha256": {
+    "scripts/audit_rolling_images.py": "7287d0af0c62a6fb71c3ba3d125b1420ed4ca23cb3fec0ac0e4544ad439f314d",
+    "scripts/rolling_images.py": "b2fb54633443c976b6264773f13ebb64aaf0803b121b5c05b5c0d0ae45b8afa0",
+    "scripts/run_rolling_update.py": "25b1f885f94b82f00cb414aa767c51a32699118807159eac5a72e01eca7645a8",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6"
+  },
+  "included_in_main_comparison": false,
+  "phase": "recorded",
+  "updated_at_utc": "2026-11-20T16:27:45.247581+00:00",
+  "audit_complete": true,
+  "image_audit_passed": true,
+  "original_files_unchanged": true,
+  "image_attestations": [
+    {
+      "version": "v1",
+      "observed_image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+      "method": "containerd-content-chain-2",
+      "resolution_path": "index_to_manifest_to_configuration",
+      "verified": true,
+      "observed_content_digest": "sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+      "config_digest": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+      "expected_node_id": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+      "filesystem_diff_ids_match": true,
+      "app_version": "v1",
+      "content_path": [
+        "sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+        "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+        "sha256:ea7a5153ce1d42886a6db76c8c6639c44392225ac68880666ff1773acd95ef9b",
+        "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b"
+      ],
+      "frozen_docker_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+      "frozen_docker_id_in_path": true,
+      "examined_objects": 4,
+      "content_read_attempts": 4,
+      "nonmatching_branches": []
+    },
+    {
+      "version": "v2",
+      "observed_image_id": "docker.io/library/import-2026-11-20@sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+      "method": "containerd-content-chain-2",
+      "resolution_path": "index_to_manifest_to_configuration",
+      "verified": true,
+      "observed_content_digest": "sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+      "config_digest": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+      "expected_node_id": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+      "filesystem_diff_ids_match": true,
+      "app_version": "v2",
+      "content_path": [
+        "sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+        "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+        "sha256:98d58d2698fcca9f156a83f5711a8016889633d525edce2596feb2f7ccb03118",
+        "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c"
+      ],
+      "frozen_docker_id": "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+      "frozen_docker_id_in_path": true,
+      "examined_objects": 4,
+      "content_read_attempts": 4,
+      "nonmatching_branches": []
+    }
+  ],
+  "audit_issues": []
+}

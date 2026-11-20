@@ -9,7 +9,7 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 NODE = "sen421-control-plane"
-METHOD = "containerd-content-chain-1"
+METHOD = "containerd-content-chain-2"
 CONFIG_TYPES = {
     "application/vnd.oci.image.config.v1+json",
     "application/vnd.docker.container.image.v1+json",
@@ -18,6 +18,12 @@ MANIFEST_TYPES = {
     "application/vnd.oci.image.manifest.v1+json",
     "application/vnd.docker.distribution.manifest.v2+json",
 }
+INDEX_TYPES = {
+    "application/vnd.oci.image.index.v1+json",
+    "application/vnd.docker.distribution.manifest.list.v2+json",
+}
+MAX_DEPTH = 8
+MAX_OBJECTS = 32
 
 
 def require(condition, message):
@@ -59,42 +65,115 @@ def verified_blob(recorder, reference, name):
 
 
 def attest_image(recorder, version, observed_reference, expected, name):
-    """Bind manifest -> configuration -> frozen CRI ID and filesystem DiffIDs."""
+    """Follow a verified index/manifest path to the frozen runtime configuration."""
     require(version in ("v1", "v2"), "Unknown image release")
     address = content_digest(observed_reference)
     node_id = content_digest(expected["node_id"])
-    document, _ = verified_blob(recorder, address, name + "_observed")
-    if address == node_id:
-        config, config_id = document, address
-        path = "configuration"
-    else:
-        require(document.get("schemaVersion") == 2
-                and (document.get("mediaType") in MANIFEST_TYPES
-                     or "mediaType" not in document)
+    docker_id = (content_digest(expected["docker_id"])
+                 if expected.get("docker_id") else None)
+    cache, skipped, labels = {}, [], set()
+    reads = 0
+
+    def load(digest, descriptor=None):
+        nonlocal reads
+        if digest not in cache:
+            require(reads < MAX_OBJECTS, "Image content traversal exceeded object limit")
+            label = (name + "_observed" if reads == 0
+                     else name + "_config" if digest == node_id
+                     and name + "_config" not in labels
+                     else f"{name}_node_{reads:02d}")
+            labels.add(label)
+            reads += 1
+            cache[digest] = verified_blob(recorder, digest, label)
+        document, size = cache[digest]
+        require(isinstance(document, dict), "Image metadata is not a JSON object")
+        if descriptor is not None:
+            require(type(descriptor.get("size")) is int
+                    and descriptor["size"] == size,
+                    "Descriptor byte count differs from retrieved content")
+            media_type = descriptor.get("mediaType")
+            require(media_type in INDEX_TYPES | MANIFEST_TYPES | CONFIG_TYPES,
+                    "Unsupported descriptor media type")
+            require("mediaType" not in document or document["mediaType"] == media_type,
+                    "Descriptor media type disagrees with retrieved content")
+        return document, size
+
+    def validate_config(config):
+        rootfs = config.get("rootfs", {})
+        require(rootfs.get("type") == "layers"
+                and rootfs.get("diff_ids") == expected["layers"],
+                "Image filesystem DiffIDs differ from the frozen release")
+        env = config.get("config", {}).get("Env", [])
+        versions = [item.split("=", 1)[1] for item in env
+                    if isinstance(item, str) and item.startswith("APP_VERSION=")]
+        require(versions == [version], "Image APP_VERSION differs from the release")
+
+    def walk(digest, descriptor=None, ancestors=()):
+        require(len(ancestors) <= MAX_DEPTH, "Image index nesting exceeded depth limit")
+        require(digest not in ancestors, "Image content graph contains a cycle")
+        document, size = load(digest, descriptor)
+        path = ancestors + (digest,)
+        if digest == node_id:
+            validate_config(document)
+            return path
+        require(document.get("schemaVersion") == 2, "Unsupported image schema version")
+        if isinstance(document.get("manifests"), list):
+            require(document.get("mediaType") in INDEX_TYPES
+                    or "mediaType" not in document, "Unsupported image index media type")
+            require(docker_id is not None, "Index verification needs a frozen Docker image ID")
+            candidates = document["manifests"]
+            require(0 < len(candidates) <= MAX_OBJECTS, "Empty or oversized image index")
+            candidates = sorted(candidates, key=lambda child: (
+                not isinstance(child, dict) or child.get("digest") != docker_id))
+            failures = []
+            for child in candidates:
+                child_digest = None
+                try:
+                    require(isinstance(child, dict), "Malformed index descriptor")
+                    require(child.get("mediaType") in INDEX_TYPES | MANIFEST_TYPES,
+                            "Index child is not a supported index or image manifest")
+                    child_digest = content_digest(child.get("digest", ""))
+                    candidate_path = walk(child_digest, child, path)
+                    require(docker_id in candidate_path,
+                            "Verified path does not include the frozen Docker image ID")
+                    return candidate_path
+                except (OSError, KeyError, TypeError, ValueError, RuntimeError) as exc:
+                    reason = f"{type(exc).__name__}: {exc}"
+                    failures.append(reason[:1000])
+                    skipped.append({"parent_digest": digest, "child_digest": child_digest,
+                                    "reason": reason})
+            raise RuntimeError("No verified image path from index " + digest
+                               + " for frozen Docker image ID " + docker_id
+                               + ": " + "; ".join(failures))
+        require((document.get("mediaType") in MANIFEST_TYPES
+                 or "mediaType" not in document)
                 and isinstance(document.get("layers"), list),
                 "Observed digest is not a supported runnable image manifest")
-        descriptor = document.get("config", {})
-        require(descriptor.get("mediaType") in CONFIG_TYPES,
+        config_descriptor = document.get("config", {})
+        require(config_descriptor.get("mediaType") in CONFIG_TYPES,
                 "Unsupported image configuration media type")
-        config_id = content_digest(descriptor.get("digest", ""))
+        config_id = content_digest(config_descriptor.get("digest", ""))
         require(config_id == node_id,
                 "Manifest configuration digest differs from the frozen node image")
-        config, size = verified_blob(recorder, config_id, name + "_config")
-        require(size == descriptor.get("size"),
-                "Configuration byte count differs from its descriptor")
-        path = "manifest_to_configuration"
-    rootfs = config.get("rootfs", {})
-    require(rootfs.get("type") == "layers"
-            and rootfs.get("diff_ids") == expected["layers"],
-            "Image filesystem DiffIDs differ from the frozen release")
-    env = config.get("config", {}).get("Env", [])
-    versions = [item.split("=", 1)[1] for item in env
-                if isinstance(item, str) and item.startswith("APP_VERSION=")]
-    require(versions == [version], "Image APP_VERSION differs from the release")
+        return walk(config_id, config_descriptor, path)
+
+    root_document, _ = load(address)
+    content_path = walk(address)
+    if address == node_id:
+        resolution = "configuration"
+    elif isinstance(root_document.get("manifests"), list):
+        resolution = "index_to_manifest_to_configuration"
+    else:
+        resolution = "manifest_to_configuration"
     return {
         "version": version, "observed_image_id": observed_reference,
-        "method": METHOD, "resolution_path": path, "verified": True,
-        "observed_content_digest": address, "config_digest": config_id,
+        "method": METHOD, "resolution_path": resolution, "verified": True,
+        "observed_content_digest": address, "config_digest": node_id,
         "expected_node_id": expected["node_id"],
         "filesystem_diff_ids_match": True, "app_version": version,
+        "content_path": list(content_path),
+        "frozen_docker_id": expected.get("docker_id"),
+        "frozen_docker_id_in_path": docker_id in content_path if docker_id else None,
+        "examined_objects": len(cache), "content_read_attempts": reads,
+        "nonmatching_branches": skipped,
     }

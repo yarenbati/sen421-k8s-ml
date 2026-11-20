@@ -19,7 +19,7 @@ from run_container_recovery import (
 )
 from rolling_images import attest_image
 
-VERSION = "rolling-update-2"
+VERSION = "rolling-update-3"
 KUBE = ["kubectl", "--context", "kind-sen421", "--request-timeout=10s",
         "-n", "sen421"]
 NODE = "sen421-control-plane"

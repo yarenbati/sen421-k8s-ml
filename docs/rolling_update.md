@@ -1,6 +1,6 @@
 # Rolling update measurement
 
-Protocol: rolling-update-2. This is a separate experiment from the six-user
+Protocol: rolling-update-3. This is a separate experiment from the six-user
 load comparison and from the controlled container-stop study.
 
 ## Scope fixed before the pilot
@@ -81,6 +81,19 @@ descriptor size, filesystem DiffIDs and APP_VERSION are also checked.
 Direct configuration addresses undergo the same configuration checks.
 Unsupported content, missing blobs or mismatches remain measurement issues.
 There is no tag-only fallback or assumed identity equivalence.
+
+An imported reference can address an OCI index that points to another index
+and then to platform-specific image manifests. The verifier follows a
+content-addressed path through these indexes. Every retrieved object's
+SHA256 and every followed descriptor's byte size and content type are
+checked. A successful indexed path must include the frozen Docker image ID
+and end at the frozen CRI configuration digest, with matching DiffIDs and
+APP_VERSION. The correct branch is selected by these identities, not by
+assuming the first child is the application image. Other platforms and
+attestations need not represent the running container; examined nonmatching
+branches are recorded. Traversal is limited to eight descriptor edges and
+32 metadata objects. This verifies the matching release path, not every
+artifact in an index.
 
 The rolling-update-1 pilot is retained with its original failed alias lookup
 checks. A separate read-only image audit can verify its captured references
@@ -164,6 +177,9 @@ Official references, accessed 2026-11-20:
   https://docs.python.org/3.14/library/time.html
 - Open Container Initiative, image manifest:
   https://github.com/opencontainers/image-spec/blob/main/manifest.md
+- Open Container Initiative, image index and content descriptors:
+  https://github.com/opencontainers/image-spec/blob/main/image-index.md
+  https://github.com/opencontainers/image-spec/blob/main/descriptor.md
 - containerd, content command implementation:
   https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/content/content.go
 

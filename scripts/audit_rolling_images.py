@@ -44,7 +44,7 @@ def main():
               / f"{manifest['label']}-{stamp}-{uuid4().hex[:6]}")
     output.mkdir(parents=True)
     recorder = Recorder(output, {
-        "audit_version": "rolling-image-audit-1",
+        "audit_version": "rolling-image-audit-2",
         "source_run": str(source.relative_to(ROOT)), "source_mode": manifest["mode"],
         "source_protocol_version": manifest["protocol_version"],
         "source_comparison_eligible": manifest["comparison_eligible"],
