@@ -1,0 +1,857 @@
+{
+  "schema_version": 1,
+  "protocol_version": "rolling-update-3",
+  "label": "U1",
+  "mode": "main",
+  "repetition": 1,
+  "attempt": 1,
+  "attempt_reason": "",
+  "planned_order": [
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "execution_complete": true,
+  "included_in_main_comparison": true,
+  "baseline_passed": true,
+  "replicas": 3,
+  "source_hashes": {
+    "scripts/run_rolling_update.py": "25b1f885f94b82f00cb414aa767c51a32699118807159eac5a72e01eca7645a8",
+    "tests/test_rolling_update.py": "11a5361f2c1c3fa3d45cb4c213a5c4bc38734ba05546e847e28f4548c1ee59de",
+    "scripts/rolling_images.py": "b2fb54633443c976b6264773f13ebb64aaf0803b121b5c05b5c0d0ae45b8afa0",
+    "scripts/audit_rolling_images.py": "7287d0af0c62a6fb71c3ba3d125b1420ed4ca23cb3fec0ac0e4544ad439f314d",
+    "tests/test_rolling_images.py": "077ccf8ce59f493ab3109117ea61a13cdb4f4eb3533becf45d4d37d78aabbdb7",
+    "docs/rolling_update.md": "139c4df7381e4dcd577f3740fc55e7c4741a67dd11646ed4c3f4ebc691cbb9a4",
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "scripts/prepare_rolling_image.sh": "f4042a564f94428e236896d8e4b50fa2d699995565eac7c8f04622e5cad58d36",
+    "Dockerfile.rollout-v2": "84c898e8adf6dbdf7d02a743c2ff02dfcf6bed474d707c0a6ed76c0c40cdbb1f",
+    "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164",
+    "results/preliminary/experiment_reference.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288"
+  },
+  "frozen_load_source_hashes": {
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd"
+  },
+  "observation_s": 300,
+  "planned_update_offset_s": 60,
+  "update_limit_s": 180,
+  "probe_policy": {
+    "period_s": 1,
+    "socket_timeout_s": 2,
+    "concurrency": 1,
+    "catch_up_bursts": false
+  },
+  "completion_hold_s": 10,
+  "maximum_observation_gap_s": 5,
+  "phase": "recorded",
+  "updated_at_utc": "2026-11-20T16:36:28.570139+00:00",
+  "source_commit": "1a8a345096b3a3c450d9a2fc231ed651597c85d1",
+  "python_version": "3.14.4 (main, Aug 20 2026, 10:41:58) [GCC 15.2.0]",
+  "image_identities": {
+    "v1": {
+      "docker_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+      "node_id": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+      "layers": [
+        "sha256:5d0ffcca6050b9c12db964453426d0c2bf06c4a53fb7754feeda08f53a3cf424",
+        "sha256:277b2b83c47dca72ee9482eadfa399901e8a989f2fce2b396d4c07f851e89461",
+        "sha256:e7d94b05855d01482c415815370450d8befd6764580edfba19f0f3ccfade34ca",
+        "sha256:fa060eda46cf3bf3405da64e4bd10338e15798252220efc97617d601ada22fac",
+        "sha256:84e338a554ef80a08548093c29d9d88d4c5ec8a8407f58d830f8c845c5274048",
+        "sha256:4add4925e8b5b11cf4e144e4a57cd3624ffb900100755a1a84c38e037e5eac24",
+        "sha256:7b6b531a09c6f6c3605e7f6902e7ed2b4ac30432205ebcd83723ddf6906e7ee2",
+        "sha256:948b0aafcaf189884d5b5217934f119f64c487811e3ada6774c53a786c1a85f9",
+        "sha256:03b14695ccaf8dbf471aa5784b04f76ab4dc7895b05c29870c025e9385a12222",
+        "sha256:196bd0d0db613ecc16e239fcea64b3658eb36e46a32d760c8ddd921b61fe8576",
+        "sha256:b2bd726d2ffb981ebd9872feacaae5555f21d36ea52e62a54e3a55b11e81693a"
+      ]
+    },
+    "v2": {
+      "docker_id": "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+      "node_id": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+      "layers": [
+        "sha256:5d0ffcca6050b9c12db964453426d0c2bf06c4a53fb7754feeda08f53a3cf424",
+        "sha256:277b2b83c47dca72ee9482eadfa399901e8a989f2fce2b396d4c07f851e89461",
+        "sha256:e7d94b05855d01482c415815370450d8befd6764580edfba19f0f3ccfade34ca",
+        "sha256:fa060eda46cf3bf3405da64e4bd10338e15798252220efc97617d601ada22fac",
+        "sha256:84e338a554ef80a08548093c29d9d88d4c5ec8a8407f58d830f8c845c5274048",
+        "sha256:4add4925e8b5b11cf4e144e4a57cd3624ffb900100755a1a84c38e037e5eac24",
+        "sha256:7b6b531a09c6f6c3605e7f6902e7ed2b4ac30432205ebcd83723ddf6906e7ee2",
+        "sha256:948b0aafcaf189884d5b5217934f119f64c487811e3ada6774c53a786c1a85f9",
+        "sha256:03b14695ccaf8dbf471aa5784b04f76ab4dc7895b05c29870c025e9385a12222",
+        "sha256:196bd0d0db613ecc16e239fcea64b3658eb36e46a32d760c8ddd921b61fe8576",
+        "sha256:b2bd726d2ffb981ebd9872feacaae5555f21d36ea52e62a54e3a55b11e81693a"
+      ]
+    }
+  },
+  "node_limits": {
+    "NanoCpus": 6000000000,
+    "Memory": 6442450944,
+    "MemorySwap": 6442450944
+  },
+  "baseline_command": [
+    "/usr/bin/python3",
+    "/home/yaren/projects/sen421-k8s-ml/scripts/check_baseline.py",
+    "--case",
+    "B"
+  ],
+  "baseline_dir": "results/preliminary/baseline/20261120T163024Z-6fb6e330",
+  "baseline_exit_code": 0,
+  "baseline_summary_sha256": "03fbcba8125c64407fc2ed2082280af3a49cc8a8758e0af99db7f9726a8f2d4e",
+  "initial_identities": {
+    "api": {
+      "sentiment-api-6ddb479b9d-9k6cx": {
+        "uid": "41beb25f-dc54-4474-83b3-63f60aa1eacb",
+        "container_id": "containerd://d51ea27de8ab0fe042524dc78fd9932cb6c46031ea7ce5e51da541ec07d31f81",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      },
+      "sentiment-api-6ddb479b9d-f4khs": {
+        "uid": "e72e91a7-db12-4375-82ef-34ff7cf9d518",
+        "container_id": "containerd://73a65dd460debabbec12305efe7febd18d2c5094068af06da407f6bab84eaaec",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      },
+      "sentiment-api-6ddb479b9d-gxppq": {
+        "uid": "b0f04ca8-a69c-4bdd-a202-47001930927e",
+        "container_id": "containerd://dddfcd1e099571fd17f02e562a6f54df2e21a1dcb9d0dab789b38952e7ff11c7",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      }
+    },
+    "nginx": {
+      "uid": "159ddda3-d0a9-4916-b2da-c05124b3997c",
+      "container_id": "containerd://62e703416500fb4701297795c4576cd6edeb9c134990f2a8c33f977f92206f81",
+      "image_id": "docker.io/nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5"
+    },
+    "deployment_uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb",
+    "api_container_spec": {
+      "env": [
+        {
+          "name": "APP_VERSION",
+          "value": "v1"
+        },
+        {
+          "name": "TMPDIR",
+          "value": "/tmp"
+        }
+      ],
+      "image": "sen421-ml:v1",
+      "imagePullPolicy": "Never",
+      "lifecycle": {
+        "preStop": {
+          "exec": {
+            "command": [
+              "python",
+              "-c",
+              "import time; time.sleep(5)"
+            ]
+          }
+        }
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "name": "api",
+      "ports": [
+        {
+          "containerPort": 8000,
+          "name": "http",
+          "protocol": "TCP"
+        }
+      ],
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1536Mi"
+        },
+        "requests": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        },
+        "readOnlyRootFilesystem": true
+      },
+      "startupProbe": {
+        "failureThreshold": 60,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+        {
+          "mountPath": "/tmp",
+          "name": "temporary-files"
+        }
+      ]
+    },
+    "nginx_container_spec": [
+      {
+        "image": "nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "nginx-unprivileged",
+        "ports": [
+          {
+            "containerPort": 8080,
+            "protocol": "TCP"
+          }
+        ],
+        "readinessProbe": {
+          "failureThreshold": 3,
+          "periodSeconds": 2,
+          "successThreshold": 1,
+          "tcpSocket": {
+            "port": 8080
+          },
+          "timeoutSeconds": 2
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/etc/nginx/conf.d",
+            "name": "nginx-config",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "temporary-files"
+          }
+        ]
+      }
+    ],
+    "hpa": null
+  },
+  "initial_deployment": {
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+      "annotations": {
+        "deployment.kubernetes.io/revision": "3",
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"sentiment-api\",\"app.kubernetes.io/part-of\":\"sen421\"},\"name\":\"sentiment-api\",\"namespace\":\"sen421\"},\"spec\":{\"minReadySeconds\":5,\"progressDeadlineSeconds\":180,\"replicas\":1,\"revisionHistoryLimit\":3,\"selector\":{\"matchLabels\":{\"app.kubernetes.io/name\":\"sentiment-api\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":1,\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app.kubernetes.io/name\":\"sentiment-api\",\"app.kubernetes.io/part-of\":\"sen421\",\"app.kubernetes.io/version\":\"v1\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"env\":[{\"name\":\"APP_VERSION\",\"value\":\"v1\"},{\"name\":\"TMPDIR\",\"value\":\"/tmp\"}],\"image\":\"sen421-ml:v1\",\"imagePullPolicy\":\"Never\",\"lifecycle\":{\"preStop\":{\"exec\":{\"command\":[\"python\",\"-c\",\"import time; time.sleep(5)\"]}}},\"livenessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/health\",\"port\":\"http\"},\"periodSeconds\":10,\"timeoutSeconds\":2},\"name\":\"api\",\"ports\":[{\"containerPort\":8000,\"name\":\"http\",\"protocol\":\"TCP\"}],\"readinessProbe\":{\"failureThreshold\":3,\"httpGet\":{\"path\":\"/ready\",\"port\":\"http\"},\"periodSeconds\":2,\"timeoutSeconds\":2},\"resources\":{\"limits\":{\"cpu\":\"1\",\"memory\":\"1536Mi\"},\"requests\":{\"cpu\":\"1\",\"memory\":\"1Gi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"startupProbe\":{\"failureThreshold\":60,\"httpGet\":{\"path\":\"/ready\",\"port\":\"http\"},\"periodSeconds\":2,\"timeoutSeconds\":2},\"volumeMounts\":[{\"mountPath\":\"/tmp\",\"name\":\"temporary-files\"}]}],\"securityContext\":{\"fsGroup\":10001,\"runAsGroup\":10001,\"runAsNonRoot\":true,\"runAsUser\":10001,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"terminationGracePeriodSeconds\":30,\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"64Mi\"},\"name\":\"temporary-files\"}]}}}}\n"
+      },
+      "creationTimestamp": "2026-10-27T15:48:16Z",
+      "generation": 78,
+      "labels": {
+        "app.kubernetes.io/name": "sentiment-api",
+        "app.kubernetes.io/part-of": "sen421"
+      },
+      "name": "sentiment-api",
+      "namespace": "sen421",
+      "resourceVersion": "127901",
+      "uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb"
+    },
+    "spec": {
+      "minReadySeconds": 5,
+      "progressDeadlineSeconds": 180,
+      "replicas": 3,
+      "revisionHistoryLimit": 3,
+      "selector": {
+        "matchLabels": {
+          "app.kubernetes.io/name": "sentiment-api"
+        }
+      },
+      "strategy": {
+        "rollingUpdate": {
+          "maxSurge": 1,
+          "maxUnavailable": 0
+        },
+        "type": "RollingUpdate"
+      },
+      "template": {
+        "metadata": {
+          "labels": {
+            "app.kubernetes.io/name": "sentiment-api",
+            "app.kubernetes.io/part-of": "sen421",
+            "app.kubernetes.io/version": "v1"
+          }
+        },
+        "spec": {
+          "automountServiceAccountToken": false,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "APP_VERSION",
+                  "value": "v1"
+                },
+                {
+                  "name": "TMPDIR",
+                  "value": "/tmp"
+                }
+              ],
+              "image": "sen421-ml:v1",
+              "imagePullPolicy": "Never",
+              "lifecycle": {
+                "preStop": {
+                  "exec": {
+                    "command": [
+                      "python",
+                      "-c",
+                      "import time; time.sleep(5)"
+                    ]
+                  }
+                }
+              },
+              "livenessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/health",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 10,
+                "successThreshold": 1,
+                "timeoutSeconds": 2
+              },
+              "name": "api",
+              "ports": [
+                {
+                  "containerPort": 8000,
+                  "name": "http",
+                  "protocol": "TCP"
+                }
+              ],
+              "readinessProbe": {
+                "failureThreshold": 3,
+                "httpGet": {
+                  "path": "/ready",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 2
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1536Mi"
+                },
+                "requests": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "securityContext": {
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                },
+                "readOnlyRootFilesystem": true
+              },
+              "startupProbe": {
+                "failureThreshold": 60,
+                "httpGet": {
+                  "path": "/ready",
+                  "port": "http",
+                  "scheme": "HTTP"
+                },
+                "periodSeconds": 2,
+                "successThreshold": 1,
+                "timeoutSeconds": 2
+              },
+              "terminationMessagePath": "/dev/termination-log",
+              "terminationMessagePolicy": "File",
+              "volumeMounts": [
+                {
+                  "mountPath": "/tmp",
+                  "name": "temporary-files"
+                }
+              ]
+            }
+          ],
+          "dnsPolicy": "ClusterFirst",
+          "restartPolicy": "Always",
+          "schedulerName": "default-scheduler",
+          "securityContext": {
+            "fsGroup": 10001,
+            "runAsGroup": 10001,
+            "runAsNonRoot": true,
+            "runAsUser": 10001,
+            "seccompProfile": {
+              "type": "RuntimeDefault"
+            }
+          },
+          "terminationGracePeriodSeconds": 30,
+          "volumes": [
+            {
+              "emptyDir": {
+                "sizeLimit": "64Mi"
+              },
+              "name": "temporary-files"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "availableReplicas": 3,
+      "conditions": [
+        {
+          "lastTransitionTime": "2026-10-27T15:48:17Z",
+          "lastUpdateTime": "2026-11-20T15:53:41Z",
+          "message": "ReplicaSet \"sentiment-api-5fb7688cff\" has successfully progressed.",
+          "reason": "NewReplicaSetAvailable",
+          "status": "True",
+          "type": "Progressing"
+        },
+        {
+          "lastTransitionTime": "2026-11-20T16:30:24Z",
+          "lastUpdateTime": "2026-11-20T16:30:24Z",
+          "message": "Deployment has minimum availability.",
+          "reason": "MinimumReplicasAvailable",
+          "status": "True",
+          "type": "Available"
+        }
+      ],
+      "observedGeneration": 78,
+      "readyReplicas": 3,
+      "replicas": 3,
+      "terminatingReplicas": 0,
+      "updatedReplicas": 3
+    }
+  },
+  "initial_service": {
+    "apiVersion": "v1",
+    "kind": "Service",
+    "metadata": {
+      "annotations": {
+        "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"v1\",\"kind\":\"Service\",\"metadata\":{\"annotations\":{},\"labels\":{\"app.kubernetes.io/name\":\"sentiment-api\",\"app.kubernetes.io/part-of\":\"sen421\"},\"name\":\"sentiment-api\",\"namespace\":\"sen421\"},\"spec\":{\"externalTrafficPolicy\":\"Cluster\",\"ports\":[{\"name\":\"http\",\"nodePort\":30080,\"port\":8000,\"protocol\":\"TCP\",\"targetPort\":\"http\"}],\"selector\":{\"app.kubernetes.io/name\":\"sentiment-api\"},\"sessionAffinity\":\"None\",\"type\":\"NodePort\"}}\n"
+      },
+      "creationTimestamp": "2026-10-27T15:48:16Z",
+      "labels": {
+        "app.kubernetes.io/name": "sentiment-api",
+        "app.kubernetes.io/part-of": "sen421"
+      },
+      "name": "sentiment-api",
+      "namespace": "sen421",
+      "resourceVersion": "2857",
+      "uid": "2c2fc6e9-d466-4d3b-89ec-03403b56343e"
+    },
+    "spec": {
+      "clusterIP": "10.96.127.201",
+      "clusterIPs": [
+        "10.96.127.201"
+      ],
+      "externalTrafficPolicy": "Cluster",
+      "internalTrafficPolicy": "Cluster",
+      "ipFamilies": [
+        "IPv4"
+      ],
+      "ipFamilyPolicy": "SingleStack",
+      "ports": [
+        {
+          "name": "http",
+          "nodePort": 30080,
+          "port": 8000,
+          "protocol": "TCP",
+          "targetPort": "http"
+        }
+      ],
+      "selector": {
+        "app.kubernetes.io/name": "sentiment-api"
+      },
+      "sessionAffinity": "None",
+      "type": "NodePort"
+    },
+    "status": {
+      "loadBalancer": {}
+    }
+  },
+  "target_spec": {
+    "minReadySeconds": 5,
+    "progressDeadlineSeconds": 180,
+    "replicas": 3,
+    "revisionHistoryLimit": 3,
+    "selector": {
+      "matchLabels": {
+        "app.kubernetes.io/name": "sentiment-api"
+      }
+    },
+    "strategy": {
+      "rollingUpdate": {
+        "maxSurge": 1,
+        "maxUnavailable": 0
+      },
+      "type": "RollingUpdate"
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app.kubernetes.io/name": "sentiment-api",
+          "app.kubernetes.io/part-of": "sen421",
+          "app.kubernetes.io/version": "v2"
+        }
+      },
+      "spec": {
+        "automountServiceAccountToken": false,
+        "containers": [
+          {
+            "env": [
+              {
+                "name": "APP_VERSION",
+                "value": "v2"
+              },
+              {
+                "name": "TMPDIR",
+                "value": "/tmp"
+              }
+            ],
+            "image": "sen421-ml:v2",
+            "imagePullPolicy": "Never",
+            "lifecycle": {
+              "preStop": {
+                "exec": {
+                  "command": [
+                    "python",
+                    "-c",
+                    "import time; time.sleep(5)"
+                  ]
+                }
+              }
+            },
+            "livenessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/health",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 10,
+              "successThreshold": 1,
+              "timeoutSeconds": 2
+            },
+            "name": "api",
+            "ports": [
+              {
+                "containerPort": 8000,
+                "name": "http",
+                "protocol": "TCP"
+              }
+            ],
+            "readinessProbe": {
+              "failureThreshold": 3,
+              "httpGet": {
+                "path": "/ready",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 2
+            },
+            "resources": {
+              "limits": {
+                "cpu": "1",
+                "memory": "1536Mi"
+              },
+              "requests": {
+                "cpu": "1",
+                "memory": "1Gi"
+              }
+            },
+            "securityContext": {
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "readOnlyRootFilesystem": true
+            },
+            "startupProbe": {
+              "failureThreshold": 60,
+              "httpGet": {
+                "path": "/ready",
+                "port": "http",
+                "scheme": "HTTP"
+              },
+              "periodSeconds": 2,
+              "successThreshold": 1,
+              "timeoutSeconds": 2
+            },
+            "terminationMessagePath": "/dev/termination-log",
+            "terminationMessagePolicy": "File",
+            "volumeMounts": [
+              {
+                "mountPath": "/tmp",
+                "name": "temporary-files"
+              }
+            ]
+          }
+        ],
+        "dnsPolicy": "ClusterFirst",
+        "restartPolicy": "Always",
+        "schedulerName": "default-scheduler",
+        "securityContext": {
+          "fsGroup": 10001,
+          "runAsGroup": 10001,
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "terminationGracePeriodSeconds": 30,
+        "volumes": [
+          {
+            "emptyDir": {
+              "sizeLimit": "64Mi"
+            },
+            "name": "temporary-files"
+          }
+        ]
+      }
+    }
+  },
+  "update_patch_sha256": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828",
+  "observation_started_at_perf_counter_s": 21654.189990023,
+  "observation_started_at_epoch_s": 1795192287.015501,
+  "collection_command": [
+    "kubectl",
+    "--context",
+    "kind-sen421",
+    "--request-timeout=10s",
+    "-n",
+    "sen421",
+    "get",
+    "deployment,service,hpa,pods,replicasets",
+    "-o",
+    "json"
+  ],
+  "comparison_eligible": true,
+  "summary_sha256": "6e255d3c7ec3f9e183891828ce66e21b7c45d72f7555bab5575af346ec4c464b",
+  "result": {
+    "protocol_version": "rolling-update-3",
+    "execution_complete": true,
+    "comparison_eligible": true,
+    "measurement_issues": [],
+    "functional_success": true,
+    "functional_issues": [],
+    "update": {
+      "attempted": true,
+      "complete": true,
+      "planned_offset_s": 60,
+      "started_at_perf_counter_s": 21714.350977532,
+      "started_at_epoch_s": 1795192347.1730392,
+      "generation": 79,
+      "finished_at_perf_counter_s": 21714.507002314,
+      "finished_at_epoch_s": 1795192347.3290641
+    },
+    "update_limit_s": 180,
+    "update_time_s": 41.048774304999824,
+    "update_time_right_censored": false,
+    "censor_after_s": 180.0,
+    "first_three_v2_ready_after_update_s": 41.048774304999824,
+    "all_old_pod_objects_removed_after_update_s": 48.014658721996966,
+    "stable_completion_streak_started_after_update_s": 41.048774304999824,
+    "stable_completion_confirmed_after_update_s": 51.98325287999978,
+    "completion_hold_s": 10,
+    "minimum_observed_ready_api_pods": 3,
+    "peak_observed_api_pod_objects": 5,
+    "peak_observed_nonterminating_api_pods": 4,
+    "observations": 300,
+    "clock_max_wall_minus_monotonic_abs_s": 0.01632737086765701,
+    "probe_accounting": {
+      "attempts_started": 300,
+      "attempts_recorded": 300,
+      "skipped_slots": 0
+    },
+    "all_probes": {
+      "requests": 300,
+      "errors": 0,
+      "failure_fraction": 0.0,
+      "successful_latency_ms": {
+        "n": 300,
+        "mean": 146.38926526675883,
+        "median": 134.31769850103592,
+        "p95_linear": 232.6166271011972
+      }
+    },
+    "pre_update_probes": {
+      "requests": 61,
+      "errors": 0,
+      "failure_fraction": 0.0,
+      "successful_latency_ms": {
+        "n": 61,
+        "mean": 140.083658229667,
+        "median": 136.34747800097102,
+        "p95_linear": 149.43864999804646
+      }
+    },
+    "post_update_probes": {
+      "requests": 239,
+      "errors": 0,
+      "failure_fraction": 0.0,
+      "successful_latency_ms": {
+        "n": 239,
+        "mean": 147.99864614233456,
+        "median": 133.35183299932396,
+        "p95_linear": 242.80074860107558
+      }
+    },
+    "first_180_seconds_after_update_probes": {
+      "requests": 180,
+      "errors": 0,
+      "failure_fraction": 0.0,
+      "successful_latency_ms": {
+        "n": 180,
+        "mean": 153.86513020556674,
+        "median": 135.4780475012376,
+        "p95_linear": 250.20909079776175
+      }
+    },
+    "observed_backend_versions": {
+      "sentiment-api-6ddb479b9d-9k6cx": "v1",
+      "sentiment-api-6ddb479b9d-f4khs": "v1",
+      "sentiment-api-6ddb479b9d-gxppq": "v1",
+      "sentiment-api-5fb7688cff-sg6p7": "v2",
+      "sentiment-api-5fb7688cff-shkl9": "v2",
+      "sentiment-api-5fb7688cff-w52q4": "v2"
+    },
+    "api_container_restart_observations": [],
+    "runtime_image_attestations": [
+      {
+        "version": "v1",
+        "observed_image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+        "method": "containerd-content-chain-2",
+        "resolution_path": "index_to_manifest_to_configuration",
+        "verified": true,
+        "observed_content_digest": "sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+        "config_digest": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+        "expected_node_id": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+        "filesystem_diff_ids_match": true,
+        "app_version": "v1",
+        "content_path": [
+          "sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+          "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+          "sha256:ea7a5153ce1d42886a6db76c8c6639c44392225ac68880666ff1773acd95ef9b",
+          "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b"
+        ],
+        "frozen_docker_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+        "frozen_docker_id_in_path": true,
+        "examined_objects": 4,
+        "content_read_attempts": 4,
+        "nonmatching_branches": []
+      },
+      {
+        "version": "v2",
+        "observed_image_id": "docker.io/library/import-2026-11-20@sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+        "method": "containerd-content-chain-2",
+        "resolution_path": "index_to_manifest_to_configuration",
+        "verified": true,
+        "observed_content_digest": "sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+        "config_digest": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+        "expected_node_id": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+        "filesystem_diff_ids_match": true,
+        "app_version": "v2",
+        "content_path": [
+          "sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+          "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+          "sha256:98d58d2698fcca9f156a83f5711a8016889633d525edce2596feb2f7ccb03118",
+          "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c"
+        ],
+        "frozen_docker_id": "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+        "frozen_docker_id_in_path": true,
+        "examined_objects": 4,
+        "content_read_attempts": 4,
+        "nonmatching_branches": []
+      }
+    ],
+    "post_collection_issues": [],
+    "source_unchanged": true,
+    "source_hashes_after": {
+      "scripts/run_rolling_update.py": "25b1f885f94b82f00cb414aa767c51a32699118807159eac5a72e01eca7645a8",
+      "tests/test_rolling_update.py": "11a5361f2c1c3fa3d45cb4c213a5c4bc38734ba05546e847e28f4548c1ee59de",
+      "scripts/rolling_images.py": "b2fb54633443c976b6264773f13ebb64aaf0803b121b5c05b5c0d0ae45b8afa0",
+      "scripts/audit_rolling_images.py": "7287d0af0c62a6fb71c3ba3d125b1420ed4ca23cb3fec0ac0e4544ad439f314d",
+      "tests/test_rolling_images.py": "077ccf8ce59f493ab3109117ea61a13cdb4f4eb3533becf45d4d37d78aabbdb7",
+      "docs/rolling_update.md": "139c4df7381e4dcd577f3740fc55e7c4741a67dd11646ed4c3f4ebc691cbb9a4",
+      "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6",
+      "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+      "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+      "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+      "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+      "scripts/prepare_rolling_image.sh": "f4042a564f94428e236896d8e4b50fa2d699995565eac7c8f04622e5cad58d36",
+      "Dockerfile.rollout-v2": "84c898e8adf6dbdf7d02a743c2ff02dfcf6bed474d707c0a6ed76c0c40cdbb1f",
+      "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+      "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+      "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+      "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+      "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+      "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164",
+      "results/preliminary/experiment_reference.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288"
+    },
+    "mode": "main",
+    "included_in_main_comparison": true,
+    "artifact_sha256": {
+      "resource_observations.jsonl": "ee05569211e20eb316fbe8067d09c7136f43938b039af96f8dd358086411156b",
+      "probe_requests.jsonl": "809d97f5b6c17df547e721b84ac21a40a641433ff0aa82b5c9979f4ba96f4221",
+      "evaluated_probes.jsonl": "18296ccb6851b371696fd0d73c2686f270523a6ef5d4697f817214e0db826f19",
+      "update.json": "55584b3687eb77b9f32c65069775493c8f9359a499942e322982cc884ea4bf29",
+      "update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828"
+    }
+  }
+}
