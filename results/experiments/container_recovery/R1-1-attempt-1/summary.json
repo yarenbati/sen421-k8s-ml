@@ -1,0 +1,122 @@
+{
+  "protocol_version": "container-recovery-2",
+  "execution_complete": true,
+  "request_measurements_valid": true,
+  "recovery_measurements_valid": true,
+  "request_measurement_issues": [],
+  "recovery_measurement_issues": [],
+  "interruption": null,
+  "observation_duration_s": 180,
+  "largest_pod_observation_gap_s": 1.109846937999464,
+  "probe_accounting": {
+    "attempts_started": 180,
+    "attempts_recorded": 180,
+    "skipped_slots": 0
+  },
+  "last_probe_finished_offset_s": 179.13223490200107,
+  "probe_drain_s": 0,
+  "all_probes": {
+    "requests": 180,
+    "errors": 9,
+    "failure_fraction": 0.05,
+    "successful_latency_ms": {
+      "n": 171,
+      "mean": 144.779380964893,
+      "median": 140.65466200008814,
+      "p95_linear": 174.83438749968627
+    }
+  },
+  "fault": {
+    "attempted": true,
+    "complete": true,
+    "target_pod": "sentiment-api-6ddb479b9d-f8cmz",
+    "original_identity": {
+      "uid": "ae6e2767-79b8-4de4-906a-93c67554056c",
+      "container_id": "containerd://fe5171a21db7fe18e08ebe1a2bb9c4f582c2c672f5e6d64bf726f4e40069d96c",
+      "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    },
+    "planned_offset_s": 60,
+    "started_at_perf_counter_s": 14140.108041803,
+    "started_at_epoch_s": 1795184773.5332158,
+    "command": [
+      "docker",
+      "exec",
+      "sen421-control-plane",
+      "crictl",
+      "stop",
+      "--timeout",
+      "1",
+      "fe5171a21db7fe18e08ebe1a2bb9c4f582c2c672f5e6d64bf726f4e40069d96c"
+    ],
+    "finished_at_perf_counter_s": 14141.317834143,
+    "finished_at_epoch_s": 1795184774.7430084
+  },
+  "clock_max_wall_minus_monotonic_abs_s": 0.009999387506468338,
+  "clock_interpretation": "Primary intervals use the same process's monotonic clock.",
+  "target_container_recovered": true,
+  "first_observed_new_container_ready_after_stop_s": 9.86610882000059,
+  "recovery_time_s": 9.86610882000059,
+  "stable_recovery_confirmed_after_stop_s": 19.921020931000385,
+  "required_ready_hold_s": 10,
+  "recovered_container_id": "containerd://4d08659233e4caee468b03cfb518c687b8fa249244a002e8e9c62e4207d7fc78",
+  "target_restart_count_at_recovery_or_last_sample": 1,
+  "target_pod_replaced": false,
+  "stable_ready_streak_started_perf_counter_s": 14149.974150623,
+  "probe_phases": {
+    "before_stop": {
+      "requests": 61,
+      "errors": 0,
+      "failure_fraction": 0.0,
+      "successful_latency_ms": {
+        "n": 61,
+        "mean": 147.61662091807577,
+        "median": 142.8261159999238,
+        "p95_linear": 181.35408600028313
+      }
+    },
+    "straddling_stop": {
+      "requests": 0,
+      "errors": 0,
+      "failure_fraction": null,
+      "successful_latency_ms": {
+        "n": 0
+      }
+    },
+    "after_stop": {
+      "requests": 119,
+      "errors": 9,
+      "failure_fraction": 0.07563025210084033,
+      "successful_latency_ms": {
+        "n": 110,
+        "mean": 143.2060024454007,
+        "median": 139.23776649971842,
+        "p95_linear": 171.0481550496297
+      }
+    }
+  },
+  "first_success_any_backend_after_stop_command_s": 9.847843715000636,
+  "first_success_target_after_stable_ready_s": 10.832882402000905,
+  "recovery_observation_window_s": 119.69549538499996,
+  "recovery_time_right_censored": false,
+  "comparison_eligible": true,
+  "non_target_container_events": [],
+  "non_target_containers_unchanged_in_observations": true,
+  "isolated_stop_comparison_eligible": true,
+  "mode": "main",
+  "post_collection_issues": [],
+  "source_unchanged": true,
+  "source_hashes_after": {
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164",
+    "docs/container_recovery.md": "6f855504645f6d764ec375169a180b33588da603b473ccc9089354e9130f8a68"
+  },
+  "included_in_main_comparison": true
+}
