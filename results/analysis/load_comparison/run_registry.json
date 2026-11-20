@@ -20,6 +20,19 @@
       "raw_dir": "results/preliminary/load_pilot/20261119T205301Z-3dacfd43",
       "baseline_dir": "results/preliminary/baseline/20261119T205159Z-1c704b5a",
       "resource_analysis_dir": "results/analysis/preliminary/A-20261119T205301Z-3dacfd43-20261119T215118Z-a54c8c"
+    },
+    "B1": {
+      "case": "B",
+      "repetition": 1,
+      "raw_dir": "results/preliminary/load_pilot/20261119T221710Z-879aa159",
+      "baseline_dir": "results/preliminary/baseline/20261119T221613Z-18e4aa4e",
+      "execution_manifest": "results/experiments/load_comparison/B1-attempt-1/manifest.json",
+      "execution_manifest_sha256": "95b355031c7632f3a0806e523b8904006a6b2add88f20faa59cfc61e5b576137",
+      "resource_analysis_dir": "results/analysis/preliminary/B-20261119T221710Z-879aa159-20261120T103547Z-6fe498",
+      "additional_resource_analysis_dirs": [
+        "results/analysis/preliminary/B-20261119T221710Z-879aa159-20261120T103605Z-be1f3d"
+      ],
+      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 45.721 s; not a full-run time average."
     }
   },
   "additional_runs": {

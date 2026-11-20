@@ -1,0 +1,176 @@
+Results: /home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261119T221710Z-879aa159
+Starting 6 users against 3 pods for 180s...
+  Resource sample 1 saved (1.2s).
+  Resource sample 2 saved (6.3s).
+  Resource sample 3 saved (11.4s).
+  Resource sample 4 saved (16.3s).
+  Resource sample 5 saved (21.4s).
+  Resource sample 6 saved (26.4s).
+  Resource sample 7 saved (31.4s).
+  Resource sample 8 saved (36.4s).
+  Resource sample 9 saved (41.3s).
+  Resource sample 10 saved (46.3s).
+  Resource sample 11 saved (51.4s).
+  Resource sample 12 saved (56.3s).
+  Resource sample 13 saved (61.4s).
+  Resource sample 14 saved (66.4s).
+  Resource sample 15 saved (71.4s).
+  Resource sample 16 saved (76.4s).
+  Resource sample 17 saved (81.4s).
+  Resource sample 18 saved (86.3s).
+  Resource sample 19 saved (91.3s).
+  Resource sample 20 saved (96.7s).
+  Resource sample 21 saved (101.4s).
+  Resource sample 22 saved (106.3s).
+  Resource sample 23 saved (111.3s).
+  Resource sample 24 saved (116.4s).
+  Resource sample 25 saved (121.4s).
+  Resource sample 26 saved (126.3s).
+  Resource sample 27 saved (131.3s).
+  Resource sample 28 saved (136.3s).
+  Resource sample 29 saved (141.3s).
+  Resource sample 30 saved (146.3s).
+  Resource sample 31 saved (151.4s).
+  Resource sample 32 saved (156.3s).
+  Resource sample 33 saved (161.4s).
+  Resource sample 34 saved (166.4s).
+  Resource sample 35 saved (171.4s).
+  Resource sample 36 saved (176.3s).
+  Resource sample 37 saved (181.4s).
+{
+  "complete": true,
+  "protocol_version": 2,
+  "classification_version": 1,
+  "valid": true,
+  "measurement_issues": [],
+  "request_measurements_valid": true,
+  "resource_measurements_valid": true,
+  "functional_success": true,
+  "functional_issues": [],
+  "diagnostic_issues": [],
+  "failures": [],
+  "locust_exit_code": 0,
+  "requests": 1568,
+  "errors": 0,
+  "request_failure_rate": 0.0,
+  "successful_request_latency_ms": {
+    "n": 1568,
+    "mean": 690.1616584458104,
+    "median": 625.7926269991003,
+    "p95_linear": 1326.232262050325,
+    "maximum": 1787.9968550005287
+  },
+  "completed_requests_per_s_including_drain": 8.66465836400228,
+  "successful_requests_per_s_including_drain": 8.66465836400228,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-755rf": 542,
+    "sentiment-api-6ddb479b9d-g7ptd": 520,
+    "sentiment-api-6ddb479b9d-sh8b8": 506
+  },
+  "client_timing": {
+    "protocol_version": 2,
+    "test_started_at_epoch_s": 1795126632.9788053,
+    "test_stopping_at_epoch_s": 1795126812.9860525,
+    "test_stopped_at_epoch_s": 1795126813.9249516,
+    "elapsed_test_to_stop_s": 180.96501144399735,
+    "active_generation_s": 180.0261148009995,
+    "drain_s": 0.9388966429978609,
+    "pilot_timer_stop_requested_s": 180.00091984699975,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 5.670231071000001,
+    "locust_cpu_warning_emitted": false,
+    "request_accounting_version": 1,
+    "request_attempts_started": 1568,
+    "request_attempts_recorded": 1568,
+    "unresolved_request_attempts": {},
+    "locust_request_count": 1568,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 180
+  },
+  "periodic_csv_request_count": 1564,
+  "periodic_csv_failure_count": 0,
+  "resource_samples": 37,
+  "largest_sample_gap_s": 5.348770192002121,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-755rf": {
+      "distinct_metric_timestamps": 12,
+      "sampled_max_cpu_cores": 0.996948927,
+      "sampled_max_working_set_mib": 378.5703125
+    },
+    "sentiment-api-6ddb479b9d-g7ptd": {
+      "distinct_metric_timestamps": 11,
+      "sampled_max_cpu_cores": 0.999362857,
+      "sampled_max_working_set_mib": 383.8984375
+    },
+    "sentiment-api-6ddb479b9d-sh8b8": {
+      "distinct_metric_timestamps": 11,
+      "sampled_max_cpu_cores": 0.9977482040000001,
+      "sampled_max_working_set_mib": 382.68359375
+    }
+  },
+  "cgroup_observations": {
+    "node": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3137.55859375,
+      "lifetime_peak_after_mib": 3137.55859375,
+      "cpu_usage_delta_s": 510.910179,
+      "cpu_throttled_delta_s": 0.005366
+    },
+    "sentiment-api-6ddb479b9d-755rf": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 405.83203125,
+      "lifetime_peak_after_mib": 406.20703125,
+      "cpu_usage_delta_s": 159.189031,
+      "cpu_throttled_delta_s": 0.623689
+    },
+    "sentiment-api-6ddb479b9d-g7ptd": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 399.953125,
+      "lifetime_peak_after_mib": 407.4140625,
+      "cpu_usage_delta_s": 152.889532,
+      "cpu_throttled_delta_s": 0.607757
+    },
+    "sentiment-api-6ddb479b9d-sh8b8": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 398.23046875,
+      "lifetime_peak_after_mib": 406.60546875,
+      "cpu_usage_delta_s": 149.154118,
+      "cpu_throttled_delta_s": 1.065168
+    }
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261119T221710Z-879aa159"
+}
