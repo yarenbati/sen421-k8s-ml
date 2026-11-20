@@ -41,6 +41,21 @@
       "raw_dir": "results/preliminary/load_pilot/20261119T205929Z-c6bf093b",
       "baseline_dir": "results/preliminary/baseline/20261119T205812Z-69fd1daf",
       "resource_analysis_dir": "results/analysis/load_comparison/A1-v2"
+    },
+    "C1-attempt-1-clock-issue": {
+      "case": "C",
+      "planned_label": "C1",
+      "attempt": 1,
+      "role": "diagnostic",
+      "included_in_main_comparison": false,
+      "reason": "Clock inconsistency exceeded the existing analysis tolerance.",
+      "clock_wall_minus_monotonic_s": 56.57303699440672,
+      "clock_consistency_tolerance_s": 1,
+      "reported_functional_success": true,
+      "raw_dir": "results/preliminary/hpa_pilot/20261120T110601Z-60996f6d",
+      "baseline_dir": "results/preliminary/baseline/20261120T110458Z-6b15e980",
+      "execution_manifest": "results/experiments/load_comparison/C1-attempt-1/manifest.json",
+      "resource_analysis_dir": "results/analysis/preliminary/C-20261120T110601Z-60996f6d-20261120T112445Z-558421"
     }
   },
   "historical_labels_note": "Existing analysis folders named A1 and A1-v2 refer to A-extra-1. They retain their historical names; canonical roles are defined here."

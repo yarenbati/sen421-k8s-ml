@@ -1,0 +1,47 @@
+{
+  "sentiment-api-6ddb479b9d-sw5j6": {
+    "uid": "8289408d-303c-4d04-9175-8a9b8ce2663f",
+    "created_at": "2026-11-20T11:04:27Z",
+    "first_seen_at_utc": "2026-11-20T11:06:04.675583+00:00",
+    "first_seen_monitor_s": 0.4043423499997516,
+    "last_seen_monitor_s": 351.91278537100015,
+    "ever_ready": true,
+    "max_observed_restarts": 0,
+    "container_ids": [
+      "containerd://e92502a128e2a17b59f1bfc41402cb1de96045f960575346df9270455d60aff7"
+    ],
+    "image_ids": [
+      "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    ]
+  },
+  "sentiment-api-6ddb479b9d-sgql6": {
+    "uid": "129d9e2b-3f21-4c2b-abf0-5b5141506031",
+    "created_at": "2026-11-20T11:06:58Z",
+    "first_seen_at_utc": "2026-11-20T11:07:01.756549+00:00",
+    "first_seen_monitor_s": 57.2902441199999,
+    "last_seen_monitor_s": 286.8804996409999,
+    "ever_ready": true,
+    "max_observed_restarts": 0,
+    "container_ids": [
+      "containerd://15dd5d2d0b1a3ddaf3e15f8c257874021c1c1c8a8facb1bfa8c044a3e4b2fff7"
+    ],
+    "image_ids": [
+      "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    ]
+  },
+  "sentiment-api-6ddb479b9d-h4tvw": {
+    "uid": "6969f2df-629f-44f5-ab73-3ce3921d7326",
+    "created_at": "2026-11-20T11:07:28Z",
+    "first_seen_at_utc": "2026-11-20T11:07:32.353972+00:00",
+    "first_seen_monitor_s": 87.66217812500008,
+    "last_seen_monitor_s": 316.9567717079999,
+    "ever_ready": true,
+    "max_observed_restarts": 0,
+    "container_ids": [
+      "containerd://9a29560503168963157eb05e4d42476330488528d08dcec10d386a7331af5cf3"
+    ],
+    "image_ids": [
+      "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    ]
+  }
+}

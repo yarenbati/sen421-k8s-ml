@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "controller_version": "hpa-experiment-1",
+  "label": "C1",
+  "case": "C",
+  "attempt": 1,
+  "attempt_reason": "",
+  "created_at_utc": "2026-11-20T11:04:18.319464+00:00",
+  "execution_dir": "results/experiments/load_comparison/C1-attempt-1",
+  "registry_sha256": "e9367e7c0d3b22bf88e9e71482eb61eb21e3a37fe65f8f06c7bfbbe7604e940e",
+  "controller_sha256": "23513ae11751613d11b03de856ddd87bcea4955d7cc22f0fca3c9f4170000191",
+  "recorder_sha256": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+  "frozen_common_source_hashes": {
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd"
+  },
+  "frozen_hpa_source_hashes": {
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/api-hpa.yaml": "64abf06ad48339b6d7f4b2c1fd37eb423dff1889033489584a87362436642aaa"
+  },
+  "phase": "recorded",
+  "execution_complete": true,
+  "preparation_completed": true,
+  "baseline_dir": "results/preliminary/baseline/20261120T110458Z-6b15e980",
+  "baseline_passed": true,
+  "load_dir": "results/preliminary/hpa_pilot/20261120T110601Z-60996f6d",
+  "linkage_valid": true,
+  "updated_at_utc": "2026-11-20T11:12:53.413863+00:00",
+  "source_commit": "5fa66d1601259b82cb9c73c0a15f88c1e30d4ae0",
+  "seed_identity": {
+    "sentiment-api-6ddb479b9d-sw5j6": {
+      "uid": "8289408d-303c-4d04-9175-8a9b8ce2663f",
+      "container_id": "containerd://e92502a128e2a17b59f1bfc41402cb1de96045f960575346df9270455d60aff7",
+      "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+    }
+  },
+  "initial_hpa_uid": "6169dfcf-6be8-4053-8e4a-0f9fa0c47f2a",
+  "initial_hpa_spec": {
+    "behavior": {
+      "scaleDown": {
+        "policies": [
+          {
+            "periodSeconds": 30,
+            "type": "Pods",
+            "value": 1
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 60
+      },
+      "scaleUp": {
+        "policies": [
+          {
+            "periodSeconds": 15,
+            "type": "Pods",
+            "value": 2
+          }
+        ],
+        "selectPolicy": "Max",
+        "stabilizationWindowSeconds": 0
+      }
+    },
+    "maxReplicas": 3,
+    "metrics": [
+      {
+        "resource": {
+          "name": "cpu",
+          "target": {
+            "averageUtilization": 60,
+            "type": "Utilization"
+          }
+        },
+        "type": "Resource"
+      }
+    ],
+    "minReplicas": 1,
+    "scaleTargetRef": {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "name": "sentiment-api"
+    }
+  },
+  "baseline_command": [
+    "/usr/bin/python3",
+    "/home/yaren/projects/sen421-k8s-ml/scripts/check_baseline.py",
+    "--case",
+    "C"
+  ],
+  "baseline_exit_code": 0,
+  "baseline_summary_sha256": "4508e83da27c8a72448cc745b6c9071662b062a5e7d32e4cddc27e54dc48446f",
+  "baseline_reference_matches": true,
+  "preload_identity_match": true,
+  "load_command": [
+    "/usr/bin/python3",
+    "/home/yaren/projects/sen421-k8s-ml/scripts/run_hpa_pilot.py",
+    "--users",
+    "6",
+    "--load-seconds",
+    "180",
+    "--baseline-seconds",
+    "30",
+    "--cooldown-timeout",
+    "180",
+    "--idle-hold-seconds",
+    "20",
+    "--sample-seconds",
+    "5",
+    "--host",
+    "http://127.0.0.1:8081"
+  ],
+  "load_exit_code": 0,
+  "load_result": {
+    "complete": true,
+    "protocol_version": "hpa-pilot-1",
+    "valid": true,
+    "measurement_issues": [],
+    "functional_success": true,
+    "functional_issues": [],
+    "locust_exit_code": 0,
+    "requests": 1334,
+    "errors": 0,
+    "request_failure_rate": 0.0,
+    "successful_request_latency_ms": {
+      "n": 1334,
+      "mean": 812.4640777871062,
+      "median": 775.880509999979,
+      "p95_linear": 1500.3570138499979,
+      "maximum": 2516.3437020000856
+    },
+    "successful_requests_per_s_including_drain": 7.346893456702692,
+    "requests_per_pod": {
+      "sentiment-api-6ddb479b9d-h4tvw": 326,
+      "sentiment-api-6ddb479b9d-sgql6": 403,
+      "sentiment-api-6ddb479b9d-sw5j6": 605
+    },
+    "client_timing": {
+      "protocol_version": "hpa-pilot-1",
+      "timing_protocol_version": 2,
+      "test_started_at_epoch_s": 1795172795.0376167,
+      "test_started_at_perf_counter_s": 2263.205934515,
+      "test_stopping_at_epoch_s": 1795173031.6751468,
+      "test_stopped_at_epoch_s": 1795173033.183996,
+      "elapsed_test_to_stop_s": 181.5733422379999,
+      "active_generation_s": 180.06449631499981,
+      "drain_s": 1.5088459230000808,
+      "pilot_timer_stop_requested_s": 180.00067940000008,
+      "pilot_timer_fired": true,
+      "native_run_time_s": 0,
+      "load_process_cpu_s": 4.9863151519999995,
+      "locust_cpu_warning_emitted": false,
+      "request_accounting_version": 1,
+      "request_attempts_started": 1334,
+      "request_attempts_recorded": 1334,
+      "unresolved_request_attempts": {},
+      "locust_request_count": 1334,
+      "locust_failure_count": 0,
+      "requested_users": 6,
+      "requested_run_time_s": 180
+    },
+    "resource_samples": 72,
+    "largest_sample_gap_s": 5.739503458999934,
+    "observed_peak_ready_pods": 3,
+    "observed_peak_pod_objects": 3,
+    "observed_scale_up": true,
+    "observed_three_ready_during_load": true,
+    "observed_stable_idle_return": true,
+    "first_observed_final_idle_streak_after_client_stop_s": 113.334653892,
+    "required_idle_hold_s": 20,
+    "first_observed_hpa_desired_above_one_offset_s": 25.19333221099987,
+    "first_observed_two_ready_offset_s": 35.41878836599972,
+    "first_observed_three_ready_offset_s": 70.99126561799994,
+    "sampled_api_metrics": {
+      "sentiment-api-6ddb479b9d-sw5j6": {
+        "distinct_metric_timestamps": 22,
+        "sampled_max_cpu_cores": 0.999565094,
+        "sampled_max_working_set_mib": 469.84765625
+      },
+      "sentiment-api-6ddb479b9d-sgql6": {
+        "distinct_metric_timestamps": 12,
+        "sampled_max_cpu_cores": 0.992685071,
+        "sampled_max_working_set_mib": 348.3125
+      },
+      "sentiment-api-6ddb479b9d-h4tvw": {
+        "distinct_metric_timestamps": 13,
+        "sampled_max_cpu_cores": 0.9860221290000001,
+        "sampled_max_working_set_mib": 347.80078125
+      }
+    },
+    "node_cgroup_observations": {
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3194.73046875,
+      "lifetime_peak_after_mib": 3194.73046875
+    },
+    "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/hpa_pilot/20261120T110601Z-60996f6d"
+  },
+  "load_summary_sha256": "cbe8d75c35a93d845d15b5b89e699fb78e6da70869d73e0c1954a988cc7f7dde",
+  "linkage_checks": {
+    "baseline_finished_before_load": true,
+    "pod_identities_match": true,
+    "hpa_identity_and_spec_match": true,
+    "load_source_hashes_match": true,
+    "load_source_unchanged_after_run": true,
+    "workload_matches_A1": true,
+    "derived_payload_matches_A1": true,
+    "requested_settings_match": true
+  },
+  "source_hashes_after": {
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/api-hpa.yaml": "64abf06ad48339b6d7f4b2c1fd37eb423dff1889033489584a87362436642aaa"
+  }
+}
