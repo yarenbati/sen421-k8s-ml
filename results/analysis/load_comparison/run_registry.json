@@ -70,6 +70,17 @@
       "execution_manifest_sha256": "0eb4214672b6735b47ab4a2570bca3824a9f57c08b25926b68252ec0e5ac6398",
       "resource_analysis_dir": "results/analysis/preliminary/C-20261120T120042Z-93d47492-20261120T120931Z-97c5e6",
       "resource_summary_note": "Eligible observation summaries only. First eligible collection at 43.200 s; largest gap between new eligible collections 46.085 s. Not a full-run time average."
+    },
+    "A2": {
+      "case": "A",
+      "repetition": 2,
+      "attempt": 1,
+      "raw_dir": "results/preliminary/load_pilot/20261120T121629Z-7c5f2676",
+      "baseline_dir": "results/preliminary/baseline/20261120T121528Z-37f1bec3",
+      "execution_manifest": "results/experiments/load_comparison/A2-attempt-1/manifest.json",
+      "execution_manifest_sha256": "54929f507ce191ad819b7dbb2463824afd0aa6e313a232892c655431d23a2c26",
+      "resource_analysis_dir": "results/analysis/preliminary/A-20261120T121629Z-7c5f2676-20261120T122228Z-1791f4",
+      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 25.882 s; not a full-run time average."
     }
   },
   "additional_runs": {

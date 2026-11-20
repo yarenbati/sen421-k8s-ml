@@ -1,0 +1,134 @@
+Results: /home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261120T121629Z-7c5f2676
+Starting 6 users against 1 pods for 180s...
+  Resource sample 1 saved (1.4s).
+  Resource sample 2 saved (6.6s).
+  Resource sample 3 saved (11.4s).
+  Resource sample 4 saved (16.7s).
+  Resource sample 5 saved (21.5s).
+  Resource sample 6 saved (26.7s).
+  Resource sample 7 saved (31.4s).
+  Resource sample 8 saved (36.7s).
+  Resource sample 9 saved (41.4s).
+  Resource sample 10 saved (46.7s).
+  Resource sample 11 saved (51.3s).
+  Resource sample 12 saved (56.7s).
+  Resource sample 13 saved (61.4s).
+  Resource sample 14 saved (66.7s).
+  Resource sample 15 saved (71.3s).
+  Resource sample 16 saved (76.7s).
+  Resource sample 17 saved (81.5s).
+  Resource sample 18 saved (86.7s).
+  Resource sample 19 saved (91.2s).
+  Resource sample 20 saved (96.7s).
+  Resource sample 21 saved (101.2s).
+  Resource sample 22 saved (106.7s).
+  Resource sample 23 saved (111.2s).
+  Resource sample 24 saved (116.7s).
+  Resource sample 25 saved (121.2s).
+  Resource sample 26 saved (126.7s).
+  Resource sample 27 saved (131.3s).
+  Resource sample 28 saved (136.7s).
+  Resource sample 29 saved (141.2s).
+  Resource sample 30 saved (146.7s).
+  Resource sample 31 saved (151.2s).
+  Resource sample 32 saved (156.8s).
+  Resource sample 33 saved (161.2s).
+  Resource sample 34 saved (166.8s).
+  Resource sample 35 saved (171.2s).
+  Resource sample 36 saved (176.8s).
+  Resource sample 37 saved (181.3s).
+{
+  "complete": true,
+  "protocol_version": 2,
+  "classification_version": 1,
+  "valid": true,
+  "measurement_issues": [],
+  "request_measurements_valid": true,
+  "resource_measurements_valid": true,
+  "functional_success": true,
+  "functional_issues": [],
+  "diagnostic_issues": [],
+  "failures": [],
+  "locust_exit_code": 0,
+  "requests": 976,
+  "errors": 0,
+  "request_failure_rate": 0.0,
+  "successful_request_latency_ms": {
+    "n": 976,
+    "mean": 1109.2960818452866,
+    "median": 1025.7574950001072,
+    "p95_linear": 1634.052397000005,
+    "maximum": 1789.1660010000123
+  },
+  "completed_requests_per_s_including_drain": 5.394579287836854,
+  "successful_requests_per_s_including_drain": 5.394579287836854,
+  "requests_per_pod": {
+    "sentiment-api-6ddb479b9d-zxltc": 976
+  },
+  "client_timing": {
+    "protocol_version": 2,
+    "test_started_at_epoch_s": 1795176992.9223192,
+    "test_stopping_at_epoch_s": 1795177172.924751,
+    "test_stopped_at_epoch_s": 1795177173.8329906,
+    "elapsed_test_to_stop_s": 180.9223570409995,
+    "active_generation_s": 180.01411976300005,
+    "drain_s": 0.908237277999433,
+    "pilot_timer_stop_requested_s": 180.00069729299958,
+    "pilot_timer_fired": true,
+    "native_run_time_s": 0,
+    "load_process_cpu_s": 2.4109709219999997,
+    "locust_cpu_warning_emitted": false,
+    "request_accounting_version": 1,
+    "request_attempts_started": 976,
+    "request_attempts_recorded": 976,
+    "unresolved_request_attempts": {},
+    "locust_request_count": 976,
+    "locust_failure_count": 0,
+    "requested_users": 6,
+    "requested_run_time_s": 180
+  },
+  "periodic_csv_request_count": 973,
+  "periodic_csv_failure_count": 0,
+  "resource_samples": 37,
+  "largest_sample_gap_s": 5.5462786560001405,
+  "sampled_api_metrics": {
+    "sentiment-api-6ddb479b9d-zxltc": {
+      "distinct_metric_timestamps": 13,
+      "sampled_max_cpu_cores": 0.998308689,
+      "sampled_max_working_set_mib": 393.52734375
+    }
+  },
+  "cgroup_observations": {
+    "node": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 3194.73046875,
+      "lifetime_peak_after_mib": 3194.73046875,
+      "cpu_usage_delta_s": 213.362906,
+      "cpu_throttled_delta_s": 0.0
+    },
+    "sentiment-api-6ddb479b9d-zxltc": {
+      "comparison_valid": true,
+      "memory_events_delta": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "lifetime_peak_before_mib": 508.86328125,
+      "lifetime_peak_after_mib": 511.62109375,
+      "cpu_usage_delta_s": 179.104931,
+      "cpu_throttled_delta_s": 1.182741
+    }
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/load_pilot/20261120T121629Z-7c5f2676"
+}

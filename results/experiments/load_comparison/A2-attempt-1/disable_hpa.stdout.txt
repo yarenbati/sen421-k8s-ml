@@ -1,0 +1,1 @@
+horizontalpodautoscaler.autoscaling "sentiment-api" deleted from sen421 namespace
