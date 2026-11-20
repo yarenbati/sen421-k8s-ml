@@ -1,0 +1,3 @@
+pod/sentiment-api-6ddb479b9d-lddss condition met
+pod/sentiment-api-6ddb479b9d-nrrth condition met
+pod/sentiment-api-6ddb479b9d-s52q4 condition met
