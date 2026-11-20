@@ -1,0 +1,46 @@
+{
+  "audit_version": "rolling-image-audit-1",
+  "source_run": "results/experiments/rolling_update/pilots/P-U1-attempt-1",
+  "source_mode": "pilot",
+  "source_protocol_version": "rolling-update-1",
+  "source_comparison_eligible": false,
+  "input_sha256": {
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/manifest.json": "1db7c8cf034081242b637cabeb369810c237b581fe64ff156dabf5ac58c6e58a",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/summary.json": "df5dad8126db879200ee06b419275405b9c3f92a748925fbe200080b9916da73",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/resource_observations.jsonl": "e0d2510d6a3cc2c8b3a0ae3e5b23042d285cbc83f5380bf967db70f128f799d3",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/probe_requests.jsonl": "22ae01336b46f521a71a5e2d1b09b41cb64e0cefd48adfb3c31019db712b0f4f",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/evaluated_probes.jsonl": "48a5d7912f04039971691d18d8373001c753fa7f01f17563f201d2af33ace82f",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/update.json": "692e3b6fbd1b9bc3d1557e2d76b47550f57a994ff27e9999e6ddb8870a4f0048",
+    "results/experiments/rolling_update/pilots/P-U1-attempt-1/update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828"
+  },
+  "audit_source_sha256": {
+    "scripts/audit_rolling_images.py": "94dd8839f5827cca6ec2ad2079ac6aedf2aad8aa98e07429b90b0028fe32922d",
+    "scripts/rolling_images.py": "b09260761065b2ad9387b118d0f04a0d7865280a033450e5fc3550b381db37e4",
+    "scripts/run_rolling_update.py": "7032cf5b48c9ea729e2260403c66928baec27172a9145fae0eefc4dae0771947",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6"
+  },
+  "included_in_main_comparison": false,
+  "phase": "recorded",
+  "updated_at_utc": "2026-11-20T16:10:54.645205+00:00",
+  "audit_complete": true,
+  "image_audit_passed": false,
+  "original_files_unchanged": true,
+  "image_attestations": [
+    {
+      "version": "v1",
+      "observed_image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876",
+      "issue": "Image attestation: RuntimeError: Observed digest is not a supported runnable image manifest"
+    },
+    {
+      "version": "v2",
+      "observed_image_id": "docker.io/library/import-2026-11-20@sha256:070445543ecfeb7cb1a739f460eb3db2e91f9d8aa9dc9368d5e1f1734e6442bf",
+      "issue": "Image attestation: RuntimeError: Observed digest is not a supported runnable image manifest"
+    }
+  ],
+  "audit_issues": [
+    "Image attestation: RuntimeError: Observed digest is not a supported runnable image manifest",
+    "Image attestation: RuntimeError: Observed digest is not a supported runnable image manifest",
+    "This audit did not verify an observed v2 runtime image"
+  ]
+}

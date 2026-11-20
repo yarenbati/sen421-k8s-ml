@@ -1,6 +1,6 @@
 # Rolling update measurement
 
-Protocol: rolling-update-1. This is a separate experiment from the six-user
+Protocol: rolling-update-2. This is a separate experiment from the six-user
 load comparison and from the controlled container-stop study.
 
 ## Scope fixed before the pilot
@@ -68,9 +68,25 @@ Raw HTTP status, backend header, response JSON and timings are retained.
 Final validation maps each observed backend name to its Pod release; an old
 v1 backend returning v1 and a new v2 backend returning v2 are both valid
 during transition. Unexpected status, backend, version, label, model revision
-or score is recorded as a failed probe. Runtime image references are resolved
-through CRI separately from Docker image IDs. Missing measurements are not
-invented as successes.
+or score is recorded as a failed probe. The local CRI image IDs are frozen
+separately from Docker IDs. Before preparation, configuration blobs are read
+from the containerd k8s.io content store and their SHA256, filesystem DiffIDs
+and APP_VERSION are checked.
+
+Observed Pod image IDs can contain an import repository alias that CRI
+inspecti does not recognize. Their exact SHA256 content addresses are read
+locally with ctr content get. For a runnable manifest, config.digest must
+equal the frozen CRI node image ID; the configuration blob's own SHA256,
+descriptor size, filesystem DiffIDs and APP_VERSION are also checked.
+Direct configuration addresses undergo the same configuration checks.
+Unsupported content, missing blobs or mismatches remain measurement issues.
+There is no tag-only fallback or assumed identity equivalence.
+
+The rolling-update-1 pilot is retained with its original failed alias lookup
+checks. A separate read-only image audit can verify its captured references
+using the content chain. It writes a new analysis record and checks original
+artifact hashes without changing the pilot's summary, eligibility or role.
+This audit neither repeats the rollout nor promotes a pilot to a main run.
 
 Resource snapshots include Deployment, Service, HPA, Pod and ReplicaSet
 objects approximately every second. Snapshots are sequential API reads,
@@ -146,5 +162,9 @@ Official references, accessed 2026-11-20:
   https://kubernetes.io/docs/reference/kubectl/generated/kubectl_patch/
 - Python 3.14, time:
   https://docs.python.org/3.14/library/time.html
+- Open Container Initiative, image manifest:
+  https://github.com/opencontainers/image-spec/blob/main/manifest.md
+- containerd, content command implementation:
+  https://github.com/containerd/containerd/blob/main/cmd/ctr/commands/content/content.go
 
 Installation/testing and starting a real pilot are separate steps.

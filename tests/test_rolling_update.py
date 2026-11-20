@@ -302,23 +302,22 @@ class InstrumentTests(unittest.TestCase):
         self.assertFalse(analyze(frames)["comparison_eligible"])
 
     def test_runtime_image_ids_are_resolved_independently_of_docker_ids(self):
-        class Capture:
-            def capture(self, args, name):
-                return json.dumps({"status": {"id": "node-"+(
-                    "v1" if args[-1] == "image-v1" else "v2")}})
-        records, issues = rolling.attest_runtime_images(
-            Capture(), regular_frames(),
-            {"v1": {"node_id": "node-v1"}, "v2": {"node_id": "node-v2"}})
+        def resolve(recorder, version, reference, expected, name):
+            return {"version": version, "verified": True,
+                    "config_digest": expected["node_id"]}
+        with patch.object(rolling, "attest_image", side_effect=resolve):
+            records, issues = rolling.attest_runtime_images(
+                object(), regular_frames(),
+                {"v1": {"node_id": "node-v1"}, "v2": {"node_id": "node-v2"}})
         self.assertFalse(issues)
         self.assertEqual(len(records), 2)
 
     def test_runtime_image_resolution_problem_is_not_silently_accepted(self):
-        class Capture:
-            def capture(self, args, name):
-                return json.dumps({"status": {"id": "wrong-image"}})
-        _, issues = rolling.attest_runtime_images(
-            Capture(), regular_frames(),
-            {"v1": {"node_id": "node-v1"}, "v2": {"node_id": "node-v2"}})
+        with patch.object(rolling, "attest_image",
+                          side_effect=RuntimeError("wrong image content")):
+            _, issues = rolling.attest_runtime_images(
+                object(), regular_frames(),
+                {"v1": {"node_id": "node-v1"}, "v2": {"node_id": "node-v2"}})
         self.assertEqual(len(issues), 2)
 
 

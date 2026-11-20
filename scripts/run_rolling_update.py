@@ -17,8 +17,9 @@ from run_fixed_experiment import (
 from run_container_recovery import (
     api_pods, atomic_json, nginx_identity, pod_ready, request_summary, status,
 )
+from rolling_images import attest_image
 
-VERSION = "rolling-update-1"
+VERSION = "rolling-update-2"
 KUBE = ["kubectl", "--context", "kind-sen421", "--request-timeout=10s",
         "-n", "sen421"]
 NODE = "sen421-control-plane"
@@ -39,6 +40,8 @@ DOCKER_IDS = {
 }
 SOURCES = [
     "scripts/run_rolling_update.py", "tests/test_rolling_update.py",
+    "scripts/rolling_images.py", "scripts/audit_rolling_images.py",
+    "tests/test_rolling_images.py",
     "docs/rolling_update.md", "scripts/run_container_recovery.py",
     "scripts/run_fixed_experiment.py", "scripts/check_baseline.py",
     "scripts/run_load_pilot.py", "scripts/run_hpa_pilot.py",
@@ -227,6 +230,10 @@ def inspect_images(r):
             "v1/v2 filesystem layers differ")
     require(result["v1"]["node_id"] != result["v2"]["node_id"],
             "The node resolves v1 and v2 to the same image")
+    # Confirm content access and configuration identities before preparing Pods.
+    for version, image in result.items():
+        attest_image(r, version, image["node_id"], image,
+                     f"preflight_{version}_content")
     return result
 
 
@@ -661,7 +668,7 @@ def observe(r, initial, deployment, service, target, workload,
 
 
 def attest_runtime_images(r, frames, image_identities):
-    """Resolve observed image references instead of equating Docker and CRI IDs."""
+    """Verify content digests; an import repository alias need not be registered."""
     observed = {}
     for frame in frames:
         for pod in frame.get("resources", {}).get("items", []):
@@ -679,13 +686,8 @@ def attest_runtime_images(r, frames, image_identities):
     for index, (version, image_ref) in enumerate(observed):
         record = {"version": version, "observed_image_id": image_ref}
         try:
-            resolved = json.loads(r.capture(
-                ["docker", "exec", NODE, "crictl", "inspecti",
-                 image_ref.removeprefix("containerd://")],
-                f"observed_image_{index:02d}"))["status"]["id"]
-            record["resolved_node_id"] = resolved
-            require(resolved == image_identities[version]["node_id"],
-                    "Observed runtime image differs from the frozen release")
+            record = attest_image(r, version, image_ref, image_identities[version],
+                                  f"observed_image_{index:02d}")
         except Exception as exc:
             issues.append(f"Image attestation: {type(exc).__name__}: {exc}")
             record["issue"] = issues[-1]

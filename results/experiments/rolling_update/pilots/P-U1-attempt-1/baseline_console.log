@@ -1,0 +1,206 @@
+Results: /home/yaren/projects/sen421-k8s-ml/results/preliminary/baseline/20261120T155041Z-a5b903d9
+Baseline 1.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 6.0s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 11.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 16.3s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 21.4s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 26.2s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 31.2s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 35.6s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 0, 'sentiment-api-6ddb479b9d-bhktl': 0, 'sentiment-api-6ddb479b9d-wkjw4': 0}
+Baseline 40.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 1, 'sentiment-api-6ddb479b9d-wkjw4': 1}
+Baseline 45.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 1, 'sentiment-api-6ddb479b9d-wkjw4': 1}
+Baseline 50.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 1, 'sentiment-api-6ddb479b9d-wkjw4': 1}
+Baseline 55.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 2, 'sentiment-api-6ddb479b9d-wkjw4': 2}
+Baseline 60.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 2, 'sentiment-api-6ddb479b9d-wkjw4': 2}
+Baseline 65.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 1, 'sentiment-api-6ddb479b9d-bhktl': 2, 'sentiment-api-6ddb479b9d-wkjw4': 2}
+Baseline 70.5s; new in-baseline metric samples: {'sentiment-api-6ddb479b9d-9zcdn': 2, 'sentiment-api-6ddb479b9d-bhktl': 3, 'sentiment-api-6ddb479b9d-wkjw4': 3}
+{
+  "complete": true,
+  "baseline_passed": true,
+  "protocol_version": "baseline-1",
+  "case": "B",
+  "baseline_started_at_epoch_s": 1795189843.940819,
+  "baseline_finished_at_epoch_s": 1795189914.460452,
+  "validated_at_epoch_s": 1795189915.0018601,
+  "duration_s": 70.52398360299776,
+  "distinct_metric_timestamps": {
+    "sentiment-api-6ddb479b9d-9zcdn": 2,
+    "sentiment-api-6ddb479b9d-bhktl": 3,
+    "sentiment-api-6ddb479b9d-wkjw4": 3
+  },
+  "reference_file": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/experiment_reference.json",
+  "initial_identities": {
+    "api": {
+      "sentiment-api-6ddb479b9d-9zcdn": {
+        "uid": "3226cdb2-bf6f-4919-a1bd-ccfec2e5a063",
+        "container_id": "containerd://fd0a406561175bfaf0a54bd287791f36289cdb6fe85bda424398705c07987101",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      },
+      "sentiment-api-6ddb479b9d-bhktl": {
+        "uid": "c65398fd-1728-49e8-b033-f8604c353e52",
+        "container_id": "containerd://61533d7c892036d77dc0bab6db1b398daa777cda04ee4f1aae09c6012c990256",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      },
+      "sentiment-api-6ddb479b9d-wkjw4": {
+        "uid": "dc68a51d-96e2-4b27-9869-aa3dc68be0c1",
+        "container_id": "containerd://7e60aa61ac946b87fab87c924f5355017df38d279109b942cb4228b4c32d95af",
+        "image_id": "docker.io/library/import-2026-10-27@sha256:81907c9b37e772ce9fbaf2957a930eff76e37cdd85b5290e36874637cf61d876"
+      }
+    },
+    "nginx": {
+      "uid": "159ddda3-d0a9-4916-b2da-c05124b3997c",
+      "container_id": "containerd://62e703416500fb4701297795c4576cd6edeb9c134990f2a8c33f977f92206f81",
+      "image_id": "docker.io/nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5"
+    },
+    "deployment_uid": "5c91bd09-0e01-4dc6-8412-be239f513dfb",
+    "api_container_spec": {
+      "env": [
+        {
+          "name": "APP_VERSION",
+          "value": "v1"
+        },
+        {
+          "name": "TMPDIR",
+          "value": "/tmp"
+        }
+      ],
+      "image": "sen421-ml:v1",
+      "imagePullPolicy": "Never",
+      "lifecycle": {
+        "preStop": {
+          "exec": {
+            "command": [
+              "python",
+              "-c",
+              "import time; time.sleep(5)"
+            ]
+          }
+        }
+      },
+      "livenessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/health",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 10,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "name": "api",
+      "ports": [
+        {
+          "containerPort": 8000,
+          "name": "http",
+          "protocol": "TCP"
+        }
+      ],
+      "readinessProbe": {
+        "failureThreshold": 3,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1536Mi"
+        },
+        "requests": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      },
+      "securityContext": {
+        "allowPrivilegeEscalation": false,
+        "capabilities": {
+          "drop": [
+            "ALL"
+          ]
+        },
+        "readOnlyRootFilesystem": true
+      },
+      "startupProbe": {
+        "failureThreshold": 60,
+        "httpGet": {
+          "path": "/ready",
+          "port": "http",
+          "scheme": "HTTP"
+        },
+        "periodSeconds": 2,
+        "successThreshold": 1,
+        "timeoutSeconds": 2
+      },
+      "terminationMessagePath": "/dev/termination-log",
+      "terminationMessagePolicy": "File",
+      "volumeMounts": [
+        {
+          "mountPath": "/tmp",
+          "name": "temporary-files"
+        }
+      ]
+    },
+    "nginx_container_spec": [
+      {
+        "image": "nginx/nginx-unprivileged@sha256:bf862988aa6e67f92cf0ddeeeb53c1e23023bc71132e444e7f6f7605f68dd8a5",
+        "imagePullPolicy": "IfNotPresent",
+        "name": "nginx-unprivileged",
+        "ports": [
+          {
+            "containerPort": 8080,
+            "protocol": "TCP"
+          }
+        ],
+        "readinessProbe": {
+          "failureThreshold": 3,
+          "periodSeconds": 2,
+          "successThreshold": 1,
+          "tcpSocket": {
+            "port": 8080
+          },
+          "timeoutSeconds": 2
+        },
+        "resources": {
+          "limits": {
+            "cpu": "500m",
+            "memory": "256Mi"
+          },
+          "requests": {
+            "cpu": "100m",
+            "memory": "64Mi"
+          }
+        },
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "readOnlyRootFilesystem": true
+        },
+        "terminationMessagePath": "/dev/termination-log",
+        "terminationMessagePolicy": "File",
+        "volumeMounts": [
+          {
+            "mountPath": "/etc/nginx/conf.d",
+            "name": "nginx-config",
+            "readOnly": true
+          },
+          {
+            "mountPath": "/tmp",
+            "name": "temporary-files"
+          }
+        ]
+      }
+    ],
+    "hpa": null
+  },
+  "evidence_dir": "/home/yaren/projects/sen421-k8s-ml/results/preliminary/baseline/20261120T155041Z-a5b903d9"
+}
