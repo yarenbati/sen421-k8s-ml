@@ -1,0 +1,10 @@
+{
+  "attempted": true,
+  "complete": true,
+  "planned_offset_s": 60,
+  "started_at_perf_counter_s": 22915.134905697,
+  "started_at_epoch_s": 1795193547.8952115,
+  "generation": 87,
+  "finished_at_perf_counter_s": 22915.273031593,
+  "finished_at_epoch_s": 1795193548.033337
+}

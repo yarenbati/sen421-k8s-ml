@@ -1,0 +1,231 @@
+{
+  "analysis_version": "rolling-update-comparison-1",
+  "protocol_version": "rolling-update-3",
+  "selected_labels": [
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "definitions": {
+    "statistical_unit": "One main repetition; n=3.",
+    "spread": "Sample standard deviation, denominator n-1.",
+    "primary_update_time": "First observed v2 Deployment completion, measured from the patch request.",
+    "censoring": "A duration mean and SD are unavailable if any repetition is unobserved; all repetitions remain in the summary.",
+    "probe_scope": "Light sequential probes across each 300-second observation.",
+    "probe_failure_fraction": "Failed probes, not continuous-time availability.",
+    "pilots": "Excluded."
+  },
+  "analysis_script_sha256": "5261baebb7f33a3d1e915c24d2fa7db1b983214c3a7b83f9471937dff953963a",
+  "input_sha256": {
+    "results/preliminary/experiment_reference.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288",
+    "results/experiments/rolling_update/U1-attempt-1/manifest.json": "e846fb90519cc06fedc56eb6980018b4358ed3d072eabd82b30ca1cd1778b3ba",
+    "results/experiments/rolling_update/U1-attempt-1/summary.json": "6e255d3c7ec3f9e183891828ce66e21b7c45d72f7555bab5575af346ec4c464b",
+    "results/experiments/rolling_update/U1-attempt-1/resource_observations.jsonl": "ee05569211e20eb316fbe8067d09c7136f43938b039af96f8dd358086411156b",
+    "results/experiments/rolling_update/U1-attempt-1/probe_requests.jsonl": "809d97f5b6c17df547e721b84ac21a40a641433ff0aa82b5c9979f4ba96f4221",
+    "results/experiments/rolling_update/U1-attempt-1/evaluated_probes.jsonl": "18296ccb6851b371696fd0d73c2686f270523a6ef5d4697f817214e0db826f19",
+    "results/experiments/rolling_update/U1-attempt-1/update.json": "55584b3687eb77b9f32c65069775493c8f9359a499942e322982cc884ea4bf29",
+    "results/experiments/rolling_update/U1-attempt-1/update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828",
+    "results/preliminary/baseline/20261120T163024Z-6fb6e330/summary.json": "03fbcba8125c64407fc2ed2082280af3a49cc8a8758e0af99db7f9726a8f2d4e",
+    "results/preliminary/baseline/20261120T163024Z-6fb6e330/reference_used.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288",
+    "results/experiments/rolling_update/U2-attempt-1/manifest.json": "24ab9bb20a9ae5846f3631fb88411059bc24321b911c594c607d22f25ac3f92c",
+    "results/experiments/rolling_update/U2-attempt-1/summary.json": "b4065a6ceea419a67d4c898103807e44648740bff77ded4fc46574673101b7bc",
+    "results/experiments/rolling_update/U2-attempt-1/resource_observations.jsonl": "53ff06747ab2e58265b54ae481bf8951d6f04382de2a8c8c7dc50de5f5f5b4df",
+    "results/experiments/rolling_update/U2-attempt-1/probe_requests.jsonl": "c4febd3dd1e2cddede9ae493b281996da10a69d7af22b25e70860fc551927be9",
+    "results/experiments/rolling_update/U2-attempt-1/evaluated_probes.jsonl": "34e41fa62b725890397bc43b3f88477b76ea66319a842929039f29c02f45c62b",
+    "results/experiments/rolling_update/U2-attempt-1/update.json": "c0ba3fc15c55460cc0961f6e63a5a72456076050b7ddc7c51f89ea2c93b50912",
+    "results/experiments/rolling_update/U2-attempt-1/update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828",
+    "results/preliminary/baseline/20261120T164113Z-2ea68d01/summary.json": "ee0464392f74ad974669622e44320b0f1a97cbed6e8adba7861b7fa9e72b369c",
+    "results/preliminary/baseline/20261120T164113Z-2ea68d01/reference_used.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288",
+    "results/experiments/rolling_update/U3-attempt-1/manifest.json": "6760893b1c829dd10c3245e239794f3ad613a3ce54cd179f918fd1fee89986be",
+    "results/experiments/rolling_update/U3-attempt-1/summary.json": "94ae8cde6629e5a145402bcbaa59f7693ffa615626210e18bb2fe618192a6dac",
+    "results/experiments/rolling_update/U3-attempt-1/resource_observations.jsonl": "552e94749f36c30e21586bee634b062a90fdbccf7af5b304f2cc42296c8e0874",
+    "results/experiments/rolling_update/U3-attempt-1/probe_requests.jsonl": "7f1dae8eeb91053e026f67ca920a1288114d9b79fcccbc32d4a8e1a130b8fb21",
+    "results/experiments/rolling_update/U3-attempt-1/evaluated_probes.jsonl": "38b238e1cf6c7e6c7758aff13aabc6eec071da45cdf68cd91514c563653cbd65",
+    "results/experiments/rolling_update/U3-attempt-1/update.json": "d287beb71cc079eba8c715c4bddfdf0ed90c14bd1e3301b2c48bab9c3bd7ef84",
+    "results/experiments/rolling_update/U3-attempt-1/update_to_v2_patch.json": "0f57972a889b29da6f98180c7e94c23ee005d3d144136be0f74ba677a6651828",
+    "results/preliminary/baseline/20261120T165025Z-5c3794ab/summary.json": "b9712a64f42949b4a76a6ad4c78d149b668fa8584fe516678129b44a5a0d1561",
+    "results/preliminary/baseline/20261120T165025Z-5c3794ab/reference_used.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288"
+  },
+  "frozen_source_hashes": {
+    "scripts/run_rolling_update.py": "25b1f885f94b82f00cb414aa767c51a32699118807159eac5a72e01eca7645a8",
+    "tests/test_rolling_update.py": "11a5361f2c1c3fa3d45cb4c213a5c4bc38734ba05546e847e28f4548c1ee59de",
+    "scripts/rolling_images.py": "b2fb54633443c976b6264773f13ebb64aaf0803b121b5c05b5c0d0ae45b8afa0",
+    "scripts/audit_rolling_images.py": "7287d0af0c62a6fb71c3ba3d125b1420ed4ca23cb3fec0ac0e4544ad439f314d",
+    "tests/test_rolling_images.py": "077ccf8ce59f493ab3109117ea61a13cdb4f4eb3533becf45d4d37d78aabbdb7",
+    "docs/rolling_update.md": "139c4df7381e4dcd577f3740fc55e7c4741a67dd11646ed4c3f4ebc691cbb9a4",
+    "scripts/run_container_recovery.py": "0f54e6a21a08ebce547a3d1afa8561d7cc0acb810cb656747949a9458a51a7a6",
+    "scripts/run_fixed_experiment.py": "d0b4641c18da825f14283af505a1a35ed5b68686779cae5f2fd0a81dad92fd38",
+    "scripts/check_baseline.py": "3017fa6e592c7f7ea8f651cee3fdfaffe01751dedf06a559a47c55488ebd6f53",
+    "scripts/run_load_pilot.py": "b5799b374a238f62764ad50c7d8ff835686186f19988d84a0b5568dfbab15cfd",
+    "scripts/run_hpa_pilot.py": "cadb00b855a85d148a58eb118d7ea9cc1fd724091d0ff81a1231f2265f946129",
+    "scripts/prepare_rolling_image.sh": "f4042a564f94428e236896d8e4b50fa2d699995565eac7c8f04622e5cad58d36",
+    "Dockerfile.rollout-v2": "84c898e8adf6dbdf7d02a743c2ff02dfcf6bed474d707c0a6ed76c0c40cdbb1f",
+    "app/main.py": "053e85f5e7957d5b448370b6e5b0c23c30f6e0bad729d33fd5ad85597d4ea8bd",
+    "load/workload.json": "978f039e5c0d9040c9aeed1eb4c9f09d30e466184a6d04b08eb392f11b959574",
+    "load/locustfile.py": "848dfbe7c7142d6a895506709ce368a6abcb01ee788e6a9373a9b690462dea60",
+    "load/hpa_locustfile.py": "a3ced96735389f4001243efea85167c5ef591a8a1b7bd8ebfe5b26678ab0dfa8",
+    "requirements.load.txt": "664d6707c0b94f572480c34fd65783fa4dad3f885125234bc5063d2b5167e9d8",
+    "k8s/nginx/default.conf": "5242c5d615ab0c1ec9283f9dab1b0593fff7830f93a3350c0f4687ce3cc2a164",
+    "results/preliminary/experiment_reference.json": "d43a39a9c393a57716cf897c65286d6f210acc70a0523e92db8c618e1a6c5288"
+  },
+  "configuration": {
+    "replicas": 3,
+    "observation_s": 300,
+    "planned_update_offset_s": 60,
+    "update_limit_s": 180,
+    "probe_policy": {
+      "period_s": 1,
+      "socket_timeout_s": 2,
+      "concurrency": 1,
+      "catch_up_bursts": false
+    },
+    "completion_hold_s": 10,
+    "image_identities": {
+      "v1": {
+        "docker_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+        "node_id": "sha256:3445a7eb90e2418bb1b8183df20cf205b463aea4cc8daf5df97e5c271a347f7b",
+        "layers": [
+          "sha256:5d0ffcca6050b9c12db964453426d0c2bf06c4a53fb7754feeda08f53a3cf424",
+          "sha256:277b2b83c47dca72ee9482eadfa399901e8a989f2fce2b396d4c07f851e89461",
+          "sha256:e7d94b05855d01482c415815370450d8befd6764580edfba19f0f3ccfade34ca",
+          "sha256:fa060eda46cf3bf3405da64e4bd10338e15798252220efc97617d601ada22fac",
+          "sha256:84e338a554ef80a08548093c29d9d88d4c5ec8a8407f58d830f8c845c5274048",
+          "sha256:4add4925e8b5b11cf4e144e4a57cd3624ffb900100755a1a84c38e037e5eac24",
+          "sha256:7b6b531a09c6f6c3605e7f6902e7ed2b4ac30432205ebcd83723ddf6906e7ee2",
+          "sha256:948b0aafcaf189884d5b5217934f119f64c487811e3ada6774c53a786c1a85f9",
+          "sha256:03b14695ccaf8dbf471aa5784b04f76ab4dc7895b05c29870c025e9385a12222",
+          "sha256:196bd0d0db613ecc16e239fcea64b3658eb36e46a32d760c8ddd921b61fe8576",
+          "sha256:b2bd726d2ffb981ebd9872feacaae5555f21d36ea52e62a54e3a55b11e81693a"
+        ]
+      },
+      "v2": {
+        "docker_id": "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+        "node_id": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+        "layers": [
+          "sha256:5d0ffcca6050b9c12db964453426d0c2bf06c4a53fb7754feeda08f53a3cf424",
+          "sha256:277b2b83c47dca72ee9482eadfa399901e8a989f2fce2b396d4c07f851e89461",
+          "sha256:e7d94b05855d01482c415815370450d8befd6764580edfba19f0f3ccfade34ca",
+          "sha256:fa060eda46cf3bf3405da64e4bd10338e15798252220efc97617d601ada22fac",
+          "sha256:84e338a554ef80a08548093c29d9d88d4c5ec8a8407f58d830f8c845c5274048",
+          "sha256:4add4925e8b5b11cf4e144e4a57cd3624ffb900100755a1a84c38e037e5eac24",
+          "sha256:7b6b531a09c6f6c3605e7f6902e7ed2b4ac30432205ebcd83723ddf6906e7ee2",
+          "sha256:948b0aafcaf189884d5b5217934f119f64c487811e3ada6774c53a786c1a85f9",
+          "sha256:03b14695ccaf8dbf471aa5784b04f76ab4dc7895b05c29870c025e9385a12222",
+          "sha256:196bd0d0db613ecc16e239fcea64b3658eb36e46a32d760c8ddd921b61fe8576",
+          "sha256:b2bd726d2ffb981ebd9872feacaae5555f21d36ea52e62a54e3a55b11e81693a"
+        ]
+      }
+    },
+    "node_limits": {
+      "NanoCpus": 6000000000,
+      "Memory": 6442450944,
+      "MemorySwap": 6442450944
+    }
+  },
+  "per_run": {
+    "U1": {
+      "attempt": 1,
+      "execution_dir": "results/experiments/rolling_update/U1-attempt-1",
+      "baseline_dir": "results/preliminary/baseline/20261120T163024Z-6fb6e330",
+      "source_commit": "1a8a345096b3a3c450d9a2fc231ed651597c85d1",
+      "update_time_s": 41.048774304999824,
+      "update_time_right_censored": false,
+      "all_old_pod_objects_removed_after_update_s": 48.014658721996966,
+      "stable_completion_confirmed_after_update_s": 51.98325287999978,
+      "all_probes": {
+        "requests": 300,
+        "errors": 0,
+        "failure_fraction": 0.0,
+        "successful_latency_ms": {
+          "n": 300,
+          "mean": 146.38926526675883,
+          "median": 134.31769850103592,
+          "p95_linear": 232.6166271011972
+        }
+      },
+      "skipped_probe_slots": 0,
+      "minimum_observed_ready_api_pods": 3,
+      "functional_success": true,
+      "functional_issues": []
+    },
+    "U2": {
+      "attempt": 1,
+      "execution_dir": "results/experiments/rolling_update/U2-attempt-1",
+      "baseline_dir": "results/preliminary/baseline/20261120T164113Z-2ea68d01",
+      "source_commit": "ce89630df67093a16a17f162557741af1ea0eb1f",
+      "update_time_s": 45.06000709500222,
+      "update_time_right_censored": false,
+      "all_old_pod_objects_removed_after_update_s": 52.054822075999255,
+      "stable_completion_confirmed_after_update_s": 56.017541663000884,
+      "all_probes": {
+        "requests": 300,
+        "errors": 0,
+        "failure_fraction": 0.0,
+        "successful_latency_ms": {
+          "n": 300,
+          "mean": 161.561080950014,
+          "median": 133.6018795009295,
+          "p95_linear": 293.39525619816413
+        }
+      },
+      "skipped_probe_slots": 0,
+      "minimum_observed_ready_api_pods": 3,
+      "functional_success": true,
+      "functional_issues": []
+    },
+    "U3": {
+      "attempt": 1,
+      "execution_dir": "results/experiments/rolling_update/U3-attempt-1",
+      "baseline_dir": "results/preliminary/baseline/20261120T165025Z-5c3794ab",
+      "source_commit": "748d71f18729450e025e1093fa7a8e1d5f362c88",
+      "update_time_s": 40.012524312001915,
+      "update_time_right_censored": false,
+      "all_old_pod_objects_removed_after_update_s": 47.03756338200037,
+      "stable_completion_confirmed_after_update_s": 50.99660647000201,
+      "all_probes": {
+        "requests": 300,
+        "errors": 0,
+        "failure_fraction": 0.0,
+        "successful_latency_ms": {
+          "n": 300,
+          "mean": 162.8458134600563,
+          "median": 137.85489849942678,
+          "p95_linear": 272.9729670983944
+        }
+      },
+      "skipped_probe_slots": 0,
+      "minimum_observed_ready_api_pods": 3,
+      "functional_success": true,
+      "functional_issues": []
+    }
+  },
+  "metrics": {
+    "update_time_s": {
+      "n": 3,
+      "observed_runs": 3,
+      "unobserved_runs": 0,
+      "mean": 42.040435237334655,
+      "sample_sd": 2.66586086747049
+    },
+    "all_old_pod_objects_removed_after_update_s": {
+      "n": 3,
+      "observed_runs": 3,
+      "unobserved_runs": 0,
+      "mean": 49.0356813933322,
+      "sample_sd": 2.659903508054802
+    },
+    "stable_completion_confirmed_after_update_s": {
+      "n": 3,
+      "observed_runs": 3,
+      "unobserved_runs": 0,
+      "mean": 52.99913367100089,
+      "sample_sd": 2.660161252484038
+    }
+  },
+  "totals": {
+    "probe_requests": 900,
+    "probe_errors": 0,
+    "skipped_probe_slots": 0,
+    "censored_update_runs": 0
+  }
+}
