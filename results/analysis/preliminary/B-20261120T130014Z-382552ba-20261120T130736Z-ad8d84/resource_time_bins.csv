@@ -1,0 +1,7 @@
+start_offset_s,end_offset_s,collection_attempts,complete_aggregate_observations,new_distinct_eligible_aggregates,exclusion_reasons
+0.0,30.007891390000015,6,0,0,"{""Metric timestamp outside active interval: sentiment-api-6ddb479b9d-lddss"": 2, ""CPU window starts before active load: sentiment-api-6ddb479b9d-lddss"": 3, ""CPU window starts before active load: sentiment-api-6ddb479b9d-s52q4"": 1}"
+30.007891390000015,60.01578278000003,6,4,2,"{""CPU window starts before active load: sentiment-api-6ddb479b9d-s52q4"": 2}"
+60.01578278000003,90.02367417000005,6,6,2,{}
+90.02367417000005,120.03156556000006,6,6,2,{}
+120.03156556000006,150.03945695000007,6,6,2,{}
+150.03945695000007,180.0473483400001,6,6,2,{}

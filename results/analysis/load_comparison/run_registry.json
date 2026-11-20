@@ -32,7 +32,8 @@
       "additional_resource_analysis_dirs": [
         "results/analysis/preliminary/B-20261119T221710Z-879aa159-20261120T103605Z-be1f3d"
       ],
-      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 45.721 s; not a full-run time average."
+      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 45.721 s; not a full-run time average.",
+      "attempt": 1
     },
     "C1": {
       "case": "C",
@@ -58,7 +59,10 @@
       "execution_manifest": "results/experiments/load_comparison/B2-attempt-1/manifest.json",
       "execution_manifest_sha256": "84a346b924f6dc5ad05246e1536a4851e1cebe9208586488621c1f087a0f9670",
       "resource_analysis_dir": "results/analysis/preliminary/B-20261120T114856Z-86b5024e-20261120T115521Z-0e98b0",
-      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 46.099 s; not a full-run time average."
+      "resource_summary_note": "Eligible observation summaries only. First eligible collection at 46.099 s; not a full-run time average.",
+      "additional_resource_analysis_dirs": [
+        "results/analysis/preliminary/B-20261120T114856Z-86b5024e-20261120T115339Z-026a8f"
+      ]
     },
     "C2": {
       "case": "C",
@@ -103,6 +107,17 @@
       "execution_manifest_sha256": "1ff101ca322821faaa128399793e6d5c8413e544a9caa735e17d22e721142281",
       "resource_analysis_dir": "results/analysis/preliminary/A-20261120T124557Z-d467c4ac-20261120T125101Z-6034c8",
       "resource_summary_note": "Eligible distinct complete observations only. First eligible collection at 25.786 seconds. Not a full-run time average."
+    },
+    "B3": {
+      "case": "B",
+      "repetition": 3,
+      "attempt": 1,
+      "raw_dir": "results/preliminary/load_pilot/20261120T130014Z-382552ba",
+      "baseline_dir": "results/preliminary/baseline/20261120T125912Z-4e2846d8",
+      "execution_manifest": "results/experiments/load_comparison/B3-attempt-1/manifest.json",
+      "execution_manifest_sha256": "0b55a61c8d7a9c501b2459b8775aa0627217e4d913cb031567443fbe7054e741",
+      "resource_analysis_dir": "results/analysis/preliminary/B-20261120T130014Z-382552ba-20261120T130736Z-ad8d84",
+      "resource_summary_note": "Eligible distinct complete observations only. First eligible collection at 40.985 seconds. Not a full-run time average."
     }
   },
   "additional_runs": {
