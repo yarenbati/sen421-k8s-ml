@@ -1,0 +1,11 @@
+{
+  "setup_complete": true,
+  "v1_docker_image_id": "sha256:0889c73ba3d309a8b80fa13d4bf861490f9eae91889bd4fd4881832758c4fd4c",
+  "v2_docker_image_id": "sha256:2312bd9eb223a5f6934cb1625875275f31bee6a7d83388ca17f21ac0b0baea01",
+  "v2_node_image_id": "sha256:e40c5381e05840bb4fe8590ce43334bcb68e7a163ad8259065e0ad8342cecb8c",
+  "current_replicas": 3,
+  "current_api_image": "sen421-ml:v1",
+  "service_selector": {
+    "app.kubernetes.io/name": "sentiment-api"
+  }
+}
